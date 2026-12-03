@@ -20,7 +20,7 @@ def status(case):
     return "PASSED"
 
 
-def result_page(title, cases):
+def result_page(title, cases, run):
     rows = []
     for case in cases:
         outcome = status(case)
@@ -35,7 +35,7 @@ def result_page(title, cases):
 <title>{escape(title)}</title>
 <style>
 body {{ font: 17px system-ui; padding: 30px; margin: 0; color: #172430 }}
-main {{ width: 1280px }}
+main {{ width: 1280px; box-sizing: border-box; padding: 22px }}
 table {{ border-collapse: collapse; width: 100% }}
 td,th {{ padding: 7px 13px; border-bottom: 1px solid #cdd7df;
          text-align: left }}
@@ -46,7 +46,7 @@ th {{ background: #e5edf5 }}
 </style>
 <main><h1>{escape(title)}</h1>
 <p>Сиволапов Антон Юрьевич · б1-пинф-32 · Вариант 10</p>
-<p>Результаты pytest из JUnit XML · {len(cases)} сценариев</p>
+<p>Результаты pytest из JUnit XML · {escape(run)} · Всего {len(cases)}</p>
 <table><thead><tr><th>Проверка</th><th>Статус</th><th>Секунды</th>
 </tr></thead><tbody>{''.join(rows)}</tbody></table></main>"""
 
@@ -72,7 +72,8 @@ def main():
                 continue
             file.write_text(
                 result_page(
-                    f"Лабораторная № {number}. Прогон pytest", group
+                    f"Лабораторная № {number}. Прогон pytest",
+                    group, args.junit.parent.name,
                 ),
                 encoding="utf-8",
             )

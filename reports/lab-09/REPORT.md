@@ -34,10 +34,10 @@
 
 <!-- generated-run-results -->
 
-Последний завершённый прогон — run-05, Google Chrome на macOS. Прошло 8 из 8, падений 0, ошибок подготовки 0, пропусков 0.
+Последний завершённый прогон — run-06, Google Chrome на macOS. Прошло 8 из 8, падений 0, ошибок подготовки 0, пропусков 0.
 
-- [HTML прогона](../../artifacts/run-05/report.html)
-- [Журнал pytest](../../artifacts/run-05/pytest.log)
+- [HTML прогона](../../artifacts/run-06/report.html)
+- [Журнал pytest](../../artifacts/run-06/pytest.log)
 - [Отдельный PNG результатов](pytest.png)
 
 Намеренно неверный заголовок привёл к `TimeoutException`. Фактический заголовок — Login Page.
