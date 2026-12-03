@@ -36,6 +36,7 @@ def main():
     parser.add_argument("--workers", type=int, default=0)
     parser.add_argument("--experiments", action="store_true")
     parser.add_argument("--runs", type=int, default=3)
+    parser.add_argument("--start", type=int, default=1)
     args = parser.parse_args()
     if args.experiments:
         statuses = [
@@ -45,7 +46,7 @@ def main():
         ]
         return 0 if statuses == [1, 1] else 1
     result = 0
-    for index in range(1, args.runs + 1):
+    for index in range(args.start, args.start + args.runs):
         status = run(["tests"], BASE / f"run-{index:02}", args.workers)
         if status:
             result = status

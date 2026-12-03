@@ -7,7 +7,9 @@ from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions as EC
 
 LARGE_ROWS = (By.CSS_SELECTOR, "#large-table tbody tr")
-DYNAMIC_ROWS = (By.CSS_SELECTOR, "#content .row .large-10")
+DYNAMIC_ROWS = (
+    By.CSS_SELECTOR, ".example #content > .row > .large-10"
+)
 
 
 def test_read_large_table(driver, visit):
@@ -46,7 +48,7 @@ def test_dynamic_content_structure(driver, visit):
             driver.refresh()
         rows = driver.find_elements(*DYNAMIC_ROWS)
         pictures = driver.find_elements(
-            By.CSS_SELECTOR, "#content .row .large-2 img"
+            By.CSS_SELECTOR, ".example #content > .row > .large-2 img"
         )
         assert len(rows) == len(pictures) == 3
         assert all(row.text.strip() for row in rows)

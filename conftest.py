@@ -45,8 +45,6 @@ class ManagedFirefoxService(LocalService, FirefoxService):
 def make_driver(download_dir=None):
     if cfg.BROWSER == "chrome":
         options = webdriver.ChromeOptions()
-        options.page_load_strategy = "eager"
-        options.add_argument("--disable-quic")
         options.add_argument(f"--window-size={cfg.WIDTH},{cfg.HEIGHT}")
         if cfg.HEADLESS:
             options.add_argument("--headless=new")

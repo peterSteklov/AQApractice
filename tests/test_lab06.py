@@ -43,13 +43,15 @@ def test_hover_reveals_caption(driver, visit, wait, index):
 
 
 @pytest.mark.parametrize(("key", "name"), [
-    (Keys.ESCAPE, "ESCAPE"), (Keys.TAB, "TAB"), (Keys.ENTER, "ENTER"),
+    (Keys.ESCAPE, "ESCAPE"), (Keys.TAB, "TAB"), (Keys.ARROW_UP, "UP"),
     (Keys.ARROW_LEFT, "LEFT"), (Keys.ARROW_RIGHT, "RIGHT"), ("a", "A"),
-])
-def test_keys(driver, visit, key, name):
+], ids=["escape", "tab", "up", "left", "right", "letter-a"])
+def test_keys(driver, visit, wait, key, name):
     visit("/key_presses")
     driver.find_element(By.ID, "target").send_keys(key)
-    assert driver.find_element(By.ID, "result").text == f"You entered: {name}"
+    assert wait.until(EC.text_to_be_present_in_element(
+        (By.ID, "result"), f"You entered: {name}"
+    ))
 
 
 @pytest.mark.parametrize(("text", "expected"), [("25", "25"), ("abc", "")])

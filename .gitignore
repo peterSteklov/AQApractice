@@ -2,3 +2,7 @@
 __pycache__/
 .pytest_cache/
 .DS_Store
+artifacts/preflight.log
+artifacts/recheck.log
+/artifacts/selene/
+/artifacts/failures/

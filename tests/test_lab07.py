@@ -1,3 +1,4 @@
+from time import monotonic
 from uuid import uuid4
 
 import pytest
@@ -47,25 +48,41 @@ def test_notification_outcomes(driver, visit, wait):
 def test_close_overlay_and_refresh(driver, visit, wait):
     visit("/entry_ad")
     wait.until(EC.visibility_of_element_located(OVERLAY))
-    driver.find_element(By.CSS_SELECTOR, "#modal .modal-footer p").click()
+    close = (By.CSS_SELECTOR, "#modal .modal-footer p")
+    wait.until(EC.element_to_be_clickable(close)).click()
     assert wait.until(EC.invisibility_of_element_located(OVERLAY))
+    # The site persists the dismissal through a jQuery POST.
+    wait.until(lambda d: d.execute_script("return jQuery.active === 0"))
     driver.refresh()
-    assert wait.until(EC.invisibility_of_element_located(OVERLAY))
+    wait.until(lambda d: d.execute_script(
+        "return document.readyState === 'complete'"
+    ))
+    started = monotonic()
+
+    def remains_hidden(browser):
+        assert EC.invisibility_of_element_located(OVERLAY)(browser)
+        return monotonic() - started >= 1
+
+    assert wait.until(remains_hidden)
     assert driver.find_element(By.ID, "restart-ad").is_displayed()
 
 
-def test_download_original_bytes(driver, wait, upload_dir, download_dir):
-    # A controlled file avoids relying on anonymous files on /download.
-    source = upload_dir / "qa-download.txt"
+def test_download_original_bytes(driver, visit, wait, upload_dir,
+                                 download_dir):
+    source = upload_dir / f"qa-download-{uuid4().hex}.txt"
     content = b"QA variant 10 download\n"
     source.write_bytes(content)
-    page = upload_dir / "download.html"
-    page.write_text(
-        '<a href="qa-download.txt" download>Download fixture</a>',
-        encoding="utf-8",
-    )
-    driver.get(page.as_uri())
-    driver.find_element(By.LINK_TEXT, "Download fixture").click()
+    # Download only the demo file uploaded by this test.
+    visit("/upload")
+    driver.find_element(By.ID, "file-upload").send_keys(str(source))
+    driver.find_element(By.ID, "file-submit").click()
+    assert wait.until(EC.text_to_be_present_in_element(
+        (By.ID, "uploaded-files"), source.name
+    ))
+    visit("/download")
+    wait.until(EC.element_to_be_clickable(
+        (By.LINK_TEXT, source.name)
+    )).click()
     destination = download_dir / source.name
     wait.until(lambda _: destination.is_file())
     assert destination.read_bytes() == content
