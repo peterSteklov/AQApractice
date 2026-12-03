@@ -1,0 +1,36 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python
+cachedir: .pytest_cache
+metadata: {'Python': '3.12.16', 'Platform': 'macOS-15.6.1-arm64-arm-64bit', 'Packages': {'pytest': '9.2.0', 'pluggy': '1.7.0'}, 'Plugins': {'xdist': '3.8.0', 'metadata': '3.1.1', 'html': '4.2.0'}}
+rootdir: /Users/unk_tabasco/Documents/qa_practice/labs-variant-10
+configfile: pytest.ini
+plugins: xdist-3.8.0, metadata-3.1.1, html-4.2.0
+collecting ... collected 1 item
+
+experiments/test_lab05_iframe_editor.py::test_type_inside_editor_frame FAILED [100%]
+
+=================================== FAILURES ===================================
+________________________ test_type_inside_editor_frame _________________________
+
+driver = <selenium.webdriver.chrome.webdriver.WebDriver (session="bd2421cbe062cc921bb4a7e69cbf26f5")>
+visit = <function visit.<locals>.<lambda> at 0x103526fc0>
+wait = <selenium.webdriver.support.wait.WebDriverWait (session="bd2421cbe062cc921bb4a7e69cbf26f5")>
+
+    def test_type_inside_editor_frame(driver, visit, wait):
+        visit("/iframe")
+        wait.until(EC.frame_to_be_available_and_switch_to_it(
+            (By.CSS_SELECTOR, ".tox-edit-area iframe")
+        ))
+        try:
+            editor = wait.until(EC.element_to_be_clickable((By.ID, "tinymce")))
+            assert editor.get_property("isContentEditable")
+            editor.send_keys("Variant 10 editor input")
+>           assert "Variant 10 editor input" in editor.text
+E           assert 'Variant 10 editor input' in 'Your content goes here.'
+E            +  where 'Your content goes here.' = <selenium.webdriver.remote.webelement.WebElement (session="bd2421cbe062cc921bb4a7e69cbf26f5", element="f.4D0B3CCF5160E34A16C5579BAFBB207E.d.4EC71F787B564355F6D7D0F8D6CEA186.e.15")>.text
+
+experiments/test_lab05_iframe_editor.py:16: AssertionError
+- Generated html report: file:///Users/unk_tabasco/Documents/qa_practice/labs-variant-10/artifacts/lab05-editor/report.html -
+=========================== short test summary info ============================
+FAILED experiments/test_lab05_iframe_editor.py::test_type_inside_editor_frame
+============================== 1 failed in 3.70s ===============================

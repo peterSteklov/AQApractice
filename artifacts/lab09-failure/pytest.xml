@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="13.882" timestamp="2026-12-03T22:28:35.291646+04:00" hostname="antons-MacBook-Pro.local"><testcase classname="experiments.test_lab09_screenshot" name="test_intentionally_wrong_heading" time="13.779"><failure message="selene.core.exceptions.TimeoutException: Message: &#10;&#10;Timed out after 10.0s, while waiting for:&#10;browser.element(('css selector', '.example h2')).has exact text Intentionally incorrect heading&#10;&#10;Reason: AssertionError: actual text: Login Page&#10;Screenshot: file:///Users/unk_tabasco/Documents/qa_practice/labs-variant-10/artifacts/lab09-failure/selene/1796322515261.png&#10;PageSource: file:///Users/unk_tabasco/Documents/qa_practice/labs-variant-10/artifacts/lab09-failure/selene/1796322515261.html">fn = &lt;selene.core.conditions.ElementCondition object at 0x1033b3e30&gt;
+
+    def logic(fn: Callable[[E], R]) -&gt; R:
+        finish_time = time.time() + self._timeout
+    
+        while True:
+            try:
+&gt;               return fn(self.entity)
+                       ^^^^^^^^^^^^^^^
+
+.venv/lib/python3.12/site-packages/selene/core/wait.py:119: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.venv/lib/python3.12/site-packages/selene/core/condition.py:174: in __call__
+    return self._fn(entity)
+           ^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+entity = &lt;selene.core.entity.Element object at 0x1033b3dd0&gt;
+
+    def fn(entity: E) -&gt; None:
+        query_to_str = str(query)
+        result = (
+            query.__name__ if query_to_str.startswith('&lt;function') else query_to_str
+        )
+        actual = query(entity)
+        if not predicate(actual):
+&gt;           raise AssertionError(f'actual {result}: {actual}')
+E           AssertionError: actual text: Login Page
+
+.venv/lib/python3.12/site-packages/selene/core/condition.py:146: AssertionError
+
+During handling of the above exception, another exception occurred:
+
+selene_browser = &lt;selene.core._browser.Browser object at 0x1033b3d10&gt;
+
+    def test_intentionally_wrong_heading(selene_browser):
+        selene_browser.open("/login")
+&gt;       selene_browser.element(".example h2").should(
+            have.exact_text("Intentionally incorrect heading")
+        )
+
+experiments/test_lab09_screenshot.py:8: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.venv/lib/python3.12/site-packages/selene/core/entity.py:132: in should
+    self.wait.for_(condition)
+.venv/lib/python3.12/site-packages/selene/core/wait.py:150: in for_
+    return self._decorator(self)(logic)(fn)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+fn = &lt;selene.core.conditions.ElementCondition object at 0x1033b3e30&gt;
+
+    def logic(fn: Callable[[E], R]) -&gt; R:
+        finish_time = time.time() + self._timeout
+    
+        while True:
+            try:
+                return fn(self.entity)
+            except Exception as reason:
+                if time.time() &gt; finish_time:
+                    reason_string = '{name}: {message}'.format(
+                        name=reason.__class__.__name__,
+                        message=getattr(reason, "msg", str(reason)),
+                    )
+                    # TODO: think on how can we improve logging failures in selene, e.g. reverse msg and stacktrace
+                    # stacktrace = getattr(reason, 'stacktrace', None)
+                    # TODO: should we have an option to turn on stacktrace logging?
+                    timeout = self._timeout
+                    entity = self.entity
+    
+                    # if it's a normal function, it should have __qualname__,
+                    # then use it, otherwise use str(fn)
+                    fn_name = getattr(
+                        fn,
+                        '__qualname__',
+                        getattr(fn, '__str__', lambda: str(fn))(),
+                    )
+    
+                    failure = TimeoutException(
+                        f'\n'
+                        f'\nTimed out after {timeout}s, while waiting for:'
+                        f'\n{entity}.{fn_name}'
+                        f'\n'
+                        f'\nReason: {reason_string}'
+                    )
+    
+&gt;                   raise self._hook_failure(failure)
+E                   selene.core.exceptions.TimeoutException: Message: 
+E                   
+E                   Timed out after 10.0s, while waiting for:
+E                   browser.element(('css selector', '.example h2')).has exact text Intentionally incorrect heading
+E                   
+E                   Reason: AssertionError: actual text: Login Page
+E                   Screenshot: file:///Users/unk_tabasco/Documents/qa_practice/labs-variant-10/artifacts/lab09-failure/selene/1796322515261.png
+E                   PageSource: file:///Users/unk_tabasco/Documents/qa_practice/labs-variant-10/artifacts/lab09-failure/selene/1796322515261.html
+
+.venv/lib/python3.12/site-packages/selene/core/wait.py:148: TimeoutException</failure><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase></testsuite></testsuites>

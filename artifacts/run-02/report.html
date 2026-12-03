@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8"/>
+    <title id="head-title">report.html</title>
+      <style type="text/css">body {
+  font-family: Helvetica, Arial, sans-serif;
+  font-size: 12px;
+  /* do not increase min-width as some may use split screens */
+  min-width: 800px;
+  color: #999;
+}
+
+h1 {
+  font-size: 24px;
+  color: black;
+}
+
+h2 {
+  font-size: 16px;
+  color: black;
+}
+
+p {
+  color: black;
+}
+
+a {
+  color: #999;
+}
+
+table {
+  border-collapse: collapse;
+}
+
+/******************************
+ * SUMMARY INFORMATION
+ ******************************/
+#environment td {
+  padding: 5px;
+  border: 1px solid #e6e6e6;
+  vertical-align: top;
+}
+#environment tr:nth-child(odd) {
+  background-color: #f6f6f6;
+}
+#environment ul {
+  margin: 0;
+  padding: 0 20px;
+}
+
+/******************************
+ * TEST RESULT COLORS
+ ******************************/
+span.passed,
+.passed .col-result {
+  color: green;
+}
+
+span.skipped,
+span.xfailed,
+span.rerun,
+.skipped .col-result,
+.xfailed .col-result,
+.rerun .col-result {
+  color: orange;
+}
+
+span.error,
+span.failed,
+span.xpassed,
+.error .col-result,
+.failed .col-result,
+.xpassed .col-result {
+  color: red;
+}
+
+.col-links__extra {
+  margin-right: 3px;
+}
+
+/******************************
+ * RESULTS TABLE
+ *
+ * 1. Table Layout
+ * 2. Extra
+ * 3. Sorting items
+ *
+ ******************************/
+/*------------------
+ * 1. Table Layout
+ *------------------*/
+#results-table {
+  border: 1px solid #e6e6e6;
+  color: #999;
+  font-size: 12px;
+  width: 100%;
+}
+#results-table th,
+#results-table td {
+  padding: 5px;
+  border: 1px solid #e6e6e6;
+  text-align: left;
+}
+#results-table th {
+  font-weight: bold;
+}
+
+/*------------------
+ * 2. Extra
+ *------------------*/
+.logwrapper {
+  max-height: 230px;
+  overflow-y: scroll;
+  background-color: #e6e6e6;
+}
+.logwrapper.expanded {
+  max-height: none;
+}
+.logwrapper.expanded .logexpander:after {
+  content: "collapse [-]";
+}
+.logwrapper .logexpander {
+  z-index: 1;
+  position: sticky;
+  top: 10px;
+  width: max-content;
+  border: 1px solid;
+  border-radius: 3px;
+  padding: 5px 7px;
+  margin: 10px 0 10px calc(100% - 80px);
+  cursor: pointer;
+  background-color: #e6e6e6;
+}
+.logwrapper .logexpander:after {
+  content: "expand [+]";
+}
+.logwrapper .logexpander:hover {
+  color: #000;
+  border-color: #000;
+}
+.logwrapper .log {
+  min-height: 40px;
+  position: relative;
+  top: -50px;
+  height: calc(100% + 50px);
+  border: 1px solid #e6e6e6;
+  color: black;
+  display: block;
+  font-family: "Courier New", Courier, monospace;
+  padding: 5px;
+  padding-right: 80px;
+  white-space: pre-wrap;
+}
+
+div.media {
+  border: 1px solid #e6e6e6;
+  float: right;
+  height: 240px;
+  margin: 0 5px;
+  overflow: hidden;
+  width: 320px;
+}
+
+.media-container {
+  display: grid;
+  grid-template-columns: 25px auto 25px;
+  align-items: center;
+  flex: 1 1;
+  overflow: hidden;
+  height: 200px;
+}
+
+.media-container--fullscreen {
+  grid-template-columns: 0px auto 0px;
+}
+
+.media-container__nav--right,
+.media-container__nav--left {
+  text-align: center;
+  cursor: pointer;
+}
+
+.media-container__viewport {
+  cursor: pointer;
+  text-align: center;
+  height: inherit;
+}
+.media-container__viewport img,
+.media-container__viewport video {
+  object-fit: cover;
+  width: 100%;
+  max-height: 100%;
+}
+
+.media__name,
+.media__counter {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-around;
+  flex: 0 0 25px;
+  align-items: center;
+}
+
+.collapsible td:not(.col-links) {
+  cursor: pointer;
+}
+.collapsible td:not(.col-links):hover::after {
+  color: #bbb;
+  font-style: italic;
+  cursor: pointer;
+}
+
+.col-result {
+  width: 130px;
+}
+.col-result:hover::after {
+  content: " (hide details)";
+}
+
+.col-result.collapsed:hover::after {
+  content: " (show details)";
+}
+
+#environment-header h2:hover::after {
+  content: " (hide details)";
+  color: #bbb;
+  font-style: italic;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+#environment-header.collapsed h2:hover::after {
+  content: " (show details)";
+  color: #bbb;
+  font-style: italic;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+/*------------------
+ * 3. Sorting items
+ *------------------*/
+.sortable {
+  cursor: pointer;
+}
+.sortable.desc:after {
+  content: " ";
+  position: relative;
+  left: 5px;
+  bottom: -12.5px;
+  border: 10px solid #4caf50;
+  border-bottom: 0;
+  border-left-color: transparent;
+  border-right-color: transparent;
+}
+.sortable.asc:after {
+  content: " ";
+  position: relative;
+  left: 5px;
+  bottom: 12.5px;
+  border: 10px solid #4caf50;
+  border-top: 0;
+  border-left-color: transparent;
+  border-right-color: transparent;
+}
+
+.hidden, .summary__reload__button.hidden {
+  display: none;
+}
+
+.summary__data {
+  flex: 0 0 550px;
+}
+.summary__reload {
+  flex: 1 1;
+  display: flex;
+  justify-content: center;
+}
+.summary__reload__button {
+  flex: 0 0 300px;
+  display: flex;
+  color: white;
+  font-weight: bold;
+  background-color: #4caf50;
+  text-align: center;
+  justify-content: center;
+  align-items: center;
+  border-radius: 3px;
+  cursor: pointer;
+}
+.summary__reload__button:hover {
+  background-color: #46a049;
+}
+.summary__spacer {
+  flex: 0 0 550px;
+}
+
+.controls {
+  display: flex;
+  justify-content: space-between;
+}
+
+.filters,
+.collapse {
+  display: flex;
+  align-items: center;
+}
+.filters button,
+.collapse button {
+  color: #999;
+  border: none;
+  background: none;
+  cursor: pointer;
+  text-decoration: underline;
+}
+.filters button:hover,
+.collapse button:hover {
+  color: #ccc;
+}
+
+.filter__label {
+  margin-right: 10px;
+}
+
+      </style>
+    
+  </head>
+  <body>
+    <h1 id="title">report.html</h1>
+    <p>Report generated on 03-Dec-2026 at 22:32:56 by <a href="https://pypi.python.org/pypi/pytest-html">pytest-html</a>
+        v4.2.0</p>
+    <div id="environment-header">
+      <h2>Environment</h2>
+    </div>
+    <table id="environment"></table>
+    <!-- TEMPLATES -->
+      <template id="template_environment_row">
+      <tr>
+        <td></td>
+        <td></td>
+      </tr>
+    </template>
+    <template id="template_results-table__body--empty">
+      <tbody class="results-table-row">
+        <tr id="not-found-message">
+          <td colspan="4">No results found. Check the filters.</td>
+        </tr>
+      </tbody>
+    </template>
+    <template id="template_results-table__tbody">
+      <tbody class="results-table-row">
+        <tr class="collapsible">
+        </tr>
+        <tr class="extras-row">
+          <td class="extra" colspan="4">
+            <div class="extraHTML"></div>
+            <div class="media">
+              <div class="media-container">
+                  <div class="media-container__nav--left">&lt;</div>
+                  <div class="media-container__viewport">
+                    <img src="" />
+                    <video controls>
+                      <source src="" type="video/mp4">
+                    </video>
+                  </div>
+                  <div class="media-container__nav--right">&gt;</div>
+                </div>
+                <div class="media__name"></div>
+                <div class="media__counter"></div>
+            </div>
+            <div class="logwrapper">
+              <div class="logexpander"></div>
+              <div class="log"></div>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </template>
+    <!-- END TEMPLATES -->
+    <div class="summary">
+      <div class="summary__data">
+        <h2>Summary</h2>
+        <div class="additional-summary prefix">
+        </div>
+        <p class="run-count">77 tests took 00:01:41.</p>
+        <p class="filter">(Un)check the boxes to filter the results.</p>
+        <div class="summary__reload">
+          <div class="summary__reload__button hidden" onclick="location.reload()">
+            <div>There are still tests running. <br />Reload this page to get the latest results!</div>
+          </div>
+        </div>
+        <div class="summary__spacer"></div>
+        <div class="controls">
+          <div class="filters">
+            <input checked="true" class="filter" name="filter_checkbox" type="checkbox" data-test-result="failed" >
+            <span class="failed">1 Failed,</span>
+            <input checked="true" class="filter" name="filter_checkbox" type="checkbox" data-test-result="passed" >
+            <span class="passed">76 Passed,</span>
+            <input checked="true" class="filter" name="filter_checkbox" type="checkbox" data-test-result="skipped" disabled>
+            <span class="skipped">0 Skipped,</span>
+            <input checked="true" class="filter" name="filter_checkbox" type="checkbox" data-test-result="xfailed" disabled>
+            <span class="xfailed">0 Expected failures,</span>
+            <input checked="true" class="filter" name="filter_checkbox" type="checkbox" data-test-result="xpassed" disabled>
+            <span class="xpassed">0 Unexpected passes,</span>
+            <input checked="true" class="filter" name="filter_checkbox" type="checkbox" data-test-result="error" disabled>
+            <span class="error">0 Errors,</span>
+            <input checked="true" class="filter" name="filter_checkbox" type="checkbox" data-test-result="rerun" disabled>
+            <span class="rerun">0 Reruns</span>
+            <input checked="true" class="filter" name="filter_checkbox" type="checkbox" data-test-result="retried" disabled>
+            <span class="retried">0 Retried,</span>
+          </div>
+          <div class="collapse">
+            <button id="show_all_details">Show all details</button>&nbsp;/&nbsp;<button id="hide_all_details">Hide all details</button>
+          </div>
+        </div>
+      </div>
+      <div class="additional-summary summary">
+      </div>
+      <div class="additional-summary postfix">
+      </div>
+    </div>
+    <table id="results-table">
+      <thead id="results-table-head">
+        <tr>
+          <th class="sortable" data-column-type="result">Result</th>
+          <th class="sortable" data-column-type="testId">Test</th>
+          <th class="sortable" data-column-type="duration">Duration</th>
+          <th>Links</th>
+        </tr>
+      </thead>
+    </table>
+  <footer>
+    <div id="data-container" data-jsonblob="{&#34;environment&#34;: {&#34;Python&#34;: &#34;3.12.16&#34;, &#34;Platform&#34;: &#34;macOS-15.6.1-arm64-arm-64bit&#34;, &#34;Packages&#34;: {&#34;pytest&#34;: &#34;9.2.0&#34;, &#34;pluggy&#34;: &#34;1.7.0&#34;}, &#34;Plugins&#34;: {&#34;xdist&#34;: &#34;3.8.0&#34;, &#34;metadata&#34;: &#34;3.1.1&#34;, &#34;html&#34;: &#34;4.2.0&#34;}}, &#34;tests&#34;: {&#34;tests/test_lab01.py::test_add_element&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab01.py::test_add_element&#34;, &#34;duration&#34;: &#34;00:00:03&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab01.py::test_add_element&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:03&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw1] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab02.py::test_greeting_hidden_during_loading[2]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab02.py::test_greeting_hidden_during_loading[2]&#34;, &#34;duration&#34;: &#34;00:00:03&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab02.py::test_greeting_hidden_during_loading[2]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:03&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw2] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab01.py::test_valid_login&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab01.py::test_valid_login&#34;, &#34;duration&#34;: &#34;00:00:04&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab01.py::test_valid_login&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:04&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw0] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab01.py::test_delete_element&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab01.py::test_delete_element&#34;, &#34;duration&#34;: &#34;00:00:03&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab01.py::test_delete_element&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:03&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw1] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab01.py::test_wrong_password&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab01.py::test_wrong_password&#34;, &#34;duration&#34;: &#34;00:00:03&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab01.py::test_wrong_password&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:03&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw0] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab01.py::test_added_element_count&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab01.py::test_added_element_count&#34;, &#34;duration&#34;: &#34;00:00:02&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab01.py::test_added_element_count&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:02&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw1] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab01.py::test_empty_login&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab01.py::test_empty_login&#34;, &#34;duration&#34;: &#34;00:00:03&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab01.py::test_empty_login&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:03&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw0] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab02.py::test_remove_restore_and_select_checkbox&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab02.py::test_remove_restore_and_select_checkbox&#34;, &#34;duration&#34;: &#34;00:00:09&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab02.py::test_remove_restore_and_select_checkbox&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:09&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw2] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab01.py::test_logout&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab01.py::test_logout&#34;, &#34;duration&#34;: &#34;00:00:03&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab01.py::test_logout&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:03&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw0] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab01.py::test_checkbox_can_be_selected_and_cleared[first]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab01.py::test_checkbox_can_be_selected_and_cleared[first]&#34;, &#34;duration&#34;: &#34;00:00:03&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab01.py::test_checkbox_can_be_selected_and_cleared[first]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:03&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw0] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab02.py::test_hello_world[1]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab02.py::test_hello_world[1]&#34;, &#34;duration&#34;: &#34;00:00:08&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab02.py::test_hello_world[1]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:08&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw1] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab02.py::test_enable_and_type&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab02.py::test_enable_and_type&#34;, &#34;duration&#34;: &#34;00:00:06&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab02.py::test_enable_and_type&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:06&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw2] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab01.py::test_checkbox_can_be_selected_and_cleared[second]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab01.py::test_checkbox_can_be_selected_and_cleared[second]&#34;, &#34;duration&#34;: &#34;00:00:05&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab01.py::test_checkbox_can_be_selected_and_cleared[second]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:05&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw0] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab02.py::test_hello_world[2]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab02.py::test_hello_world[2]&#34;, &#34;duration&#34;: &#34;00:00:08&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab02.py::test_hello_world[2]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:08&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw1] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab02.py::test_disable_input&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab02.py::test_disable_input&#34;, &#34;duration&#34;: &#34;00:00:09&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab02.py::test_disable_input&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:09&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw2] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab03.py::test_empty_fields&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab03.py::test_empty_fields&#34;, &#34;duration&#34;: &#34;00:00:06&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab03.py::test_empty_fields&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:06&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw0] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab02.py::test_greeting_hidden_during_loading[1]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab02.py::test_greeting_hidden_during_loading[1]&#34;, &#34;duration&#34;: &#34;00:00:03&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab02.py::test_greeting_hidden_during_loading[1]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:03&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw1] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab03.py::test_successful_login&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab03.py::test_successful_login&#34;, &#34;duration&#34;: &#34;00:00:03&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab03.py::test_successful_login&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:03&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw2] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab03.py::test_logout&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab03.py::test_logout&#34;, &#34;duration&#34;: &#34;00:00:03&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab03.py::test_logout&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:03&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw0] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab04.py::test_login_data[empty-pass]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab04.py::test_login_data[empty-pass]&#34;, &#34;duration&#34;: &#34;00:00:04&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab04.py::test_login_data[empty-pass]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:04&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw1] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n\n----------------------------- Captured stdout call -----------------------------\nYour password is invalid!\n\u00d7\n&#34;}], &#34;tests/test_lab03.py::test_wrong_password&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab03.py::test_wrong_password&#34;, &#34;duration&#34;: &#34;00:00:03&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab03.py::test_wrong_password&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:03&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw2] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab03.py::test_add_three&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab03.py::test_add_three&#34;, &#34;duration&#34;: &#34;00:00:03&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab03.py::test_add_three&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:03&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw0] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab04.py::test_checkbox_data[checked]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab04.py::test_checkbox_data[checked]&#34;, &#34;duration&#34;: &#34;00:00:03&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab04.py::test_checkbox_data[checked]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:03&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw1] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n\n----------------------------- Captured stdout call -----------------------------\ncheckbox 1 True\n&#34;}], &#34;tests/test_lab03.py::test_remove_last&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab03.py::test_remove_last&#34;, &#34;duration&#34;: &#34;00:00:02&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab03.py::test_remove_last&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:02&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw0] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab05.py::test_child_title_and_heading&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab05.py::test_child_title_and_heading&#34;, &#34;duration&#34;: &#34;00:00:03&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab05.py::test_child_title_and_heading&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:03&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw2] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab04.py::test_checkbox_data[unchecked]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab04.py::test_checkbox_data[unchecked]&#34;, &#34;duration&#34;: &#34;00:00:02&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab04.py::test_checkbox_data[unchecked]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:02&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw1] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n\n----------------------------- Captured stdout call -----------------------------\ncheckbox 1 False\n&#34;}], &#34;tests/test_lab04.py::test_status_code[status-200]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab04.py::test_status_code[status-200]&#34;, &#34;duration&#34;: &#34;00:00:02&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab04.py::test_status_code[status-200]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:02&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw1] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n\n----------------------------- Captured stdout call -----------------------------\nThis page returned a 200 status code.\n\nFor a definition and common list of HTTP status codes, go here\n&#34;}], &#34;tests/test_lab05.py::test_child_closes_and_origin_is_restored&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab05.py::test_child_closes_and_origin_is_restored&#34;, &#34;duration&#34;: &#34;00:00:04&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab05.py::test_child_closes_and_origin_is_restored&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:04&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw2] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab04.py::test_status_code[status-404]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab04.py::test_status_code[status-404]&#34;, &#34;duration&#34;: &#34;00:00:04&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab04.py::test_status_code[status-404]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:04&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw1] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n\n----------------------------- Captured stdout call -----------------------------\nThis page returned a 404 status code.\n\nFor a definition and common list of HTTP status codes, go here\n&#34;}], &#34;tests/test_lab05.py::test_dialog[accept-alert]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab05.py::test_dialog[accept-alert]&#34;, &#34;duration&#34;: &#34;00:00:05&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab05.py::test_dialog[accept-alert]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:05&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw2] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab04.py::test_status_code[status-500]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab04.py::test_status_code[status-500]&#34;, &#34;duration&#34;: &#34;00:00:03&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab04.py::test_status_code[status-500]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:03&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw1] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n\n----------------------------- Captured stdout call -----------------------------\nThis page returned a 500 status code.\n\nFor a definition and common list of HTTP status codes, go here\n&#34;}], &#34;tests/test_lab04.py::test_login_data[valid]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab04.py::test_login_data[valid]&#34;, &#34;duration&#34;: &#34;00:00:11&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab04.py::test_login_data[valid]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:11&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw0] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n\n----------------------------- Captured stdout call -----------------------------\nYou logged into a secure area!\n\u00d7\n&#34;}], &#34;tests/test_lab05.py::test_dialog[cancel-confirm]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab05.py::test_dialog[cancel-confirm]&#34;, &#34;duration&#34;: &#34;00:00:03&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab05.py::test_dialog[cancel-confirm]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:03&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw2] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab05.py::test_opens_distinct_window&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab05.py::test_opens_distinct_window&#34;, &#34;duration&#34;: &#34;00:00:02&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab05.py::test_opens_distinct_window&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:02&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw1] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab05.py::test_dialog[fill-prompt]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab05.py::test_dialog[fill-prompt]&#34;, &#34;duration&#34;: &#34;00:00:03&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab05.py::test_dialog[fill-prompt]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:03&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw2] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab04.py::test_login_data[wrong-password]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab04.py::test_login_data[wrong-password]&#34;, &#34;duration&#34;: &#34;00:00:03&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab04.py::test_login_data[wrong-password]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:03&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw0] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n\n----------------------------- Captured stdout call -----------------------------\nYour password is invalid!\n\u00d7\n&#34;}], &#34;tests/test_lab06.py::test_slider[0]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab06.py::test_slider[0]&#34;, &#34;duration&#34;: &#34;00:00:02&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab06.py::test_slider[0]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:02&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw1] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab05.py::test_nested_frames&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab05.py::test_nested_frames&#34;, &#34;duration&#34;: &#34;00:00:02&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab05.py::test_nested_frames&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:02&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw2] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab04.py::test_login_data[unknown-user]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab04.py::test_login_data[unknown-user]&#34;, &#34;duration&#34;: &#34;00:00:04&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab04.py::test_login_data[unknown-user]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:04&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw0] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n\n----------------------------- Captured stdout call -----------------------------\nYour username is invalid!\n\u00d7\n&#34;}], &#34;tests/test_lab06.py::test_slider[2.5]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab06.py::test_slider[2.5]&#34;, &#34;duration&#34;: &#34;00:00:03&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab06.py::test_slider[2.5]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:03&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw1] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab06.py::test_select_each_option[2-Option 2]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab06.py::test_select_each_option[2-Option 2]&#34;, &#34;duration&#34;: &#34;00:00:02&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab06.py::test_select_each_option[2-Option 2]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:02&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw2] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab06.py::test_slider[5]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab06.py::test_slider[5]&#34;, &#34;duration&#34;: &#34;00:00:03&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab06.py::test_slider[5]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:03&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw1] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab06.py::test_hover_reveals_caption[1]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab06.py::test_hover_reveals_caption[1]&#34;, &#34;duration&#34;: &#34;00:00:03&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab06.py::test_hover_reveals_caption[1]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:03&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw2] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab04.py::test_login_data[empty-user]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab04.py::test_login_data[empty-user]&#34;, &#34;duration&#34;: &#34;00:00:03&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab04.py::test_login_data[empty-user]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:03&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw0] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n\n----------------------------- Captured stdout call -----------------------------\nYour username is invalid!\n\u00d7\n&#34;}], &#34;tests/test_lab06.py::test_slider_stays_at_upper_boundary&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab06.py::test_slider_stays_at_upper_boundary&#34;, &#34;duration&#34;: &#34;00:00:02&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab06.py::test_slider_stays_at_upper_boundary&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:02&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw1] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab06.py::test_keys[\\ue00c-ESCAPE]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab06.py::test_keys[\\ue00c-ESCAPE]&#34;, &#34;duration&#34;: &#34;00:00:02&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab06.py::test_keys[\\ue00c-ESCAPE]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:02&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw0] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab06.py::test_hover_reveals_caption[2]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab06.py::test_hover_reveals_caption[2]&#34;, &#34;duration&#34;: &#34;00:00:03&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab06.py::test_hover_reveals_caption[2]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:03&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw2] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab06.py::test_select_each_option[1-Option 1]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab06.py::test_select_each_option[1-Option 1]&#34;, &#34;duration&#34;: &#34;00:00:02&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab06.py::test_select_each_option[1-Option 1]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:02&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw1] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab06.py::test_keys[\\ue004-TAB]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab06.py::test_keys[\\ue004-TAB]&#34;, &#34;duration&#34;: &#34;00:00:02&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab06.py::test_keys[\\ue004-TAB]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:02&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw0] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab06.py::test_hover_reveals_caption[3]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab06.py::test_hover_reveals_caption[3]&#34;, &#34;duration&#34;: &#34;00:00:04&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab06.py::test_hover_reveals_caption[3]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:04&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw2] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab06.py::test_keys[\\ue012-LEFT]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab06.py::test_keys[\\ue012-LEFT]&#34;, &#34;duration&#34;: &#34;00:00:03&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab06.py::test_keys[\\ue012-LEFT]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:03&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw1] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab06.py::test_keys[\\ue007-ENTER]&#34;: [{&#34;extras&#34;: [{&#34;name&#34;: &#34;Browser on failure&#34;, &#34;format_type&#34;: &#34;image&#34;, &#34;content&#34;: &#34;data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABaAAAANZCAIAAAB2jw50AAAQAElEQVR4nOzdBXgU194H4CEJXtzdKtRdqLu7u7u7UXej7kZv3d3dXahRpYW2aHEnJPD9k+ndmxsj0N42w/e+T+CZnZ2dPXN2Zvac38gWdOjVIQEAAADIsrwEAAAAIOMEHAAAAEDmCTgAAACAzBNwAAAAAJkn4AAAAAAyT8ABAAAAZJ6AAwAAAMg8AQcAAACQeQIOAAAAIPMEHAAAAEDmCTgAAACAzBNwAAAAAJkn4AAAAAAyT8ABAAAAZJ6AAwAAAMg8AQcAAACQeQIOAAAAIPMEHAAAAEDmCTgAAACAzBNwAAAAAJkn4AAAAAAyT8ABAAAAZJ6AAwAAAMg8AQcAAACQeQIOAAAAIPP+voCjQYMG1Tybn5dXr1693MMunTqfd8Y5D/zrng7tOyQAAAAA1SpI/hbPPfp0927dRo8ZPXXq1IrPFhQUtG/XPgZWXKtP74UWufKSfm1at0mfWnXlVR554rHkr7DIQgtfftFlBfn5ZUe+9Norl111eQIAAABk2d8RcOTl5XXr2jUGWrdqPanepNmzZzdt2jR9qrCwcNLkyS1btKhTp048XGfNtceMGTN9xozca+vVrZf8RSZMnNCoYcM0SUnNKJwxduzYBAAAAMi4v+MSlWWWXDrNL869+IKV1l71hNNOzj312puvr77BWptut8XMmTPj4WqrrPr+Rx/secDeyf/AiJEj19l0gyG/DMmNWWeTDW6/645k7i3QeIHttt42qd0yUcg5OvaIo5dZaumyY1q2aNn3hJNbtWyVzKVYCbt06tywYcOklllh2eWPOvSIBAAAgD/h7wg41lpjzfj/628G3vvgfZVOMHjIkCuvuzoGllpiyeR/rKioKDdc6fUyc5SXl/f0w0+cd/rZufNQaqFMFLIm+qy08mK9Fys7pkXz5ssuvWzLli2SudH3xFMevPO+Ky7ud9ctd9x8zQ2RdCT/Y2edesa9t99ZkymXXGLJVVfukwAAAPAn/B0Bx0K9Foz/TzmzbzXT3H7XHVOmTmn771tv1GYXn3thu7Ztk5Ibo+YntVUmCvm32XePvZZdaplX33jtxNNPue3O/hH6HHrAwcn/WEFBfp06Kh8AAOBv8nfcg+P8Sy+898H7fxj0Y/WT7bjHLm3btK04vlfPXn2PP3npJZfKy8t794P3jjz+6OJZs3LPNmjQYI+dd1t7zbV6L7RITDD4lyGvv/XGVddfk8ylJRZb/OD9Dlp5xRU///KL/Q876LADD9lq8y3bt203fsL4k8449b0P3o9pzjvjnFVWXLlTx47pSx6554HpM2ZMmzZtu912TMcsv8xyO267/QrLLd+mdZt44TfffXfldVd/89036bMtmrc4YJ/9Nt1wkwkTJ+xxwN5XXXz5ssssM2LEiAv7XfLG22/Wr1d/95133WGb7eK1u++/d+HMwnlb6jkWco6OPOSI30ePWnSR3t26dhv1+++33nHbdz98n5T+tM0RBx/Wrl27SZMm3XX/PR989OF+e+4Tn86pZ50WZbju8qve+/CDO++9e8XlVzhg7/1OOfO0unXrHrzfgd27dovlvfeh+2P6mMnlF1565313b735Vo0bNz6h70krLb/iDttu37Z162HDh195/dUjR42KaTbZcOMtN92soKBuLFRVhVxj1TVOPPr4OnXyPvz4w5v733rYgQd3aN/htHPOjKfWW3vdHbfd7thTTpwyZUo68YK9Fpo9e9Yt/W8rKi766eefXnn91cLCwqT0opUjDj58qSWWLC6e+fxLLz721BMx8rgjjp5RWHjtTdfH8B677N6rR8+zLjgnhuOTXXO1NaLYX3z55TU3XhezqrTwc7T1FlttsM76jRo1/PDjj/51712504gO2vfAVVZaKT6px59+8sVXXoqyRe1FZebVyfvhpx8vueLSmTOLEgAAAKrwd5zBMXTYsLffe2eOk/00+Of3P/qg3Mjo6z75wKN9Vl6lUaNG0atfd611jjni6NyzBQUFzzz8xLFHHL3U4kv++NOP9erV673wItEtvOf2O6PLndTY8489/dBd96+39joLNF5guaWXfe7Rpw8/6NDoz0cXPeKGm666Pp1s2PBhrVq2LPvuYeSokenD6LTffdu/ttxsi0gixowdEy9cc7XVH7rrvih8Upo7vPvKm/vsvle7tm2jz3zXLXesstLKEWpEiHDu6WdtvvGmn77z4fFHHRsPY0lPPu6EeV7q6gtZEz2799huq227du76xZdfdO7Y+ey+Z7Rq2ap5s2aXXnBxp46dIlCIGZ5w1HErLLv8pMmTFl5woSYLNImufpvWbddeY614+fprr9e0SZNZs4ovv/CSbl27vvHOWzEc0y+9ZMmtNDp27Nj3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+nU3XTf38IWXX4i/SqeMXCPSjaQ0s7jntnt22WGX3Xba7dp+16bPRppwYb8LGzVsdOwRx+675765V3Xp0iUma7JAyc/QNm3SdP+991+tz2oxfPsNt2+9xdbJPPnsi8/KPuzRvceuO+566IGH5sZ88NEHUZ4brryhW5du6ZjnXnyuuLg4Qocd9tghPYfixqtvjLtL4+UAABAASURBVBBh8403v7f/vek08ey+h5SUvKi4qN9V/dKRJx93cpRzycWX3G6r7V599tWN1t8oRj77wrNp1b306kvpZBHirLvWussvs/xB+x705otvdmjfIUa+/NrL6bP97+5/Ub+LktKLa2674bYtNtnilONPiWr549m7+j/1bMnpJE8880RatkhVInxZcfkVV1tltXNPP/fhex5OSoOk9z98PwEAAPgTBBzMn6LDXPGKkhP6npD7HdayjjrhqHQgQor27dqnw5tutGluglxv/8B9D8yNjBTgm+++yT2cOHFiBCirrrxqek7HPBg6bOi1N16be7jBuht07tQ5Aog9dtmj7GTnn3X+VptvtcpKq6QPY4L8/Pwrrr0iPRsigobII9KnunbuGlFCOjzk1yG/Df1tyJAhuRr4+LOPZ8/+464hDRs2vOqSqyI0ifRkZtHMsidofPLZf67Zicrpf2P/GPjw4w/j/5GjRvY9q2/61PFHH5+72UcUL/eSt997O/7/bMAfwc2w4cMGDxmcezaqKxYnBj79/NMEAADgTxBwMH8aPmJ49OSvv+L6NVdfMzdy9JjRl199ebkpB34zMI0GktLzC6qaW3Tmk9LIoGzv/e77784Np9df7LX7XkmNRQknTZ4UAxMmTHj1jVe332373G0slllqmYvOuajSV0UoEP9vvcXW6RUxEcoUFRc99OhD6bOL9l607MSNGzXODQ/4ckDrVq1zD6+/+fqNt974xttu/P7H7+Nh06ZN777t7rP6nhU5RevW/5lsrwP3ir+HHnsorYGllljqvjvu23v3vWP42RefzU22YM8Fc8MN6jfIDb/34Xvxf9u2bXOLvOp6qx53ynEvv/ZyGrXsvdve6UkiCQAAwJ9QZ/z40QnUJqNH/96rV++5f12y1U5b5W5OEW67/rZNNtzk58E/r7b+amUne/HJF5dYbIncwyefefLgow7OPcyd8jBq1Kghvw7JjR/48cDmzZvHwGeff7bZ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8SWvv+L6Xj17pQ8jp1h747WjBho3alz2mp0tNtnisgsva7JAk9yYmOFt/7rt+Zeej6AkN7Jbl24H73/wXrv957Kdu++/+8TTToxwJJKXsleyHH/U8UcfdnTkLAkAANnhZ2KphQQc1DrzEHD8hWbNmvXjTz9Omjypc8fO7dq2q37i7XfbPnr166617t233Z3UJhFwRELRtXPXrl265n4QN+ergV91aN+hVctWkVxExhERRu+Fezdt2rTcZO99+N7yyyxfUFAw8NuBI0aOaN+ufcQT1fzWSWFhYUwZbxfpRsW5TZ02deA3A1dYboXp06d/+fWXUcM9uvWotHgAANR+Ag5qIQEHtc4/G3BUY8KECU8880TP7j1XX3X1dMwBhx/wzPPP/Ovmf1XzC6kAADD/EXBQCxUkQM2cevapjz35WAw8dPdDq62y2tRpU994642ePXquu9a6CQAAAP8o171DTb31zlvpwM233xz/97+z/+Qpk489/FgXWQAAAPzjBBxQU8su/cctRV969aWDjjjo/EvP79mj55ab+/kPAACAf56AA2rqrFPP6tC+Qzr81HNPdevS7aG7HirId50XAADAP0/fDGqqR/ceb7/09oeffDhixIgYXnLxJSv9+VgAAAD+fgIOmAuRaKy1+loJAAAAtYxLVAAAAIDME3AAAAAAmSfgAAAAADJPwAEAAABknoADAAAAyDwBBwAAAJB5Ag4AAAAg8wQcAAAAQOYJOAAAAIDME3AAAAAAmSfgAAAAADJPwAEAAABknoADAAAAyDwBBwAAAJB5Ag4AAAAg8wQcAAAAQOYJOAAAAIDME3AAAAAAmSfgAAAAADJPwAEAAABknoADAAAAyDwBBzAvxo4be9lVlx194tHvvP9Okh1FxUVX33D1x59+nPxFRo4a2e/qfoOHDE7mCwO+GHDFtVdMnTa14lOff/l5VN20adOSf9ToMaOjGIN+GlTzl1SzUHPlgUceePKZJ5Na49kXnr3ngXuS/6X3Pnzv+luuT8is+PhefePVZH5x0+03vfH2G0kt89BjDz3+1ONJrfE37Bn+vPguvvbGa2t5++GX336Jr5vhI4YnQKYIOJgf7HnAnvGXexh9sN33273POn0++uSjhP+Ny6687PJrLo+qrl+vflJa57+P/j2p9WYVz7qo30UffvxhxaeivTXq91HxfzI3nnr2qQg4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H3R8BSy18lJRe3NcvY847og4up77ODbbeLNqVrOqqquqL4KkwlYZWXl8mnsduFeksSXd5o3W3GanbUrusPPvVTGmGfRzyVUDcYC67CqazKu5rcn052NiK4gwKOotwrVYtGZN/+vcw5p/eaUTx1fwzVffHIsZkUG8bzXf8rFbiLQlvYdOmguUFalNhFaxlcUHEelMrPYxXNX75myw3gYxt75n9Y1lj1Viv0NKru+LmKPcZHP7LZ9UvW8pN+cINWK3GQPrrVWyP++z0h9XwFW8AKecanYm1e/tK1ZjJHexgZx3yXk33nZjbJ6RW0UGEet5fDRVfX3/GZU2w6p5o4qLE8se20isqPH5VlXPsalGChmLedARB8X4WLT0eqh4yV+y7QB/G2dwMD8od67+Qr0Wuvqyq+OL8OgTj777trtvv+H2S6+6NP0dyp49el587sVNFmiSThktlaT05h25oxAV7bfXftFwvO+h+2J4+623j2NHuadyWX50OG+65qaTTz/5wksvTE9Njy/gOFqelN4gMCmNOdJrbqMz2feEvvFdG0dRov+w274lvw4QjYYbrrwhPRM1xp961qmRziSl558fcfAR0dROx1c6fc6CvRY86diTLr784mgKJKU3CIzDsGV/5KzskYc4oBTtwmiFp7eFj5bKgfseWHHZ0/t49bu6X7r4EQOdc/o56fmuZc94T0oPwkfdXnvjtdFQizqvqjZS5V5b7mFSeuJrLGA0XqNlHAsbR+PT34mM8XfcdEfUw+HHHZ5OGfWz1eZbVVP/UeHxiZ970bnRZElKzxmO7kell6O3ad0mutxxUCta5FtutmU1y15R2dN/Kl26eaufWLToD1x/8/XxF/Vw6omnXnDJBb8O/TWeioBj+ozpd95zZxwOjYfR+kwLXG4pypVz2WWWjfnEUd/0eGy0kq+58ZqKd5VLF6fSWc3xszvhqBOil3LoMSX3uYx2fGwv0fYdNnxYei5DWeusuU50IHON8vXXWT9arrmbpFS/il7T75o4gJluU7mtstJtrfqFquGGsMTiJTf+ePOdN+Oga3QnKt2lTJgwIU1L40Dfor0Xffz+x+N46edffh77lth4058tDMNHDo8Pffr06enPB1T6M4TRK46mefSQY4nik61qHUhKw4s6eXWigZ6U7sfijSpe+NCubbtH73s0ugexQSWle4/rr7g+Kj+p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ZJ6AAwAAAMg8AQcAAACQeQIOAAAAIPMEHAAAAEDmCTgAAACAzBNwAAAAAJkn4AAAAAAyT8ABAAAAZJ6AAwAAAMg8AQcAAACQeQIOAAAAIPMEHAAAAEDmCTgAAACAzBNwAAAAAJkn4AAAAAAyT8ABAAAAZJ6AAwAAAMg8AQcAAACQeQIOAAAAIPMEHAAAAEDmCTgAAACAzBNwAAAAAJkn4AAAAAAyT8ABAAAAZJ6AAwAAAMg8AQcAAACQeQIOAAAAIPMEHAAAAEDmCTgAAACAzBNwAAAAAJkn4AAAAAAyT8ABAAAAZJ6AAwAAAMg8AQcAAACQeQIOAAAAIPMEHAAAAEDmCTgAAACAzBNwAAAAAJkn4AAAAAAyT8ABAAAAZJ6AAwAAAMg8AQcAAACQeQIOAAAAIPMEHAAAAEDmCTgAAACAzBNwAAAAAJkn4AAAAAAyT8ABAAAAZJ6AAwAAAMg8AQcAAACQeQIOAAAAIPMEHAAAAEDmCTgAAACAzBNwAAAAAJkn4AAAAAAyT8ABAAAAZJ6AAwAAAMg8AQcAAACQeQIOAAAAIPMEHAAAAEDmCTgAAACAzBNwAAAAAJkn4AAAAAAyT8ABAAAAZJ6AAwAAAMg8AQcAAACQeQIOAAAAIPMEHAAAAEDmCTgAAACAzBNwAAAAAJkn4AAAAAAyT8ABAAAAZJ6AAwAAAMg8AQcAAACQeQIOAAAAIPMEHAAAAEDmCTgAAACAzBNwAAAAAJkn4AAAAAAyT8ABAAAAZJ6AAwAAAMg8AQcAAACQeQIOAAAAIPMEHAAAAEDmCTgAAACAzBNwAAAAAJkn4AAAAAAyT8ABAAAAZJ6AAwAAAMg8AQcAAACQeQIOAAAAIPMEHAAAAEDmCTgAAACAzBNwAAAAAJkn4AAAAAAyT8ABAAAAZJ6AAwAAAMg8AQcAAACQeQIOAAAAIPMEHAAAAEDmCTgAAACAzBNwAAAAAJkn4AAAAAAyT8ABAAAAZJ6AAwAAAMg8AQcAAACQeQIOAAAAIPMEHAAAAEDmCTgAAACAzBNwAAAAAJkn4AAAAAAyT8ABAAAAZJ6AAwAAAMg8AQcAAACQeQIOAAAAIPMEHAAAAEDmCTgAAACAzBNwAAAAAJkn4AAAAAAyT8ABAAAAZJ6AAwAAAMg8AQcAAACQeQIOAAAAIPMEHAAAAEDmCTgAAACAzBNwAAAAAJkn4AAAAAAyT8ABAAAAZJ6AAwAAAMg8AQcAAACQeQIOAAAAIPMEHAAAAEDmCTgAAACAzBNwAAAAAJkn4AAAAAAyT8ABAAAAZJ6AAwAAAMg8AQcAAACQeQIOAAAAIPMEHAAAAEDmCTgAAACAzBNwAAAAAJkn4AAAAAAyT8ABAAAAZJ6AAwAAAMg8AQcAAACQeQIOAAAAIPMEHAAAAEDmCTgAAACAzBNwAAAAAJkn4AAAAAAyT8ABAAAAZJ6AAwAAAMg8AQcAAACQeQIOAAAAIPMEHAAAAEDmCTgAAACAzBNwAAAAAJkn4AAAAAAyT8ABAAAAZJ6AAwAAAMg8AQcAAACQeQIOAAAAIPMEHAAAAEDmCTgAAACAzBNwAAAAAJkn4AAAAAAyT8ABAAAAZJ6AAwAAAMg8AQcAAACQeQIOAAAAIPMEHAAAAEDmCTgAAACAzBNwAAAAAJkn4AAAAAAyT8ABAAAAZJ6AAwAAAMg8AQcAAACQeQIOAAAAIPMEHAAAAEDmCTgAAACAzBNwAAAAAJkn4AAAAAAyT8ABAAAAZJ6AAwAAAMg8AQcAAACQeQIOAAAAIPMEHAAAAEDmCTgAAACAzBNwAAAAAJkn4AAAAAAyT8ABAAAAZJ6AAwAAAMg8AQcAAACQeQIOAAAAIPMEHAAAAEDmCTgAAACAzBNwAAAAAJkn4AAAAAAyT8ABAAAAZJ6AAwAAAMg8AQcAAACQeQIOAAAAIPMEHAAAAEDmCTgAAACAzBNwAAAAAJkn4AAAAAAyT8ABAAAAZJ6AAwAAAMg8AQcAAACQeQIOAAAAIPMEHAAAAEDmCTgAAACAzBNwAAAAAJkn4AAAAAAyT8ABAAAAZJ6AAwAAAMg8AQcAAACQeQIOAAAAIPMEHAAAAEDmCTgAAACAzBNwAAAAAJkn4AAAAAAyT8ABAAAAZJ6AAwAAAMg8AQcAAACQeQIOAAAAIPMEHAAAAEDmCTgAAACAzBNwAAAAAJkn4AAAAAAyT8ABAAAAZJ6AAwAAAMg8AQcAAACQeQIOAAAAIPMEHAAAAEDmCTgAAACAzBNwAAAAAJkn4AAAAAAyT8ABAAAAZJ6AAwAAAMg8AQcAAACQeQIOAAAAIPMEHAAAAEDmCTgAAACAzBNwAAAAAJkn4AAAAAAyT8ABAAAAZJ6AAwAAAMg8AQcAAACQeQKO/2PHDkgAAAAABP1/3Y5AZwgAAADsCQ4AAABgT3AAAAAAe4IDAAAA2BMcAAAAwJ7gAAAAAPYEBwAAALAnOAAAAIA9wQEAAADsCQ4AAABgT3AAAAAAe4IDAAAA2BMcAAAAwJ7gAAAAAPYEBwAAALAnOAAAAIA9wQEAAADsCQ4AAABgT3AAAAAAe4IDAAAA2BMcAAAAwJ7gAAAAAPYEBwAAALAnOAAAAIA9wQEAAADsCQ4AAABgT3AAAAAAe4IDAAAA2BMcAAAAwJ7gAAAAAPYEBwAAALAnOAAAAIA9wQEAAADsCQ4AAABgT3AAAAAAe4IDAAAA2BMcAAAAwJ7gAAAAAPYEBwAAALAnOAAAAIA9wQEAAADsCQ4AAABgT3AAAAAAe4IDAAAA2BMcAAAAwJ7gAAAAAPYEBwAAALAnOAAAAIA9wQEAAADsCQ4AAABgT3AAAAAAe4IDAAAA2BMcAAAAwJ7gAAAAAPYEBwAAALAnOAAAAIA9wQEAAADsCQ4AAABgT3AAAAAAe4IDAAAA2BMcAAAAwJ7gAAAAAPYEBwAAALAnOAAAAIA9wQEAAADsCQ4AAABgT3AAAAAAe4IDAAAA2BMcAAAAwJ7gAAAAAPYEBwAAALAnOAAAAIA9wQEAAADsCQ4AAABgT3AAAAAAe4IDAAAA2BMcAAAAwJ7gAAAAAPYEBwAAALAnOAAAAIA9wQEAAADsCQ4AAABgT3AAAAAAe4IDAAAA2BMcAAAAwJ7gAAAAAPYEBwAAALAnOAAAAIA9wQEAAADsCQ4AAABgT3AAAAAAe4IDAAAA2BMcAAAAwJ7gAAAAAPYEBwAAALAnOAAAAIA9wQEAAADsCQ4AAABgT3AAAAAAe4IDAAAA2BMcAAAAwJ7gAAAAAPYEBwAAALAnOAAAAIA9wQEAAADsCQ4AAABgT3AAAAAAe4IDAAAA2BMcAAAAwJ7gAAAAAPYEBwAAALAnOAAAAIA9wQEAAADsCQ4AAABgT3AAAAAAe4IDAAAA2BMcAAAAwJ7gAAAAAPYEBwAAALAnOAAAAIA9wQEAAADsCQ4AAABgT3AAAAAAe4IDAAAA2BMcAAAAwJ7gAAAAAPYEBwAAALAnOAAAAIA9wQEAAADsCQ4AAABgLwAAAP//l4NCPgAAAAZJREFUAwB6HGw1OCeRCgAAAABJRU5ErkJggg==&#34;, &#34;mime_type&#34;: &#34;image/png&#34;, &#34;extension&#34;: &#34;png&#34;}], &#34;result&#34;: &#34;Failed&#34;, &#34;testId&#34;: &#34;tests/test_lab06.py::test_keys[\\ue007-ENTER]&#34;, &#34;duration&#34;: &#34;00:00:02&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Failed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab06.py::test_keys[\\ue007-ENTER]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:02&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw0] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n\ndriver = &amp;lt;selenium.webdriver.chrome.webdriver.WebDriver (session=&amp;quot;9139e89aac29cd07d5f32db003458bf0&amp;quot;)&amp;gt;\nvisit = &amp;lt;function visit.&amp;lt;locals&amp;gt;.&amp;lt;lambda&amp;gt; at 0x107900a40&amp;gt;, key = &amp;#x27;\\ue007&amp;#x27;\nname = &amp;#x27;ENTER&amp;#x27;\n\n    @pytest.mark.parametrize((&amp;quot;key&amp;quot;, &amp;quot;name&amp;quot;), [\n        (Keys.ESCAPE, &amp;quot;ESCAPE&amp;quot;), (Keys.TAB, &amp;quot;TAB&amp;quot;), (Keys.ENTER, &amp;quot;ENTER&amp;quot;),\n        (Keys.ARROW_LEFT, &amp;quot;LEFT&amp;quot;), (Keys.ARROW_RIGHT, &amp;quot;RIGHT&amp;quot;), (&amp;quot;a&amp;quot;, &amp;quot;A&amp;quot;),\n    ])\n    def test_keys(driver, visit, key, name):\n        visit(&amp;quot;/key_presses&amp;quot;)\n        driver.find_element(By.ID, &amp;quot;target&amp;quot;).send_keys(key)\n&amp;gt;       assert driver.find_element(By.ID, &amp;quot;result&amp;quot;).text == f&amp;quot;You entered: {name}&amp;quot;\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests/test_lab06.py:52: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n.venv/lib/python3.12/site-packages/selenium/webdriver/remote/webelement.py:90: in text\n    return self._execute(Command.GET_ELEMENT_TEXT)[&amp;quot;value&amp;quot;]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n.venv/lib/python3.12/site-packages/selenium/webdriver/remote/webelement.py:395: in _execute\n    return self._parent.execute(command, params)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n.venv/lib/python3.12/site-packages/selenium/webdriver/remote/webdriver.py:384: in execute\n    self.error_handler.check_response(response)\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = &amp;lt;selenium.webdriver.remote.errorhandler.ErrorHandler object at 0x1065d8170&amp;gt;\nresponse = {&amp;#x27;status&amp;#x27;: 404, &amp;#x27;value&amp;#x27;: &amp;#x27;{&amp;quot;value&amp;quot;:{&amp;quot;error&amp;quot;:&amp;quot;stale element reference&amp;quot;,&amp;quot;message&amp;quot;:&amp;quot;stale element reference: stale elemen...000182823c08 _pthread_start + 132\\\\n23  libsystem_pthread.dylib             0x000000018281eb7c thread_start + 4\\\\n&amp;quot;}}&amp;#x27;}\n\n    def check_response(self, response: Dict[str, Any]) -&amp;gt; None:\n        &amp;quot;&amp;quot;&amp;quot;Checks that a JSON response from the WebDriver does not have an\n        error.\n    \n        :Args:\n         - response - The JSON response from the WebDriver server as a dictionary\n           object.\n    \n        :Raises: If the response contains an error message.\n        &amp;quot;&amp;quot;&amp;quot;\n        status = response.get(&amp;quot;status&amp;quot;, None)\n        if not status or status == ErrorCode.SUCCESS:\n            return\n        value = None\n        message = response.get(&amp;quot;message&amp;quot;, &amp;quot;&amp;quot;)\n        screen: str = response.get(&amp;quot;screen&amp;quot;, &amp;quot;&amp;quot;)\n        stacktrace = None\n        if isinstance(status, int):\n            value_json = response.get(&amp;quot;value&amp;quot;, None)\n            if value_json and isinstance(value_json, str):\n                import json\n    \n                try:\n                    value = json.loads(value_json)\n                    if len(value) == 1:\n                        value = value[&amp;quot;value&amp;quot;]\n                    status = value.get(&amp;quot;error&amp;quot;, None)\n                    if not status:\n                        status = value.get(&amp;quot;status&amp;quot;, ErrorCode.UNKNOWN_ERROR)\n                        message = value.get(&amp;quot;value&amp;quot;) or value.get(&amp;quot;message&amp;quot;)\n                        if not isinstance(message, str):\n                            value = message\n                            message = message.get(&amp;quot;message&amp;quot;)\n                    else:\n                        message = value.get(&amp;quot;message&amp;quot;, None)\n                except ValueError:\n                    pass\n    \n        exception_class: Type[WebDriverException]\n        e = ErrorCode()\n        error_codes = [item for item in dir(e) if not item.startswith(&amp;quot;__&amp;quot;)]\n        for error_code in error_codes:\n            error_info = getattr(ErrorCode, error_code)\n            if isinstance(error_info, list) and status in error_info:\n                exception_class = getattr(ExceptionMapping, error_code, WebDriverException)\n                break\n        else:\n            exception_class = WebDriverException\n    \n        if not value:\n            value = response[&amp;quot;value&amp;quot;]\n        if isinstance(value, str):\n            raise exception_class(value)\n        if message == &amp;quot;&amp;quot; and &amp;quot;message&amp;quot; in value:\n            message = value[&amp;quot;message&amp;quot;]\n    \n        screen = None  # type: ignore[assignment]\n        if &amp;quot;screen&amp;quot; in value:\n            screen = value[&amp;quot;screen&amp;quot;]\n    \n        stacktrace = None\n        st_value = value.get(&amp;quot;stackTrace&amp;quot;) or value.get(&amp;quot;stacktrace&amp;quot;)\n        if st_value:\n            if isinstance(st_value, str):\n                stacktrace = st_value.split(&amp;quot;\\n&amp;quot;)\n            else:\n                stacktrace = []\n                try:\n                    for frame in st_value:\n                        line = frame.get(&amp;quot;lineNumber&amp;quot;, &amp;quot;&amp;quot;)\n                        file = frame.get(&amp;quot;fileName&amp;quot;, &amp;quot;&amp;lt;anonymous&amp;gt;&amp;quot;)\n                        if line:\n                            file = f&amp;quot;{file}:{line}&amp;quot;\n                        meth = frame.get(&amp;quot;methodName&amp;quot;, &amp;quot;&amp;lt;anonymous&amp;gt;&amp;quot;)\n                        if &amp;quot;className&amp;quot; in frame:\n                            meth = f&amp;quot;{frame[&amp;#x27;className&amp;#x27;]}.{meth}&amp;quot;\n                        msg = &amp;quot;    at %s (%s)&amp;quot;\n                        msg = msg % (meth, file)\n                        stacktrace.append(msg)\n                except TypeError:\n                    pass\n        if exception_class == UnexpectedAlertPresentException:\n            alert_text = None\n            if &amp;quot;data&amp;quot; in value:\n                alert_text = value[&amp;quot;data&amp;quot;].get(&amp;quot;text&amp;quot;)\n            elif &amp;quot;alert&amp;quot; in value:\n                alert_text = value[&amp;quot;alert&amp;quot;].get(&amp;quot;text&amp;quot;)\n            raise exception_class(message, screen, stacktrace, alert_text)  # type: ignore[call-arg]  # mypy is not smart enough here\n&amp;gt;       raise exception_class(message, screen, stacktrace)\nE       selenium.common.exceptions.StaleElementReferenceException: Message: stale element reference: stale element not found\nE         (Session info: chrome=158.0.8127.91); For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#stale-element-reference-exception\nE       Stacktrace:\nE       0   chromedriver                        0x00000001048b1744 chromedriver + 3086148\nE       1   chromedriver                        0x0000000104c0af50 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 145532\nE       2   chromedriver                        0x0000000104c181cc __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 199416\nE       3   chromedriver                        0x0000000104c178cc __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 197112\nE       4   chromedriver                        0x0000000104c0fdbc __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 165608\nE       5   chromedriver                        0x0000000104c0ef64 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 161936\nE       6   chromedriver                        0x0000000104c112f8 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 171044\nE       7   chromedriver                        0x0000000104c113b0 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 171228\nE       8   chromedriver                        0x0000000104c3e39c __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 355528\nE       9   chromedriver                        0x0000000104bf037c __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 36008\nE       10  chromedriver                        0x0000000104bf037c __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 36008\nE       11  chromedriver                        0x0000000104c73b34 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 574560\nE       12  chromedriver                        0x0000000104bf037c __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 36008\nE       13  chromedriver                        0x0000000104c39798 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 336068\nE       14  chromedriver                        0x00000001048808c8 chromedriver + 2885832\nE       15  chromedriver                        0x0000000104883b90 chromedriver + 2898832\nE       16  chromedriver                        0x000000010486a0c4 chromedriver + 2793668\nE       17  chromedriver                        0x0000000104884458 chromedriver + 2901080\nE       18  chromedriver                        0x000000010485dca8 chromedriver + 2743464\nE       19  chromedriver                        0x000000010489fe34 chromedriver + 3014196\nE       20  chromedriver                        0x000000010489ff94 chromedriver + 3014548\nE       21  chromedriver                        0x00000001048b13f4 chromedriver + 3085300\nE       22  libsystem_pthread.dylib             0x0000000182823c08 _pthread_start + 132\nE       23  libsystem_pthread.dylib             0x000000018281eb7c thread_start + 4\n\n.venv/lib/python3.12/site-packages/selenium/webdriver/remote/errorhandler.py:232: StaleElementReferenceException\n&#34;}], &#34;tests/test_lab06.py::test_number_input[25-25]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab06.py::test_number_input[25-25]&#34;, &#34;duration&#34;: &#34;00:00:02&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab06.py::test_number_input[25-25]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:02&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw2] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab06.py::test_number_input[abc-]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab06.py::test_number_input[abc-]&#34;, &#34;duration&#34;: &#34;00:00:03&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab06.py::test_number_input[abc-]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:03&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw2] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab06.py::test_drag_and_drop&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab06.py::test_drag_and_drop&#34;, &#34;duration&#34;: &#34;00:00:05&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab06.py::test_drag_and_drop&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:05&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw0] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab07.py::test_upload_generated_file[.csv]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab07.py::test_upload_generated_file[.csv]&#34;, &#34;duration&#34;: &#34;00:00:03&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab07.py::test_upload_generated_file[.csv]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:03&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw2] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab07.py::test_upload_generated_file[.txt]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab07.py::test_upload_generated_file[.txt]&#34;, &#34;duration&#34;: &#34;00:00:04&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab07.py::test_upload_generated_file[.txt]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:04&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw0] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab07.py::test_notification_outcomes&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab07.py::test_notification_outcomes&#34;, &#34;duration&#34;: &#34;00:00:04&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab07.py::test_notification_outcomes&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:04&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw2] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n\n----------------------------- Captured stdout call -----------------------------\nAction unsuccesful, please try again\nAction successful\nDistinct outcomes: [&amp;#x27;retry&amp;#x27;, &amp;#x27;success&amp;#x27;]\n&#34;}], &#34;tests/test_lab06.py::test_keys[\\ue014-RIGHT]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab06.py::test_keys[\\ue014-RIGHT]&#34;, &#34;duration&#34;: &#34;00:00:13&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab06.py::test_keys[\\ue014-RIGHT]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:13&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw1] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab07.py::test_close_overlay_and_refresh&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab07.py::test_close_overlay_and_refresh&#34;, &#34;duration&#34;: &#34;00:00:06&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab07.py::test_close_overlay_and_refresh&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:06&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw0] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab06.py::test_keys[a-A]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab06.py::test_keys[a-A]&#34;, &#34;duration&#34;: &#34;00:00:02&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab06.py::test_keys[a-A]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:02&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw1] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab07.py::test_download_original_bytes&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab07.py::test_download_original_bytes&#34;, &#34;duration&#34;: &#34;00:00:04&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab07.py::test_download_original_bytes&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:04&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw2] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab08.py::test_read_large_table&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab08.py::test_read_large_table&#34;, &#34;duration&#34;: &#34;00:00:02&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab08.py::test_read_large_table&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:02&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw0] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab08.py::test_sort_by_last_name&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab08.py::test_sort_by_last_name&#34;, &#34;duration&#34;: &#34;00:00:04&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab08.py::test_sort_by_last_name&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:04&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw1] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab08.py::test_calculate_large_table_column&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab08.py::test_calculate_large_table_column&#34;, &#34;duration&#34;: &#34;00:00:03&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab08.py::test_calculate_large_table_column&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:03&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw2] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab08.py::test_dynamic_content_structure&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab08.py::test_dynamic_content_structure&#34;, &#34;duration&#34;: &#34;00:00:03&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab08.py::test_dynamic_content_structure&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:03&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw0] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab08.py::test_broken_images_in_browser_and_http&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab08.py::test_broken_images_in_browser_and_http&#34;, &#34;duration&#34;: &#34;00:00:03&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab08.py::test_broken_images_in_browser_and_http&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:03&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw1] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab08.py::test_stale_reference_and_recovery&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab08.py::test_stale_reference_and_recovery&#34;, &#34;duration&#34;: &#34;00:00:05&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab08.py::test_stale_reference_and_recovery&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:05&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw2] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab09.py::test_login_messages[valid]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab09.py::test_login_messages[valid]&#34;, &#34;duration&#34;: &#34;00:00:05&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab09.py::test_login_messages[valid]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:05&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw0] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab09.py::test_login_messages[bad-password]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab09.py::test_login_messages[bad-password]&#34;, &#34;duration&#34;: &#34;00:00:02&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab09.py::test_login_messages[bad-password]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:02&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw1] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab09.py::test_login_messages[empty]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab09.py::test_login_messages[empty]&#34;, &#34;duration&#34;: &#34;00:00:03&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab09.py::test_login_messages[empty]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:03&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw2] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab09.py::test_remove_last&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab09.py::test_remove_last&#34;, &#34;duration&#34;: &#34;00:00:03&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab09.py::test_remove_last&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:03&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw1] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab09.py::test_added_elements&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab09.py::test_added_elements&#34;, &#34;duration&#34;: &#34;00:00:05&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab09.py::test_added_elements&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:05&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw0] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab09.py::test_variant_large_heading&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab09.py::test_variant_large_heading&#34;, &#34;duration&#34;: &#34;00:00:02&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab09.py::test_variant_large_heading&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:02&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw1] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab09.py::test_dynamic_greeting[1]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab09.py::test_dynamic_greeting[1]&#34;, &#34;duration&#34;: &#34;00:00:08&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab09.py::test_dynamic_greeting[1]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:08&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw2] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab09.py::test_dynamic_greeting[2]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab09.py::test_dynamic_greeting[2]&#34;, &#34;duration&#34;: &#34;00:00:07&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab09.py::test_dynamic_greeting[2]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:07&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw0] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab10.py::test_deep_search_comparison&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab10.py::test_deep_search_comparison&#34;, &#34;duration&#34;: &#34;00:00:03&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab10.py::test_deep_search_comparison&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:03&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw2] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n\n----------------------------- Captured stdout call -----------------------------\nXPath by text: median 4.25 ms; min 4.13 ms; max 4.96 ms\nCSS by ID attribute: median 2.97 ms; min 2.54 ms; max 3.32 ms\nID: median 2.85 ms; min 2.57 ms; max 3.28 ms\n&#34;}]}, &#34;renderCollapsed&#34;: [&#34;passed&#34;], &#34;initialSort&#34;: &#34;result&#34;, &#34;title&#34;: &#34;report.html&#34;}"></div>
+    <script>
+      (function(){function r(e,n,t){function o(i,f){if(!n[i]){if(!e[i]){var c="function"==typeof require&&require;if(!f&&c)return c(i,!0);if(u)return u(i,!0);var a=new Error("Cannot find module '"+i+"'");throw a.code="MODULE_NOT_FOUND",a}var p=n[i]={exports:{}};e[i][0].call(p.exports,function(r){var n=e[i][1][r];return o(n||r)},p,p.exports,r,e,n,t)}return n[i].exports}for(var u="function"==typeof require&&require,i=0;i<t.length;i++)o(t[i]);return o}return r})()({1:[function(require,module,exports){
+const { getCollapsedCategory, setCollapsedIds } = require('./storage.js')
+
+class DataManager {
+    setManager(data) {
+        const collapsedCategories = [...getCollapsedCategory(data.renderCollapsed)]
+        const collapsedIds = []
+        const tests = Object.values(data.tests).flat().map((test, index) => {
+            const collapsed = collapsedCategories.includes(test.result.toLowerCase())
+            const id = `test_${index}`
+            if (collapsed) {
+                collapsedIds.push(id)
+            }
+            return {
+                ...test,
+                id,
+                collapsed,
+            }
+        })
+        const dataBlob = { ...data, tests }
+        this.data = { ...dataBlob }
+        this.renderData = { ...dataBlob }
+        setCollapsedIds(collapsedIds)
+    }
+
+    get allData() {
+        return { ...this.data }
+    }
+
+    resetRender() {
+        this.renderData = { ...this.data }
+    }
+
+    setRender(data) {
+        this.renderData.tests = [...data]
+    }
+
+    toggleCollapsedItem(id) {
+        this.renderData.tests = this.renderData.tests.map((test) =>
+            test.id === id ? { ...test, collapsed: !test.collapsed } : test,
+        )
+    }
+
+    set allCollapsed(collapsed) {
+        this.renderData = { ...this.renderData, tests: [...this.renderData.tests.map((test) => (
+            { ...test, collapsed }
+        ))] }
+    }
+
+    get testSubset() {
+        return [...this.renderData.tests]
+    }
+
+    get environment() {
+        return this.renderData.environment
+    }
+
+    get initialSort() {
+        return this.data.initialSort
+    }
+}
+
+module.exports = {
+    manager: new DataManager(),
+}
+
+},{"./storage.js":8}],2:[function(require,module,exports){
+const mediaViewer = require('./mediaviewer.js')
+const templateEnvRow = document.getElementById('template_environment_row')
+const templateResult = document.getElementById('template_results-table__tbody')
+
+function htmlToElements(html) {
+    const temp = document.createElement('template')
+    temp.innerHTML = html
+    return temp.content.childNodes
+}
+
+const find = (selector, elem) => {
+    if (!elem) {
+        elem = document
+    }
+    return elem.querySelector(selector)
+}
+
+const findAll = (selector, elem) => {
+    if (!elem) {
+        elem = document
+    }
+    return [...elem.querySelectorAll(selector)]
+}
+
+const dom = {
+    getStaticRow: (key, value) => {
+        const envRow = templateEnvRow.content.cloneNode(true)
+        const isObj = typeof value === 'object' && value !== null
+        const values = isObj ? Object.keys(value).map((k) => `${k}: ${value[k]}`) : null
+
+        const valuesElement = htmlToElements(
+            values ? `<ul>${values.map((val) => `<li>${val}</li>`).join('')}<ul>` : `<div>${value}</div>`)[0]
+        const td = findAll('td', envRow)
+        td[0].textContent = key
+        td[1].appendChild(valuesElement)
+
+        return envRow
+    },
+    getResultTBody: ({ testId, id, log, extras, resultsTableRow, tableHtml, result, collapsed }) => {
+        const resultBody = templateResult.content.cloneNode(true)
+        resultBody.querySelector('tbody').classList.add(result.toLowerCase())
+        resultBody.querySelector('tbody').id = testId
+        resultBody.querySelector('.collapsible').dataset.id = id
+
+        resultsTableRow.forEach((html) => {
+            const t = document.createElement('template')
+            t.innerHTML = html
+            resultBody.querySelector('.collapsible').appendChild(t.content)
+        })
+
+        if (log) {
+            // Wrap lines starting with "E" with span.error to color those lines red
+            const wrappedLog = log.replace(/^E.*$/gm, (match) => `<span class="error">${match}</span>`)
+            resultBody.querySelector('.log').innerHTML = wrappedLog
+        } else {
+            resultBody.querySelector('.log').remove()
+        }
+
+        if (collapsed) {
+            resultBody.querySelector('.collapsible > .col-result')?.classList.add('collapsed')
+            resultBody.querySelector('.extras-row').classList.add('hidden')
+        } else {
+            resultBody.querySelector('.collapsible > .col-result')?.classList.remove('collapsed')
+        }
+
+        const media = []
+        extras?.forEach(({ name, format_type, content }) => {
+            if (['image', 'video'].includes(format_type)) {
+                media.push({ path: content, name, format_type })
+            }
+
+            if (format_type === 'html') {
+                resultBody.querySelector('.extraHTML').insertAdjacentHTML('beforeend', `<div>${content}</div>`)
+            }
+        })
+        mediaViewer.setup(resultBody, media)
+
+        // Add custom html from the pytest_html_results_table_html hook
+        tableHtml?.forEach((item) => {
+            resultBody.querySelector('td[class="extra"]').insertAdjacentHTML('beforeend', item)
+        })
+
+        return resultBody
+    },
+}
+
+module.exports = {
+    dom,
+    htmlToElements,
+    find,
+    findAll,
+}
+
+},{"./mediaviewer.js":6}],3:[function(require,module,exports){
+const { manager } = require('./datamanager.js')
+const { doSort } = require('./sort.js')
+const storageModule = require('./storage.js')
+
+const getFilteredSubSet = (filter) =>
+    manager.allData.tests.filter(({ result }) => filter.includes(result.toLowerCase()))
+
+const doInitFilter = () => {
+    const currentFilter = storageModule.getVisible()
+    const filteredSubset = getFilteredSubSet(currentFilter)
+    manager.setRender(filteredSubset)
+}
+
+const doFilter = (type, show) => {
+    if (show) {
+        storageModule.showCategory(type)
+    } else {
+        storageModule.hideCategory(type)
+    }
+
+    const currentFilter = storageModule.getVisible()
+    const filteredSubset = getFilteredSubSet(currentFilter)
+    manager.setRender(filteredSubset)
+
+    const sortColumn = storageModule.getSort()
+    doSort(sortColumn, true)
+}
+
+module.exports = {
+    doFilter,
+    doInitFilter,
+}
+
+},{"./datamanager.js":1,"./sort.js":7,"./storage.js":8}],4:[function(require,module,exports){
+const { redraw, bindEvents, renderStatic } = require('./main.js')
+const { doInitFilter } = require('./filter.js')
+const { doInitSort } = require('./sort.js')
+const { manager } = require('./datamanager.js')
+const data = JSON.parse(document.getElementById('data-container').dataset.jsonblob)
+
+function init() {
+    manager.setManager(data)
+    doInitFilter()
+    doInitSort()
+    renderStatic()
+    redraw()
+    bindEvents()
+}
+
+init()
+
+},{"./datamanager.js":1,"./filter.js":3,"./main.js":5,"./sort.js":7}],5:[function(require,module,exports){
+const { dom, find, findAll } = require('./dom.js')
+const { manager } = require('./datamanager.js')
+const { doSort } = require('./sort.js')
+const { doFilter } = require('./filter.js')
+const {
+    getVisible,
+    getCollapsedIds,
+    setCollapsedIds,
+    getSort,
+    getSortDirection,
+    possibleFilters,
+} = require('./storage.js')
+
+const removeChildren = (node) => {
+    while (node.firstChild) {
+        node.removeChild(node.firstChild)
+    }
+}
+
+const renderStatic = () => {
+    const renderEnvironmentTable = () => {
+        const environment = manager.environment
+        const rows = Object.keys(environment).map((key) => dom.getStaticRow(key, environment[key]))
+        const table = document.getElementById('environment')
+        removeChildren(table)
+        rows.forEach((row) => table.appendChild(row))
+    }
+    renderEnvironmentTable()
+}
+
+const addItemToggleListener = (elem) => {
+    elem.addEventListener('click', ({ target }) => {
+        const id = target.parentElement.dataset.id
+        manager.toggleCollapsedItem(id)
+
+        const collapsedIds = getCollapsedIds()
+        if (collapsedIds.includes(id)) {
+            const updated = collapsedIds.filter((item) => item !== id)
+            setCollapsedIds(updated)
+        } else {
+            collapsedIds.push(id)
+            setCollapsedIds(collapsedIds)
+        }
+        redraw()
+    })
+}
+
+const renderContent = (tests) => {
+    const sortAttr = getSort(manager.initialSort)
+    const sortAsc = JSON.parse(getSortDirection())
+    const rows = tests.map(dom.getResultTBody)
+    const table = document.getElementById('results-table')
+    const tableHeader = document.getElementById('results-table-head')
+
+    const newTable = document.createElement('table')
+    newTable.id = 'results-table'
+
+    // remove all sorting classes and set the relevant
+    findAll('.sortable', tableHeader).forEach((elem) => elem.classList.remove('asc', 'desc'))
+    tableHeader.querySelector(`.sortable[data-column-type="${sortAttr}"]`)?.classList.add(sortAsc ? 'desc' : 'asc')
+    newTable.appendChild(tableHeader)
+
+    if (!rows.length) {
+        const emptyTable = document.getElementById('template_results-table__body--empty').content.cloneNode(true)
+        newTable.appendChild(emptyTable)
+    } else {
+        rows.forEach((row) => {
+            if (!!row) {
+                findAll('.collapsible td:not(.col-links', row).forEach(addItemToggleListener)
+                find('.logexpander', row).addEventListener('click',
+                    (evt) => evt.target.parentNode.classList.toggle('expanded'),
+                )
+                newTable.appendChild(row)
+            }
+        })
+    }
+
+    table.replaceWith(newTable)
+}
+
+const renderDerived = () => {
+    const currentFilter = getVisible()
+    possibleFilters.forEach((result) => {
+        const input = document.querySelector(`input[data-test-result="${result}"]`)
+        input.checked = currentFilter.includes(result)
+    })
+}
+
+const bindEvents = () => {
+    const filterColumn = (evt) => {
+        const { target: element } = evt
+        const { testResult } = element.dataset
+
+        doFilter(testResult, element.checked)
+        const collapsedIds = getCollapsedIds()
+        const updated = manager.renderData.tests.map((test) => {
+            return {
+                ...test,
+                collapsed: collapsedIds.includes(test.id),
+            }
+        })
+        manager.setRender(updated)
+        redraw()
+    }
+
+    const header = document.getElementById('environment-header')
+    header.addEventListener('click', () => {
+        const table = document.getElementById('environment')
+        table.classList.toggle('hidden')
+        header.classList.toggle('collapsed')
+    })
+
+    findAll('input[name="filter_checkbox"]').forEach((elem) => {
+        elem.addEventListener('click', filterColumn)
+    })
+
+    findAll('.sortable').forEach((elem) => {
+        elem.addEventListener('click', (evt) => {
+            const { target: element } = evt
+            const { columnType } = element.dataset
+            doSort(columnType)
+            redraw()
+        })
+    })
+
+    document.getElementById('show_all_details').addEventListener('click', () => {
+        manager.allCollapsed = false
+        setCollapsedIds([])
+        redraw()
+    })
+    document.getElementById('hide_all_details').addEventListener('click', () => {
+        manager.allCollapsed = true
+        const allIds = manager.renderData.tests.map((test) => test.id)
+        setCollapsedIds(allIds)
+        redraw()
+    })
+}
+
+const redraw = () => {
+    const { testSubset } = manager
+
+    renderContent(testSubset)
+    renderDerived()
+}
+
+module.exports = {
+    redraw,
+    bindEvents,
+    renderStatic,
+}
+
+},{"./datamanager.js":1,"./dom.js":2,"./filter.js":3,"./sort.js":7,"./storage.js":8}],6:[function(require,module,exports){
+class MediaViewer {
+    constructor(assets) {
+        this.assets = assets
+        this.index = 0
+    }
+
+    nextActive() {
+        this.index = this.index === this.assets.length - 1 ? 0 : this.index + 1
+        return [this.activeFile, this.index]
+    }
+
+    prevActive() {
+        this.index = this.index === 0 ? this.assets.length - 1 : this.index -1
+        return [this.activeFile, this.index]
+    }
+
+    get currentIndex() {
+        return this.index
+    }
+
+    get activeFile() {
+        return this.assets[this.index]
+    }
+}
+
+
+const setup = (resultBody, assets) => {
+    if (!assets.length) {
+        resultBody.querySelector('.media').classList.add('hidden')
+        return
+    }
+
+    const mediaViewer = new MediaViewer(assets)
+    const container = resultBody.querySelector('.media-container')
+    const leftArrow = resultBody.querySelector('.media-container__nav--left')
+    const rightArrow = resultBody.querySelector('.media-container__nav--right')
+    const mediaName = resultBody.querySelector('.media__name')
+    const counter = resultBody.querySelector('.media__counter')
+    const imageEl = resultBody.querySelector('img')
+    const sourceEl = resultBody.querySelector('source')
+    const videoEl = resultBody.querySelector('video')
+
+    const setImg = (media, index) => {
+        if (media?.format_type === 'image') {
+            imageEl.src = media.path
+
+            imageEl.classList.remove('hidden')
+            videoEl.classList.add('hidden')
+        } else if (media?.format_type === 'video') {
+            sourceEl.src = media.path
+
+            videoEl.classList.remove('hidden')
+            imageEl.classList.add('hidden')
+        }
+
+        mediaName.innerText = media?.name
+        counter.innerText = `${index + 1} / ${assets.length}`
+    }
+    setImg(mediaViewer.activeFile, mediaViewer.currentIndex)
+
+    const moveLeft = () => {
+        const [media, index] = mediaViewer.prevActive()
+        setImg(media, index)
+    }
+    const doRight = () => {
+        const [media, index] = mediaViewer.nextActive()
+        setImg(media, index)
+    }
+    const openImg = () => {
+        window.open(mediaViewer.activeFile.path, '_blank')
+    }
+    if (assets.length === 1) {
+        container.classList.add('media-container--fullscreen')
+    } else {
+        leftArrow.addEventListener('click', moveLeft)
+        rightArrow.addEventListener('click', doRight)
+    }
+    imageEl.addEventListener('click', openImg)
+}
+
+module.exports = {
+    setup,
+}
+
+},{}],7:[function(require,module,exports){
+const { manager } = require('./datamanager.js')
+const storageModule = require('./storage.js')
+
+const genericSort = (list, key, ascending, customOrder) => {
+    let sorted
+    if (customOrder) {
+        sorted = list.sort((a, b) => {
+            const aValue = a.result.toLowerCase()
+            const bValue = b.result.toLowerCase()
+
+            const aIndex = customOrder.findIndex((item) => item.toLowerCase() === aValue)
+            const bIndex = customOrder.findIndex((item) => item.toLowerCase() === bValue)
+
+            // Compare the indices to determine the sort order
+            return aIndex - bIndex
+        })
+    } else {
+        sorted = list.sort((a, b) => a[key] === b[key] ? 0 : a[key] > b[key] ? 1 : -1)
+    }
+
+    if (ascending) {
+        sorted.reverse()
+    }
+    return sorted
+}
+
+const durationSort = (list, ascending) => {
+    const parseDuration = (duration) => {
+        if (duration.includes(':')) {
+            // If it's in the format "HH:mm:ss"
+            const [hours, minutes, seconds] = duration.split(':').map(Number)
+            return (hours * 3600 + minutes * 60 + seconds) * 1000
+        } else {
+            // If it's in the format "nnn ms"
+            return parseInt(duration)
+        }
+    }
+    const sorted = list.sort((a, b) => parseDuration(a['duration']) - parseDuration(b['duration']))
+    if (ascending) {
+        sorted.reverse()
+    }
+    return sorted
+}
+
+const doInitSort = () => {
+    const type = storageModule.getSort(manager.initialSort)
+    const ascending = storageModule.getSortDirection()
+    const list = manager.testSubset
+    const initialOrder = ['Error', 'Failed', 'Rerun', 'XFailed', 'XPassed', 'Skipped', 'Passed']
+
+    storageModule.setSort(type)
+    storageModule.setSortDirection(ascending)
+
+    if (type?.toLowerCase() === 'original') {
+        manager.setRender(list)
+    } else {
+        let sortedList
+        switch (type) {
+        case 'duration':
+            sortedList = durationSort(list, ascending)
+            break
+        case 'result':
+            sortedList = genericSort(list, type, ascending, initialOrder)
+            break
+        default:
+            sortedList = genericSort(list, type, ascending)
+            break
+        }
+        manager.setRender(sortedList)
+    }
+}
+
+const doSort = (type, skipDirection) => {
+    const newSortType = storageModule.getSort(manager.initialSort) !== type
+    const currentAsc = storageModule.getSortDirection()
+    let ascending
+    if (skipDirection) {
+        ascending = currentAsc
+    } else {
+        ascending = newSortType ? false : !currentAsc
+    }
+    storageModule.setSort(type)
+    storageModule.setSortDirection(ascending)
+
+    const list = manager.testSubset
+    const sortedList = type === 'duration' ? durationSort(list, ascending) : genericSort(list, type, ascending)
+    manager.setRender(sortedList)
+}
+
+module.exports = {
+    doInitSort,
+    doSort,
+}
+
+},{"./datamanager.js":1,"./storage.js":8}],8:[function(require,module,exports){
+const possibleFilters = [
+    'passed',
+    'skipped',
+    'failed',
+    'error',
+    'xfailed',
+    'xpassed',
+    'rerun',
+]
+
+const getVisible = () => {
+    const url = new URL(window.location.href)
+    const settings = new URLSearchParams(url.search).get('visible')
+    const lower = (item) => {
+        const lowerItem = item.toLowerCase()
+        if (possibleFilters.includes(lowerItem)) {
+            return lowerItem
+        }
+        return null
+    }
+    return settings === null ?
+        possibleFilters :
+        [...new Set(settings?.split(',').map(lower).filter((item) => item))]
+}
+
+const hideCategory = (categoryToHide) => {
+    const url = new URL(window.location.href)
+    const visibleParams = new URLSearchParams(url.search).get('visible')
+    const currentVisible = visibleParams ? visibleParams.split(',') : [...possibleFilters]
+    const settings = [...new Set(currentVisible)].filter((f) => f !== categoryToHide).join(',')
+
+    url.searchParams.set('visible', settings)
+    window.history.pushState({}, null, unescape(url.href))
+}
+
+const showCategory = (categoryToShow) => {
+    if (typeof window === 'undefined') {
+        return
+    }
+    const url = new URL(window.location.href)
+    const currentVisible = new URLSearchParams(url.search).get('visible')?.split(',').filter(Boolean) ||
+        [...possibleFilters]
+    const settings = [...new Set([categoryToShow, ...currentVisible])]
+    const noFilter = possibleFilters.length === settings.length || !settings.length
+
+    noFilter ? url.searchParams.delete('visible') : url.searchParams.set('visible', settings.join(','))
+    window.history.pushState({}, null, unescape(url.href))
+}
+
+const getSort = (initialSort) => {
+    const url = new URL(window.location.href)
+    let sort = new URLSearchParams(url.search).get('sort')
+    if (!sort) {
+        sort = initialSort || 'result'
+    }
+    return sort
+}
+
+const setSort = (type) => {
+    const url = new URL(window.location.href)
+    url.searchParams.set('sort', type)
+    window.history.pushState({}, null, unescape(url.href))
+}
+
+const getCollapsedCategory = (renderCollapsed) => {
+    let categories
+    if (typeof window !== 'undefined') {
+        const url = new URL(window.location.href)
+        const collapsedItems = new URLSearchParams(url.search).get('collapsed')
+        switch (true) {
+        case !renderCollapsed && collapsedItems === null:
+            categories = ['passed']
+            break
+        case collapsedItems?.length === 0 || /^["']{2}$/.test(collapsedItems):
+            categories = []
+            break
+        case /^all$/.test(collapsedItems) || collapsedItems === null && /^all$/.test(renderCollapsed):
+            categories = [...possibleFilters]
+            break
+        default:
+            categories = collapsedItems?.split(',').map((item) => item.toLowerCase()) || renderCollapsed
+            break
+        }
+    } else {
+        categories = []
+    }
+    return categories
+}
+
+const getSortDirection = () => JSON.parse(sessionStorage.getItem('sortAsc')) || false
+const setSortDirection = (ascending) => sessionStorage.setItem('sortAsc', ascending)
+
+const getCollapsedIds = () => JSON.parse(sessionStorage.getItem('collapsedIds')) || []
+const setCollapsedIds = (list) => sessionStorage.setItem('collapsedIds', JSON.stringify(list))
+
+module.exports = {
+    getVisible,
+    hideCategory,
+    showCategory,
+    getCollapsedIds,
+    setCollapsedIds,
+    getSort,
+    setSort,
+    getSortDirection,
+    setSortDirection,
+    getCollapsedCategory,
+    possibleFilters,
+}
+
+},{}]},{},[4]);
+    </script>
+  </footer>
+  </body>
+</html>

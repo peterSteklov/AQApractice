@@ -1,0 +1,163 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python
+cachedir: .pytest_cache
+metadata: {'Python': '3.12.16', 'Platform': 'macOS-15.6.1-arm64-arm-64bit', 'Packages': {'pytest': '9.2.0', 'pluggy': '1.7.0'}, 'Plugins': {'xdist': '3.8.0', 'metadata': '3.1.1', 'html': '4.2.0'}}
+rootdir: /Users/unk_tabasco/Documents/qa_practice/labs-variant-10
+configfile: pytest.ini
+plugins: xdist-3.8.0, metadata-3.1.1, html-4.2.0
+collecting ... collected 2 items
+
+experiments/test_lab02_controlled.py::test_fixed_sleep_depends_on_response_time[fast] PASSED [ 50%]
+experiments/test_lab02_controlled.py::test_fixed_sleep_depends_on_response_time[slow] FAILED [100%]
+
+=================================== FAILURES ===================================
+_______________ test_fixed_sleep_depends_on_response_time[slow] ________________
+
+driver = <selenium.webdriver.chrome.webdriver.WebDriver (session="21802b2b2c6f189bb71e4d2eb6383cf4")>
+tmp_path = PosixPath('/private/var/folders/vr/fshslb3n2gg4xcgqy78mvj440000gn/T/pytest-of-unk_tabasco/pytest-4/test_fixed_sleep_depends_on_re1')
+milliseconds = 5500
+
+    @pytest.mark.parametrize("milliseconds", [300, 5500], ids=["fast", "slow"])
+    def test_fixed_sleep_depends_on_response_time(driver, tmp_path, milliseconds):
+        page = tmp_path / "delay.html"
+        page.write_text(
+            '<button id="start">Start</button><script>'
+            'document.querySelector("#start").onclick = () => setTimeout(() => {'
+            'document.body.insertAdjacentHTML("beforeend", '
+            "'<h4 id=finish>Hello World!</h4>');"
+            f'}}, {milliseconds});</script>',
+            encoding="utf-8",
+        )
+        driver.get(page.as_uri())
+        driver.find_element(By.ID, "start").click()
+        sleep(3)
+>       assert driver.find_element(By.ID, "finish").text == "Hello World!"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+experiments/test_lab02_controlled.py:23: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.venv/lib/python3.12/site-packages/selenium/webdriver/remote/webdriver.py:770: in find_element
+    return self.execute(Command.FIND_ELEMENT, {"using": by, "value": value})["value"]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/selenium/webdriver/remote/webdriver.py:384: in execute
+    self.error_handler.check_response(response)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <selenium.webdriver.remote.errorhandler.ErrorHandler object at 0x1058fdd60>
+response = {'status': 404, 'value': '{"value":{"error":"no such element","message":"no such element: Unable to locate element: {\...000182823c08 _pthread_start + 132\\n16  libsystem_pthread.dylib             0x000000018281eb7c thread_start + 4\\n"}}'}
+
+    def check_response(self, response: Dict[str, Any]) -> None:
+        """Checks that a JSON response from the WebDriver does not have an
+        error.
+    
+        :Args:
+         - response - The JSON response from the WebDriver server as a dictionary
+           object.
+    
+        :Raises: If the response contains an error message.
+        """
+        status = response.get("status", None)
+        if not status or status == ErrorCode.SUCCESS:
+            return
+        value = None
+        message = response.get("message", "")
+        screen: str = response.get("screen", "")
+        stacktrace = None
+        if isinstance(status, int):
+            value_json = response.get("value", None)
+            if value_json and isinstance(value_json, str):
+                import json
+    
+                try:
+                    value = json.loads(value_json)
+                    if len(value) == 1:
+                        value = value["value"]
+                    status = value.get("error", None)
+                    if not status:
+                        status = value.get("status", ErrorCode.UNKNOWN_ERROR)
+                        message = value.get("value") or value.get("message")
+                        if not isinstance(message, str):
+                            value = message
+                            message = message.get("message")
+                    else:
+                        message = value.get("message", None)
+                except ValueError:
+                    pass
+    
+        exception_class: Type[WebDriverException]
+        e = ErrorCode()
+        error_codes = [item for item in dir(e) if not item.startswith("__")]
+        for error_code in error_codes:
+            error_info = getattr(ErrorCode, error_code)
+            if isinstance(error_info, list) and status in error_info:
+                exception_class = getattr(ExceptionMapping, error_code, WebDriverException)
+                break
+        else:
+            exception_class = WebDriverException
+    
+        if not value:
+            value = response["value"]
+        if isinstance(value, str):
+            raise exception_class(value)
+        if message == "" and "message" in value:
+            message = value["message"]
+    
+        screen = None  # type: ignore[assignment]
+        if "screen" in value:
+            screen = value["screen"]
+    
+        stacktrace = None
+        st_value = value.get("stackTrace") or value.get("stacktrace")
+        if st_value:
+            if isinstance(st_value, str):
+                stacktrace = st_value.split("\n")
+            else:
+                stacktrace = []
+                try:
+                    for frame in st_value:
+                        line = frame.get("lineNumber", "")
+                        file = frame.get("fileName", "<anonymous>")
+                        if line:
+                            file = f"{file}:{line}"
+                        meth = frame.get("methodName", "<anonymous>")
+                        if "className" in frame:
+                            meth = f"{frame['className']}.{meth}"
+                        msg = "    at %s (%s)"
+                        msg = msg % (meth, file)
+                        stacktrace.append(msg)
+                except TypeError:
+                    pass
+        if exception_class == UnexpectedAlertPresentException:
+            alert_text = None
+            if "data" in value:
+                alert_text = value["data"].get("text")
+            elif "alert" in value:
+                alert_text = value["alert"].get("text")
+            raise exception_class(message, screen, stacktrace, alert_text)  # type: ignore[call-arg]  # mypy is not smart enough here
+>       raise exception_class(message, screen, stacktrace)
+E       selenium.common.exceptions.NoSuchElementException: Message: no such element: Unable to locate element: {"method":"css selector","selector":"[id="finish"]"}
+E         (Session info: chrome=158.0.8127.91); For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#no-such-element-exception
+E       Stacktrace:
+E       0   chromedriver                        0x00000001026cd744 chromedriver + 3086148
+E       1   chromedriver                        0x0000000102a26f50 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 145532
+E       2   chromedriver                        0x0000000102a5d760 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 368780
+E       3   chromedriver                        0x0000000102a0c37c __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 36008
+E       4   chromedriver                        0x0000000102a8fb34 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 574560
+E       5   chromedriver                        0x0000000102a0c37c __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 36008
+E       6   chromedriver                        0x0000000102a55798 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 336068
+E       7   chromedriver                        0x000000010269c8c8 chromedriver + 2885832
+E       8   chromedriver                        0x000000010269fb90 chromedriver + 2898832
+E       9   chromedriver                        0x00000001026860c4 chromedriver + 2793668
+E       10  chromedriver                        0x00000001026a0458 chromedriver + 2901080
+E       11  chromedriver                        0x0000000102679ca8 chromedriver + 2743464
+E       12  chromedriver                        0x00000001026bbe34 chromedriver + 3014196
+E       13  chromedriver                        0x00000001026bbf94 chromedriver + 3014548
+E       14  chromedriver                        0x00000001026cd3f4 chromedriver + 3085300
+E       15  libsystem_pthread.dylib             0x0000000182823c08 _pthread_start + 132
+E       16  libsystem_pthread.dylib             0x000000018281eb7c thread_start + 4
+
+.venv/lib/python3.12/site-packages/selenium/webdriver/remote/errorhandler.py:232: NoSuchElementException
+- Generated html report: file:///Users/unk_tabasco/Documents/qa_practice/labs-variant-10/artifacts/lab02-controlled.html -
+=========================== short test summary info ============================
+FAILED experiments/test_lab02_controlled.py::test_fixed_sleep_depends_on_response_time[slow]
+========================= 1 failed, 1 passed in 8.85s ==========================

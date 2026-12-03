@@ -32,6 +32,31 @@
 
 **Вывод.** Именованные параметры делают проверяемые классы видимыми в отчёте.
 
+При отдельных прогонах с пустыми полями сообщение иногда отсутствовало.
+Два затронутых сценария прошли при последовательном изолированном запуске.
+[Отчёт диагностического запуска](../../artifacts/login-isolation/report.html)
+
 ## Результаты прогона
 
 Код работы — [test_lab04.py](../../tests/test_lab04.py).
+
+<!-- generated-run-results -->
+
+Последний завершённый прогон — run-05, Google Chrome на macOS. Прошло 10 из 10, падений 0, ошибок подготовки 0, пропусков 0.
+
+- [HTML прогона](../../artifacts/run-05/report.html)
+- [Журнал pytest](../../artifacts/run-05/pytest.log)
+- [Отдельный PNG результатов](pytest.png)
+
+| ID параметра | Фактический вывод |
+| --- | --- |
+| `test_checkbox_data[checked]` | checkbox 1 True |
+| `test_checkbox_data[unchecked]` | checkbox 1 False |
+| `test_login_data[empty-pass]` | Your password is invalid! |
+| `test_login_data[empty-user]` | Your username is invalid! |
+| `test_login_data[unknown-user]` | Your username is invalid! |
+| `test_login_data[valid]` | You logged into a secure area! |
+| `test_login_data[wrong-password]` | Your password is invalid! |
+| `test_status_code[status-200]` | This page returned a 200 status code. For a definition and common list of HTTP status codes, go here |
+| `test_status_code[status-404]` | This page returned a 404 status code. For a definition and common list of HTTP status codes, go here |
+| `test_status_code[status-500]` | This page returned a 500 status code. For a definition and common list of HTTP status codes, go here |

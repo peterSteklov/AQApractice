@@ -1,0 +1,813 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python
+cachedir: .pytest_cache
+metadata: {'Python': '3.12.16', 'Platform': 'macOS-15.6.1-arm64-arm-64bit', 'Packages': {'pytest': '9.2.0', 'pluggy': '1.7.0'}, 'Plugins': {'xdist': '3.8.0', 'metadata': '3.1.1', 'html': '4.2.0'}}
+rootdir: /Users/unk_tabasco/Documents/qa_practice/labs-variant-10
+configfile: pytest.ini
+plugins: xdist-3.8.0, metadata-3.1.1, html-4.2.0
+created: 4/4 workers
+4 workers [77 items]
+
+scheduling tests via LoadScheduling
+
+tests/test_lab02.py::test_greeting_hidden_during_loading[2] 
+tests/test_lab01.py::test_valid_login 
+tests/test_lab01.py::test_checkbox_can_be_selected_and_cleared[first] 
+tests/test_lab01.py::test_added_element_count 
+[gw0] [  1%] PASSED tests/test_lab01.py::test_valid_login 
+tests/test_lab01.py::test_wrong_password 
+[gw1] [  2%] PASSED tests/test_lab01.py::test_checkbox_can_be_selected_and_cleared[first] 
+tests/test_lab01.py::test_checkbox_can_be_selected_and_cleared[second] 
+[gw3] [  3%] PASSED tests/test_lab02.py::test_greeting_hidden_during_loading[2] 
+tests/test_lab02.py::test_remove_restore_and_select_checkbox 
+[gw1] [  5%] PASSED tests/test_lab01.py::test_checkbox_can_be_selected_and_cleared[second] 
+tests/test_lab01.py::test_add_element 
+[gw1] [  6%] PASSED tests/test_lab01.py::test_add_element 
+tests/test_lab01.py::test_delete_element 
+[gw1] [  7%] PASSED tests/test_lab01.py::test_delete_element 
+tests/test_lab03.py::test_successful_login 
+[gw2] [  9%] PASSED tests/test_lab01.py::test_added_element_count 
+tests/test_lab02.py::test_hello_world[1] 
+[gw1] [ 10%] FAILED tests/test_lab03.py::test_successful_login 
+tests/test_lab03.py::test_wrong_password 
+[gw0] [ 11%] FAILED tests/test_lab01.py::test_wrong_password 
+tests/test_lab01.py::test_empty_login 
+[gw1] [ 12%] PASSED tests/test_lab03.py::test_wrong_password 
+tests/test_lab03.py::test_empty_fields 
+[gw0] [ 14%] PASSED tests/test_lab01.py::test_empty_login 
+tests/test_lab01.py::test_logout 
+[gw3] [ 15%] FAILED tests/test_lab02.py::test_remove_restore_and_select_checkbox 
+tests/test_lab02.py::test_enable_and_type 
+[gw1] [ 16%] PASSED tests/test_lab03.py::test_empty_fields 
+tests/test_lab03.py::test_logout 
+[gw0] [ 18%] PASSED tests/test_lab01.py::test_logout 
+tests/test_lab04.py::test_login_data[valid] 
+[gw2] [ 19%] PASSED tests/test_lab02.py::test_hello_world[1] 
+tests/test_lab02.py::test_hello_world[2] 
+[gw1] [ 20%] PASSED tests/test_lab03.py::test_logout 
+tests/test_lab03.py::test_add_three 
+[gw1] [ 22%] PASSED tests/test_lab03.py::test_add_three 
+tests/test_lab03.py::test_remove_last 
+[gw1] [ 23%] PASSED tests/test_lab03.py::test_remove_last 
+tests/test_lab04.py::test_checkbox_data[checked] 
+[gw3] [ 24%] PASSED tests/test_lab02.py::test_enable_and_type 
+tests/test_lab02.py::test_disable_input 
+[gw1] [ 25%] PASSED tests/test_lab04.py::test_checkbox_data[checked] 
+tests/test_lab04.py::test_checkbox_data[unchecked] 
+[gw2] [ 27%] PASSED tests/test_lab02.py::test_hello_world[2] 
+tests/test_lab02.py::test_greeting_hidden_during_loading[1] 
+[gw0] [ 28%] PASSED tests/test_lab04.py::test_login_data[valid] 
+tests/test_lab04.py::test_login_data[wrong-password] 
+[gw1] [ 29%] PASSED tests/test_lab04.py::test_checkbox_data[unchecked] 
+tests/test_lab04.py::test_status_code[status-200] 
+[gw2] [ 31%] PASSED tests/test_lab02.py::test_greeting_hidden_during_loading[1] 
+tests/test_lab05.py::test_dialog[cancel-confirm] 
+[gw3] [ 32%] PASSED tests/test_lab02.py::test_disable_input 
+tests/test_lab05.py::test_opens_distinct_window 
+[gw2] [ 33%] PASSED tests/test_lab05.py::test_dialog[cancel-confirm] 
+tests/test_lab05.py::test_dialog[fill-prompt] 
+[gw0] [ 35%] PASSED tests/test_lab04.py::test_login_data[wrong-password] 
+tests/test_lab04.py::test_login_data[unknown-user] 
+[gw2] [ 36%] PASSED tests/test_lab05.py::test_dialog[fill-prompt] 
+tests/test_lab05.py::test_nested_frames 
+[gw3] [ 37%] PASSED tests/test_lab05.py::test_opens_distinct_window 
+tests/test_lab05.py::test_child_title_and_heading 
+[gw0] [ 38%] PASSED tests/test_lab04.py::test_login_data[unknown-user] 
+tests/test_lab04.py::test_login_data[empty-user] 
+[gw3] [ 40%] PASSED tests/test_lab05.py::test_child_title_and_heading 
+tests/test_lab05.py::test_child_closes_and_origin_is_restored 
+[gw2] [ 41%] PASSED tests/test_lab05.py::test_nested_frames 
+tests/test_lab06.py::test_slider[0] 
+[gw2] [ 42%] PASSED tests/test_lab06.py::test_slider[0] 
+tests/test_lab06.py::test_slider[2.5] 
+[gw3] [ 44%] PASSED tests/test_lab05.py::test_child_closes_and_origin_is_restored 
+tests/test_lab05.py::test_dialog[accept-alert] 
+[gw2] [ 45%] PASSED tests/test_lab06.py::test_slider[2.5] 
+tests/test_lab06.py::test_slider[5] 
+[gw3] [ 46%] PASSED tests/test_lab05.py::test_dialog[accept-alert] 
+tests/test_lab06.py::test_select_each_option[1-Option 1] 
+[gw3] [ 48%] PASSED tests/test_lab06.py::test_select_each_option[1-Option 1] 
+tests/test_lab06.py::test_select_each_option[2-Option 2] 
+[gw3] [ 49%] PASSED tests/test_lab06.py::test_select_each_option[2-Option 2] 
+tests/test_lab06.py::test_hover_reveals_caption[1] 
+[gw2] [ 50%] PASSED tests/test_lab06.py::test_slider[5] 
+tests/test_lab06.py::test_slider_stays_at_upper_boundary 
+[gw0] [ 51%] FAILED tests/test_lab04.py::test_login_data[empty-user] 
+tests/test_lab04.py::test_login_data[empty-pass] 
+[gw3] [ 53%] PASSED tests/test_lab06.py::test_hover_reveals_caption[1] 
+tests/test_lab06.py::test_hover_reveals_caption[2] 
+[gw2] [ 54%] PASSED tests/test_lab06.py::test_slider_stays_at_upper_boundary 
+tests/test_lab06.py::test_keys[\ue00c-ESCAPE] 
+[gw3] [ 55%] PASSED tests/test_lab06.py::test_hover_reveals_caption[2] 
+tests/test_lab06.py::test_hover_reveals_caption[3] 
+[gw0] [ 57%] PASSED tests/test_lab04.py::test_login_data[empty-pass] 
+tests/test_lab06.py::test_keys[\ue007-ENTER] 
+[gw2] [ 58%] PASSED tests/test_lab06.py::test_keys[\ue00c-ESCAPE] 
+tests/test_lab06.py::test_keys[\ue004-TAB] 
+[gw3] [ 59%] PASSED tests/test_lab06.py::test_hover_reveals_caption[3] 
+tests/test_lab06.py::test_keys[\ue014-RIGHT] 
+[gw0] [ 61%] PASSED tests/test_lab06.py::test_keys[\ue007-ENTER] 
+tests/test_lab06.py::test_keys[\ue012-LEFT] 
+[gw3] [ 62%] PASSED tests/test_lab06.py::test_keys[\ue014-RIGHT] 
+tests/test_lab06.py::test_keys[a-A] 
+[gw2] [ 63%] PASSED tests/test_lab06.py::test_keys[\ue004-TAB] 
+tests/test_lab06.py::test_number_input[25-25] 
+[gw3] [ 64%] PASSED tests/test_lab06.py::test_keys[a-A] 
+tests/test_lab06.py::test_drag_and_drop 
+[gw0] [ 66%] PASSED tests/test_lab06.py::test_keys[\ue012-LEFT] 
+tests/test_lab06.py::test_number_input[abc-] 
+[gw3] [ 67%] PASSED tests/test_lab06.py::test_drag_and_drop 
+tests/test_lab07.py::test_upload_generated_file[.csv] 
+[gw2] [ 68%] PASSED tests/test_lab06.py::test_number_input[25-25] 
+tests/test_lab07.py::test_upload_generated_file[.txt] 
+[gw2] [ 70%] PASSED tests/test_lab07.py::test_upload_generated_file[.txt] 
+tests/test_lab07.py::test_download_original_bytes 
+[gw3] [ 71%] PASSED tests/test_lab07.py::test_upload_generated_file[.csv] 
+tests/test_lab07.py::test_close_overlay_and_refresh 
+[gw2] [ 72%] FAILED tests/test_lab07.py::test_download_original_bytes 
+tests/test_lab08.py::test_read_large_table 
+[gw2] [ 74%] PASSED tests/test_lab08.py::test_read_large_table 
+tests/test_lab08.py::test_sort_by_last_name 
+[gw0] [ 75%] PASSED tests/test_lab06.py::test_number_input[abc-] 
+tests/test_lab07.py::test_notification_outcomes 
+[gw2] [ 76%] PASSED tests/test_lab08.py::test_sort_by_last_name 
+tests/test_lab08.py::test_dynamic_content_structure 
+[gw3] [ 77%] FAILED tests/test_lab07.py::test_close_overlay_and_refresh 
+tests/test_lab08.py::test_calculate_large_table_column 
+[gw2] [ 79%] FAILED tests/test_lab08.py::test_dynamic_content_structure 
+tests/test_lab08.py::test_stale_reference_and_recovery 
+[gw0] [ 80%] PASSED tests/test_lab07.py::test_notification_outcomes 
+tests/test_lab08.py::test_broken_images_in_browser_and_http 
+[gw3] [ 81%] PASSED tests/test_lab08.py::test_calculate_large_table_column 
+tests/test_lab09.py::test_login_messages[valid] 
+[gw2] [ 83%] PASSED tests/test_lab08.py::test_stale_reference_and_recovery 
+tests/test_lab09.py::test_login_messages[bad-password] 
+[gw0] [ 84%] PASSED tests/test_lab08.py::test_broken_images_in_browser_and_http 
+tests/test_lab09.py::test_login_messages[empty] 
+[gw0] [ 85%] PASSED tests/test_lab09.py::test_login_messages[empty] 
+tests/test_lab09.py::test_dynamic_greeting[1] 
+[gw3] [ 87%] FAILED tests/test_lab09.py::test_login_messages[valid] 
+tests/test_lab09.py::test_added_elements 
+[gw3] [ 88%] PASSED tests/test_lab09.py::test_added_elements 
+tests/test_lab09.py::test_variant_large_heading 
+[gw3] [ 89%] PASSED tests/test_lab09.py::test_variant_large_heading 
+tests/test_lab10.py::test_deep_search_comparison 
+[gw0] [ 90%] PASSED tests/test_lab09.py::test_dynamic_greeting[1] 
+tests/test_lab09.py::test_dynamic_greeting[2] 
+[gw3] [ 92%] PASSED tests/test_lab10.py::test_deep_search_comparison 
+[gw0] [ 93%] PASSED tests/test_lab09.py::test_dynamic_greeting[2] 
+[gw2] [ 94%] PASSED tests/test_lab09.py::test_login_messages[bad-password] 
+tests/test_lab09.py::test_remove_last 
+[gw2] [ 96%] PASSED tests/test_lab09.py::test_remove_last 
+[gw1] [ 97%] FAILED tests/test_lab04.py::test_status_code[status-200] 
+tests/test_lab04.py::test_status_code[status-404] 
+[gw1] [ 98%] PASSED tests/test_lab04.py::test_status_code[status-404] 
+tests/test_lab04.py::test_status_code[status-500] 
+[gw1] [100%] PASSED tests/test_lab04.py::test_status_code[status-500] 
+
+=================================== FAILURES ===================================
+____________________________ test_successful_login _____________________________
+[gw1] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python
+
+sign_in = <function sign_in.<locals>.<lambda> at 0x103aab740>
+
+    def test_successful_login(sign_in):
+>       assert "You logged into a secure area!" in sign_in(
+            "tomsmith", "SuperSecretPassword!"
+        ).message()
+E       AssertionError: assert 'You logged into a secure area!' in 'You must login to view the secure area!\n×'
+E        +  where 'You must login to view the secure area!\n×' = message()
+E        +    where message = <pages.login.LoginPage object at 0x103ad4860>.message
+E        +      where <pages.login.LoginPage object at 0x103ad4860> = <function sign_in.<locals>.<lambda> at 0x103aab740>('tomsmith', 'SuperSecretPassword!')
+
+tests/test_lab03.py:14: AssertionError
+_____________________________ test_wrong_password ______________________________
+[gw0] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python
+
+driver = <selenium.webdriver.chrome.webdriver.WebDriver (session="7d910691c32e68d62f802921ff6939d4")>
+login = <function login.<locals>.submit at 0x1035cca40>
+
+    def test_wrong_password(driver, login):
+>       login("tomsmith", "bad-password")
+
+tests/test_lab01.py:31: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_lab01.py:20: in submit
+    wait.until(EC.visibility_of_element_located((By.ID, "flash")))
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <selenium.webdriver.support.wait.WebDriverWait (session="7d910691c32e68d62f802921ff6939d4")>
+method = <function visibility_of_element_located.<locals>._predicate at 0x102a03600>
+message = ''
+
+    def until(self, method: Callable[[D], Union[Literal[False], T]], message: str = "") -> T:
+        """Calls the method provided with the driver as an argument until the \
+        return value does not evaluate to ``False``.
+    
+        :param method: callable(WebDriver)
+        :param message: optional message for :exc:`TimeoutException`
+        :returns: the result of the last call to `method`
+        :raises: :exc:`selenium.common.exceptions.TimeoutException` if timeout occurs
+        """
+        screen = None
+        stacktrace = None
+    
+        end_time = time.monotonic() + self._timeout
+        while True:
+            try:
+                value = method(self._driver)
+                if value:
+                    return value
+            except self._ignored_exceptions as exc:
+                screen = getattr(exc, "screen", None)
+                stacktrace = getattr(exc, "stacktrace", None)
+            if time.monotonic() > end_time:
+                break
+            time.sleep(self._poll)
+>       raise TimeoutException(message, screen, stacktrace)
+E       selenium.common.exceptions.TimeoutException: Message: 
+E       Stacktrace:
+E       0   chromedriver                        0x0000000101189744 chromedriver + 3086148
+E       1   chromedriver                        0x00000001014e2f50 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 145532
+E       2   chromedriver                        0x0000000101519760 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 368780
+E       3   chromedriver                        0x00000001014c837c __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 36008
+E       4   chromedriver                        0x000000010154bb34 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 574560
+E       5   chromedriver                        0x00000001014c837c __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 36008
+E       6   chromedriver                        0x0000000101511798 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 336068
+E       7   chromedriver                        0x00000001011588c8 chromedriver + 2885832
+E       8   chromedriver                        0x000000010115bb90 chromedriver + 2898832
+E       9   chromedriver                        0x00000001011420c4 chromedriver + 2793668
+E       10  chromedriver                        0x000000010115c458 chromedriver + 2901080
+E       11  chromedriver                        0x0000000101135ca8 chromedriver + 2743464
+E       12  chromedriver                        0x0000000101177e34 chromedriver + 3014196
+E       13  chromedriver                        0x0000000101177f94 chromedriver + 3014548
+E       14  chromedriver                        0x00000001011893f4 chromedriver + 3085300
+E       15  libsystem_pthread.dylib             0x0000000182823c08 _pthread_start + 132
+E       16  libsystem_pthread.dylib             0x000000018281eb7c thread_start + 4
+
+.venv/lib/python3.12/site-packages/selenium/webdriver/support/wait.py:105: TimeoutException
+___________________ test_remove_restore_and_select_checkbox ____________________
+[gw3] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python
+
+visit = <function visit.<locals>.<lambda> at 0x107bab600>
+driver = <selenium.webdriver.chrome.webdriver.WebDriver (session="2897f8051123749ba80973af9d9ba290")>
+wait = <selenium.webdriver.support.wait.WebDriverWait (session="2897f8051123749ba80973af9d9ba290")>
+
+    def test_remove_restore_and_select_checkbox(visit, driver, wait):
+        visit("/dynamic_controls")
+        driver.find_element(*TOGGLE_CHECK).click()
+        # Remove disposes of the checkbox, then Add restores it.
+        wait.until(EC.invisibility_of_element_located(CHECKBOX))
+        wait.until(EC.element_to_be_clickable(TOGGLE_CHECK)).click()
+        # The restored checkbox must be visible and enabled before selection.
+>       wait.until(EC.element_to_be_clickable(CHECKBOX)).click()
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_lab02.py:40: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <selenium.webdriver.support.wait.WebDriverWait (session="2897f8051123749ba80973af9d9ba290")>
+method = <function element_to_be_clickable.<locals>._predicate at 0x107ba9e40>
+message = ''
+
+    def until(self, method: Callable[[D], Union[Literal[False], T]], message: str = "") -> T:
+        """Calls the method provided with the driver as an argument until the \
+        return value does not evaluate to ``False``.
+    
+        :param method: callable(WebDriver)
+        :param message: optional message for :exc:`TimeoutException`
+        :returns: the result of the last call to `method`
+        :raises: :exc:`selenium.common.exceptions.TimeoutException` if timeout occurs
+        """
+        screen = None
+        stacktrace = None
+    
+        end_time = time.monotonic() + self._timeout
+        while True:
+            try:
+                value = method(self._driver)
+                if value:
+                    return value
+            except self._ignored_exceptions as exc:
+                screen = getattr(exc, "screen", None)
+                stacktrace = getattr(exc, "stacktrace", None)
+            if time.monotonic() > end_time:
+                break
+            time.sleep(self._poll)
+>       raise TimeoutException(message, screen, stacktrace)
+E       selenium.common.exceptions.TimeoutException: Message: 
+E       Stacktrace:
+E       0   chromedriver                        0x000000010452d744 chromedriver + 3086148
+E       1   chromedriver                        0x0000000104886f50 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 145532
+E       2   chromedriver                        0x00000001048bd760 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 368780
+E       3   chromedriver                        0x000000010486c37c __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 36008
+E       4   chromedriver                        0x00000001048efb34 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 574560
+E       5   chromedriver                        0x000000010486c37c __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 36008
+E       6   chromedriver                        0x00000001048b5798 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 336068
+E       7   chromedriver                        0x00000001044fc8c8 chromedriver + 2885832
+E       8   chromedriver                        0x00000001044ffb90 chromedriver + 2898832
+E       9   chromedriver                        0x00000001044e60c4 chromedriver + 2793668
+E       10  chromedriver                        0x0000000104500458 chromedriver + 2901080
+E       11  chromedriver                        0x00000001044d9ca8 chromedriver + 2743464
+E       12  chromedriver                        0x000000010451be34 chromedriver + 3014196
+E       13  chromedriver                        0x000000010451bf94 chromedriver + 3014548
+E       14  chromedriver                        0x000000010452d3f4 chromedriver + 3085300
+E       15  libsystem_pthread.dylib             0x0000000182823c08 _pthread_start + 132
+E       16  libsystem_pthread.dylib             0x000000018281eb7c thread_start + 4
+
+.venv/lib/python3.12/site-packages/selenium/webdriver/support/wait.py:105: TimeoutException
+_________________________ test_login_data[empty-user] __________________________
+[gw0] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python
+
+driver = <selenium.webdriver.chrome.webdriver.WebDriver (session="2f1bcdb50058b6d75acf8f57452f5929")>
+visit = <function visit.<locals>.<lambda> at 0x10364ae80>, user = ''
+password = 'SuperSecretPassword!', expected = 'Your username is invalid!'
+
+    @pytest.mark.parametrize(("user", "password", "expected"), [
+        ("tomsmith", "SuperSecretPassword!", "You logged into a secure area!"),
+        ("tomsmith", "wrong", "Your password is invalid!"),
+        ("unknown", "SuperSecretPassword!", "Your username is invalid!"),
+        ("", "SuperSecretPassword!", "Your username is invalid!"),
+        ("tomsmith", "", "Your password is invalid!"),
+    ], ids=["valid", "wrong-password", "unknown-user", "empty-user", "empty-pass"])
+    def test_login_data(driver, visit, user, password, expected):
+>       page = LoginPage(driver, visit).open().fill(user, password).submit()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_lab04.py:15: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pages/login.py:29: in submit
+    WebDriverWait(self.driver, TIMEOUT).until(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <selenium.webdriver.support.wait.WebDriverWait (session="2f1bcdb50058b6d75acf8f57452f5929")>
+method = <function visibility_of_element_located.<locals>._predicate at 0x10364b2e0>
+message = ''
+
+    def until(self, method: Callable[[D], Union[Literal[False], T]], message: str = "") -> T:
+        """Calls the method provided with the driver as an argument until the \
+        return value does not evaluate to ``False``.
+    
+        :param method: callable(WebDriver)
+        :param message: optional message for :exc:`TimeoutException`
+        :returns: the result of the last call to `method`
+        :raises: :exc:`selenium.common.exceptions.TimeoutException` if timeout occurs
+        """
+        screen = None
+        stacktrace = None
+    
+        end_time = time.monotonic() + self._timeout
+        while True:
+            try:
+                value = method(self._driver)
+                if value:
+                    return value
+            except self._ignored_exceptions as exc:
+                screen = getattr(exc, "screen", None)
+                stacktrace = getattr(exc, "stacktrace", None)
+            if time.monotonic() > end_time:
+                break
+            time.sleep(self._poll)
+>       raise TimeoutException(message, screen, stacktrace)
+E       selenium.common.exceptions.TimeoutException: Message: 
+E       Stacktrace:
+E       0   chromedriver                        0x00000001005a9744 chromedriver + 3086148
+E       1   chromedriver                        0x0000000100902f50 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 145532
+E       2   chromedriver                        0x0000000100939760 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 368780
+E       3   chromedriver                        0x00000001008e837c __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 36008
+E       4   chromedriver                        0x000000010096bb34 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 574560
+E       5   chromedriver                        0x00000001008e837c __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 36008
+E       6   chromedriver                        0x0000000100931798 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 336068
+E       7   chromedriver                        0x00000001005788c8 chromedriver + 2885832
+E       8   chromedriver                        0x000000010057bb90 chromedriver + 2898832
+E       9   chromedriver                        0x00000001005620c4 chromedriver + 2793668
+E       10  chromedriver                        0x000000010057c458 chromedriver + 2901080
+E       11  chromedriver                        0x0000000100555ca8 chromedriver + 2743464
+E       12  chromedriver                        0x0000000100597e34 chromedriver + 3014196
+E       13  chromedriver                        0x0000000100597f94 chromedriver + 3014548
+E       14  chromedriver                        0x00000001005a93f4 chromedriver + 3085300
+E       15  libsystem_pthread.dylib             0x0000000182823c08 _pthread_start + 132
+E       16  libsystem_pthread.dylib             0x000000018281eb7c thread_start + 4
+
+.venv/lib/python3.12/site-packages/selenium/webdriver/support/wait.py:105: TimeoutException
+_________________________ test_download_original_bytes _________________________
+[gw2] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python
+
+driver = <selenium.webdriver.chrome.webdriver.WebDriver (session="bf220fe669d7e65a8b394ff405788a05")>
+wait = <selenium.webdriver.support.wait.WebDriverWait (session="bf220fe669d7e65a8b394ff405788a05")>
+upload_dir = PosixPath('/private/var/folders/vr/fshslb3n2gg4xcgqy78mvj440000gn/T/qa-upload-2kvhw7ox')
+download_dir = PosixPath('/private/var/folders/vr/fshslb3n2gg4xcgqy78mvj440000gn/T/qa-download-3wibw_ns')
+
+    def test_download_original_bytes(driver, wait, upload_dir, download_dir):
+        # A controlled file avoids relying on anonymous files on /download.
+        source = upload_dir / "qa-download.txt"
+        content = b"QA variant 10 download\n"
+        source.write_bytes(content)
+        page = upload_dir / "download.html"
+        page.write_text(
+            '<a href="qa-download.txt" download>Download fixture</a>',
+            encoding="utf-8",
+        )
+        driver.get(page.as_uri())
+        driver.find_element(By.LINK_TEXT, "Download fixture").click()
+        destination = download_dir / source.name
+>       wait.until(lambda _: destination.is_file())
+
+tests/test_lab07.py:70: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <selenium.webdriver.support.wait.WebDriverWait (session="bf220fe669d7e65a8b394ff405788a05")>
+method = <function test_download_original_bytes.<locals>.<lambda> at 0x105fe89a0>
+message = ''
+
+    def until(self, method: Callable[[D], Union[Literal[False], T]], message: str = "") -> T:
+        """Calls the method provided with the driver as an argument until the \
+        return value does not evaluate to ``False``.
+    
+        :param method: callable(WebDriver)
+        :param message: optional message for :exc:`TimeoutException`
+        :returns: the result of the last call to `method`
+        :raises: :exc:`selenium.common.exceptions.TimeoutException` if timeout occurs
+        """
+        screen = None
+        stacktrace = None
+    
+        end_time = time.monotonic() + self._timeout
+        while True:
+            try:
+                value = method(self._driver)
+                if value:
+                    return value
+            except self._ignored_exceptions as exc:
+                screen = getattr(exc, "screen", None)
+                stacktrace = getattr(exc, "stacktrace", None)
+            if time.monotonic() > end_time:
+                break
+            time.sleep(self._poll)
+>       raise TimeoutException(message, screen, stacktrace)
+E       selenium.common.exceptions.TimeoutException: Message:
+
+.venv/lib/python3.12/site-packages/selenium/webdriver/support/wait.py:105: TimeoutException
+________________________ test_close_overlay_and_refresh ________________________
+[gw3] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python
+
+driver = <selenium.webdriver.chrome.webdriver.WebDriver (session="04936995e5fc4020db2622d8aa77cc1c")>
+visit = <function visit.<locals>.<lambda> at 0x107e08680>
+wait = <selenium.webdriver.support.wait.WebDriverWait (session="04936995e5fc4020db2622d8aa77cc1c")>
+
+    def test_close_overlay_and_refresh(driver, visit, wait):
+        visit("/entry_ad")
+        wait.until(EC.visibility_of_element_located(OVERLAY))
+        driver.find_element(By.CSS_SELECTOR, "#modal .modal-footer p").click()
+>       assert wait.until(EC.invisibility_of_element_located(OVERLAY))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_lab07.py:51: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <selenium.webdriver.support.wait.WebDriverWait (session="04936995e5fc4020db2622d8aa77cc1c")>
+method = <function invisibility_of_element_located.<locals>._predicate at 0x107e085e0>
+message = ''
+
+    def until(self, method: Callable[[D], Union[Literal[False], T]], message: str = "") -> T:
+        """Calls the method provided with the driver as an argument until the \
+        return value does not evaluate to ``False``.
+    
+        :param method: callable(WebDriver)
+        :param message: optional message for :exc:`TimeoutException`
+        :returns: the result of the last call to `method`
+        :raises: :exc:`selenium.common.exceptions.TimeoutException` if timeout occurs
+        """
+        screen = None
+        stacktrace = None
+    
+        end_time = time.monotonic() + self._timeout
+        while True:
+            try:
+                value = method(self._driver)
+                if value:
+                    return value
+            except self._ignored_exceptions as exc:
+                screen = getattr(exc, "screen", None)
+                stacktrace = getattr(exc, "stacktrace", None)
+            if time.monotonic() > end_time:
+                break
+            time.sleep(self._poll)
+>       raise TimeoutException(message, screen, stacktrace)
+E       selenium.common.exceptions.TimeoutException: Message:
+
+.venv/lib/python3.12/site-packages/selenium/webdriver/support/wait.py:105: TimeoutException
+________________________ test_dynamic_content_structure ________________________
+[gw2] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python
+
+driver = <selenium.webdriver.chrome.webdriver.WebDriver (session="96477bba9441b019beebe47ffd5d335d")>
+visit = <function visit.<locals>.<lambda> at 0x105fe80e0>
+
+    def test_dynamic_content_structure(driver, visit):
+        visit("/dynamic_content")
+        for refresh in (False, True):
+            if refresh:
+                driver.refresh()
+            rows = driver.find_elements(*DYNAMIC_ROWS)
+            pictures = driver.find_elements(
+                By.CSS_SELECTOR, "#content .row .large-2 img"
+            )
+>           assert len(rows) == len(pictures) == 3
+E           assert 4 == 3
+E            +  where 4 = len([<selenium.webdriver.remote.webelement.WebElement (session="96477bba9441b019beebe47ffd5d335d", element="f.AD476BAF5572D18D4998B6BBF7315C01.d.83F10EDBFD9389D572FAD0617EEB253C.e.3")>, <selenium.webdriver.remote.webelement.WebElement (session="96477bba9441b019beebe47ffd5d335d", element="f.AD476BAF5572D18D4998B6BBF7315C01.d.83F10EDBFD9389D572FAD0617EEB253C.e.4")>, <selenium.webdriver.remote.webelement.WebElement (session="96477bba9441b019beebe47ffd5d335d", element="f.AD476BAF5572D18D4998B6BBF7315C01.d.83F10EDBFD9389D572FAD0617EEB253C.e.5")>, <selenium.webdriver.remote.webelement.WebElement (session="96477bba9441b019beebe47ffd5d335d", element="f.AD476BAF5572D18D4998B6BBF7315C01.d.83F10EDBFD9389D572FAD0617EEB253C.e.6")>])
+E            +  and   3 = len([<selenium.webdriver.remote.webelement.WebElement (session="96477bba9441b019beebe47ffd5d335d", element="f.AD476BAF5572D18D4998B6BBF7315C01.d.83F10EDBFD9389D572FAD0617EEB253C.e.7")>, <selenium.webdriver.remote.webelement.WebElement (session="96477bba9441b019beebe47ffd5d335d", element="f.AD476BAF5572D18D4998B6BBF7315C01.d.83F10EDBFD9389D572FAD0617EEB253C.e.8")>, <selenium.webdriver.remote.webelement.WebElement (session="96477bba9441b019beebe47ffd5d335d", element="f.AD476BAF5572D18D4998B6BBF7315C01.d.83F10EDBFD9389D572FAD0617EEB253C.e.9")>])
+
+tests/test_lab08.py:51: AssertionError
+__________________________ test_login_messages[valid] __________________________
+[gw3] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python
+
+fn = <selene.core.conditions.ElementCondition object at 0x107be89e0>
+
+    def logic(fn: Callable[[E], R]) -> R:
+        finish_time = time.time() + self._timeout
+    
+        while True:
+            try:
+>               return fn(self.entity)
+                       ^^^^^^^^^^^^^^^
+
+.venv/lib/python3.12/site-packages/selene/core/wait.py:119: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.venv/lib/python3.12/site-packages/selene/core/condition.py:174: in __call__
+    return self._fn(entity)
+           ^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+entity = <selene.core.entity.Element object at 0x107be85f0>
+
+    def fn(entity: E) -> None:
+        query_to_str = str(query)
+        result = (
+            query.__name__ if query_to_str.startswith('<function') else query_to_str
+        )
+        actual = query(entity)
+        if not predicate(actual):
+>           raise AssertionError(f'actual {result}: {actual}')
+E           AssertionError: actual text: You must login to view the secure area!
+E           ×
+
+.venv/lib/python3.12/site-packages/selene/core/condition.py:146: AssertionError
+
+During handling of the above exception, another exception occurred:
+
+selene_browser = <selene.core._browser.Browser object at 0x107be8920>
+user = 'tomsmith', password = 'SuperSecretPassword!'
+message = 'You logged into a secure area!'
+
+    @pytest.mark.parametrize(("user", "password", "message"), [
+        ("tomsmith", "SuperSecretPassword!", "You logged into a secure area!"),
+        ("tomsmith", "bad", "Your password is invalid!"),
+        ("", "", "Your username is invalid!"),
+    ], ids=["valid", "bad-password", "empty"])
+    def test_login_messages(selene_browser, user, password, message):
+        login = SeleneLogin(selene_browser).submit(user, password)
+>       login.flash.should(be.visible).should(have.text(message))
+
+tests/test_lab09.py:18: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.venv/lib/python3.12/site-packages/selene/core/entity.py:132: in should
+    self.wait.for_(condition)
+.venv/lib/python3.12/site-packages/selene/core/wait.py:150: in for_
+    return self._decorator(self)(logic)(fn)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+fn = <selene.core.conditions.ElementCondition object at 0x107be89e0>
+
+    def logic(fn: Callable[[E], R]) -> R:
+        finish_time = time.time() + self._timeout
+    
+        while True:
+            try:
+                return fn(self.entity)
+            except Exception as reason:
+                if time.time() > finish_time:
+                    reason_string = '{name}: {message}'.format(
+                        name=reason.__class__.__name__,
+                        message=getattr(reason, "msg", str(reason)),
+                    )
+                    # TODO: think on how can we improve logging failures in selene, e.g. reverse msg and stacktrace
+                    # stacktrace = getattr(reason, 'stacktrace', None)
+                    # TODO: should we have an option to turn on stacktrace logging?
+                    timeout = self._timeout
+                    entity = self.entity
+    
+                    # if it's a normal function, it should have __qualname__,
+                    # then use it, otherwise use str(fn)
+                    fn_name = getattr(
+                        fn,
+                        '__qualname__',
+                        getattr(fn, '__str__', lambda: str(fn))(),
+                    )
+    
+                    failure = TimeoutException(
+                        f'\n'
+                        f'\nTimed out after {timeout}s, while waiting for:'
+                        f'\n{entity}.{fn_name}'
+                        f'\n'
+                        f'\nReason: {reason_string}'
+                    )
+    
+>                   raise self._hook_failure(failure)
+E                   selene.core.exceptions.TimeoutException: Message: 
+E                   
+E                   Timed out after 10.0s, while waiting for:
+E                   browser.element(('css selector', '#flash')).has text You logged into a secure area!
+E                   
+E                   Reason: AssertionError: actual text: You must login to view the secure area!
+E                   ×
+E                   Screenshot: file:///Users/unk_tabasco/Documents/qa_practice/labs-variant-10/artifacts/run-01/selene/1796322499640.png
+E                   PageSource: file:///Users/unk_tabasco/Documents/qa_practice/labs-variant-10/artifacts/run-01/selene/1796322499640.html
+
+.venv/lib/python3.12/site-packages/selene/core/wait.py:148: TimeoutException
+_________________________ test_status_code[status-200] _________________________
+[gw1] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python
+
+visit = <function visit.<locals>.<lambda> at 0x103aeafc0>
+driver = <selenium.webdriver.chrome.webdriver.WebDriver (session="f6858a7d6c55e6fd67981a1967118cd6")>
+code = '200', expected = 'This page returned a 200 status code.'
+
+    @pytest.mark.parametrize(("code", "expected"), [
+        ("200", "This page returned a 200 status code."),
+        ("404", "This page returned a 404 status code."),
+        ("500", "This page returned a 500 status code."),
+    ], ids=["status-200", "status-404", "status-500"])
+    def test_status_code(visit, driver, code, expected):
+>       visit(f"/status_codes/{code}")
+
+tests/test_lab04.py:42: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+conftest.py:96: in <lambda>
+    def visit(driver):
+                       
+.venv/lib/python3.12/site-packages/selenium/webdriver/remote/webdriver.py:393: in get
+    self.execute(Command.GET, {"url": url})
+.venv/lib/python3.12/site-packages/selenium/webdriver/remote/webdriver.py:384: in execute
+    self.error_handler.check_response(response)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <selenium.webdriver.remote.errorhandler.ErrorHandler object at 0x103ad7110>
+response = {'status': 500, 'value': '{"value":{"error":"timeout","message":"timeout: Timed out receiving message from renderer: 3...000182823c08 _pthread_start + 132\\n23  libsystem_pthread.dylib             0x000000018281eb7c thread_start + 4\\n"}}'}
+
+    def check_response(self, response: Dict[str, Any]) -> None:
+        """Checks that a JSON response from the WebDriver does not have an
+        error.
+    
+        :Args:
+         - response - The JSON response from the WebDriver server as a dictionary
+           object.
+    
+        :Raises: If the response contains an error message.
+        """
+        status = response.get("status", None)
+        if not status or status == ErrorCode.SUCCESS:
+            return
+        value = None
+        message = response.get("message", "")
+        screen: str = response.get("screen", "")
+        stacktrace = None
+        if isinstance(status, int):
+            value_json = response.get("value", None)
+            if value_json and isinstance(value_json, str):
+                import json
+    
+                try:
+                    value = json.loads(value_json)
+                    if len(value) == 1:
+                        value = value["value"]
+                    status = value.get("error", None)
+                    if not status:
+                        status = value.get("status", ErrorCode.UNKNOWN_ERROR)
+                        message = value.get("value") or value.get("message")
+                        if not isinstance(message, str):
+                            value = message
+                            message = message.get("message")
+                    else:
+                        message = value.get("message", None)
+                except ValueError:
+                    pass
+    
+        exception_class: Type[WebDriverException]
+        e = ErrorCode()
+        error_codes = [item for item in dir(e) if not item.startswith("__")]
+        for error_code in error_codes:
+            error_info = getattr(ErrorCode, error_code)
+            if isinstance(error_info, list) and status in error_info:
+                exception_class = getattr(ExceptionMapping, error_code, WebDriverException)
+                break
+        else:
+            exception_class = WebDriverException
+    
+        if not value:
+            value = response["value"]
+        if isinstance(value, str):
+            raise exception_class(value)
+        if message == "" and "message" in value:
+            message = value["message"]
+    
+        screen = None  # type: ignore[assignment]
+        if "screen" in value:
+            screen = value["screen"]
+    
+        stacktrace = None
+        st_value = value.get("stackTrace") or value.get("stacktrace")
+        if st_value:
+            if isinstance(st_value, str):
+                stacktrace = st_value.split("\n")
+            else:
+                stacktrace = []
+                try:
+                    for frame in st_value:
+                        line = frame.get("lineNumber", "")
+                        file = frame.get("fileName", "<anonymous>")
+                        if line:
+                            file = f"{file}:{line}"
+                        meth = frame.get("methodName", "<anonymous>")
+                        if "className" in frame:
+                            meth = f"{frame['className']}.{meth}"
+                        msg = "    at %s (%s)"
+                        msg = msg % (meth, file)
+                        stacktrace.append(msg)
+                except TypeError:
+                    pass
+        if exception_class == UnexpectedAlertPresentException:
+            alert_text = None
+            if "data" in value:
+                alert_text = value["data"].get("text")
+            elif "alert" in value:
+                alert_text = value["alert"].get("text")
+            raise exception_class(message, screen, stacktrace, alert_text)  # type: ignore[call-arg]  # mypy is not smart enough here
+>       raise exception_class(message, screen, stacktrace)
+E       selenium.common.exceptions.TimeoutException: Message: timeout: Timed out receiving message from renderer: 35.975
+E         (Session info: chrome=158.0.8127.91)
+E       Stacktrace:
+E       0   chromedriver                        0x0000000102575744 chromedriver + 3086148
+E       1   chromedriver                        0x00000001028cef50 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 145532
+E       2   chromedriver                        0x00000001028c3ca8 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 99796
+E       3   chromedriver                        0x00000001028c3a90 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 99260
+E       4   chromedriver                        0x00000001028c23d4 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 93440
+E       5   chromedriver                        0x00000001028c288c __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 94648
+E       6   chromedriver                        0x00000001028cb958 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 131716
+E       7   chromedriver                        0x00000001028d8510 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 183868
+E       8   chromedriver                        0x00000001028b437c __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 36008
+E       9   chromedriver                        0x00000001028c2e30 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 96092
+E       10  chromedriver                        0x00000001028d83d4 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 183552
+E       11  chromedriver                        0x0000000102937f14 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 575552
+E       12  chromedriver                        0x00000001028b437c __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 36008
+E       13  chromedriver                        0x00000001028fd798 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 336068
+E       14  chromedriver                        0x00000001025448c8 chromedriver + 2885832
+E       15  chromedriver                        0x0000000102547b90 chromedriver + 2898832
+E       16  chromedriver                        0x000000010252e0c4 chromedriver + 2793668
+E       17  chromedriver                        0x0000000102548458 chromedriver + 2901080
+E       18  chromedriver                        0x0000000102521ca8 chromedriver + 2743464
+E       19  chromedriver                        0x0000000102563e34 chromedriver + 3014196
+E       20  chromedriver                        0x0000000102563f94 chromedriver + 3014548
+E       21  chromedriver                        0x00000001025753f4 chromedriver + 3085300
+E       22  libsystem_pthread.dylib             0x0000000182823c08 _pthread_start + 132
+E       23  libsystem_pthread.dylib             0x000000018281eb7c thread_start + 4
+
+.venv/lib/python3.12/site-packages/selenium/webdriver/remote/errorhandler.py:232: TimeoutException
+---------------------------------- Screenshot ----------------------------------
+Message: timeout: Timed out receiving message from renderer: 10.000
+  (Session info: chrome=158.0.8127.91)
+Stacktrace:
+0   chromedriver                        0x0000000102575744 chromedriver + 3086148
+1   chromedriver                        0x00000001028cef50 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 145532
+2   chromedriver                        0x00000001028c3ca8 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 99796
+3   chromedriver                        0x00000001028c3a90 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 99260
+4   chromedriver                        0x00000001028c23d4 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 93440
+5   chromedriver                        0x00000001028c288c __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 94648
+6   chromedriver                        0x00000001028d8bc4 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 185584
+7   chromedriver                        0x0000000102940b18 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 611396
+8   chromedriver                        0x00000001028b437c __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 36008
+9   chromedriver                        0x0000000102937b34 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 574560
+10  chromedriver                        0x00000001028b437c __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 36008
+11  chromedriver                        0x00000001028fd798 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 336068
+12  chromedriver                        0x00000001025448c8 chromedriver + 2885832
+13  chromedriver                        0x0000000102547b90 chromedriver + 2898832
+14  chromedriver                        0x000000010252e0c4 chromedriver + 2793668
+15  chromedriver                        0x0000000102548458 chromedriver + 2901080
+16  chromedriver                        0x0000000102521ca8 chromedriver + 2743464
+17  chromedriver                        0x0000000102563e34 chromedriver + 3014196
+18  chromedriver                        0x0000000102563f94 chromedriver + 3014548
+19  chromedriver                        0x00000001025753f4 chromedriver + 3085300
+20  libsystem_pthread.dylib             0x0000000182823c08 _pthread_start + 132
+21  libsystem_pthread.dylib             0x000000018281eb7c thread_start + 4
+- generated xml file: /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/artifacts/run-01/pytest.xml -
+- Generated html report: file:///Users/unk_tabasco/Documents/qa_practice/labs-variant-10/artifacts/run-01/report.html -
+=========================== short test summary info ============================
+FAILED tests/test_lab03.py::test_successful_login - AssertionError: assert 'Y...
+FAILED tests/test_lab01.py::test_wrong_password - selenium.common.exceptions....
+FAILED tests/test_lab02.py::test_remove_restore_and_select_checkbox - seleniu...
+FAILED tests/test_lab04.py::test_login_data[empty-user] - selenium.common.exc...
+FAILED tests/test_lab07.py::test_download_original_bytes - selenium.common.ex...
+FAILED tests/test_lab07.py::test_close_overlay_and_refresh - selenium.common....
+FAILED tests/test_lab08.py::test_dynamic_content_structure - assert 4 == 3
+FAILED tests/test_lab09.py::test_login_messages[valid] - selene.core.exceptio...
+FAILED tests/test_lab04.py::test_status_code[status-200] - selenium.common.ex...
+=================== 9 failed, 68 passed in 140.62s (0:02:20) ===================

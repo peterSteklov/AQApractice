@@ -1,0 +1,13 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python
+cachedir: .pytest_cache
+metadata: {'Python': '3.12.16', 'Platform': 'macOS-15.6.1-arm64-arm-64bit', 'Packages': {'pytest': '9.2.0', 'pluggy': '1.7.0'}, 'Plugins': {'xdist': '3.8.0', 'metadata': '3.1.1', 'html': '4.2.0'}}
+rootdir: /Users/unk_tabasco/Documents/qa_practice/labs-variant-10
+configfile: pytest.ini
+plugins: xdist-3.8.0, metadata-3.1.1, html-4.2.0
+collecting ... collected 1 item
+
+test_smoke.py::test_training_stand_is_available PASSED                   [100%]
+
+- generated xml file: /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/artifacts/smoke.xml -
+============================== 1 passed in 1.91s ===============================

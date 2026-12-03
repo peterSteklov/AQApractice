@@ -1,0 +1,1 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="1" time="1.919" timestamp="2026-12-03T22:28:24.335821+04:00" hostname="antons-MacBook-Pro.local"><testcase classname="test_smoke" name="test_training_stand_is_available" time="1.903" /></testsuite></testsuites>

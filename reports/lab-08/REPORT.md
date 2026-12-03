@@ -20,3 +20,11 @@
 ## Результаты прогона
 
 Код работы — [test_lab08.py](../../tests/test_lab08.py).
+
+<!-- generated-run-results -->
+
+Последний завершённый прогон — run-05, Google Chrome на macOS. Прошло 6 из 6, падений 0, ошибок подготовки 0, пропусков 0.
+
+- [HTML прогона](../../artifacts/run-05/report.html)
+- [Журнал pytest](../../artifacts/run-05/pytest.log)
+- [Отдельный PNG результатов](pytest.png)

@@ -1,0 +1,323 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python
+cachedir: .pytest_cache
+metadata: {'Python': '3.12.16', 'Platform': 'macOS-15.6.1-arm64-arm-64bit', 'Packages': {'pytest': '9.2.0', 'pluggy': '1.7.0'}, 'Plugins': {'xdist': '3.8.0', 'metadata': '3.1.1', 'html': '4.2.0'}}
+rootdir: /Users/unk_tabasco/Documents/qa_practice/labs-variant-10
+configfile: pytest.ini
+plugins: xdist-3.8.0, metadata-3.1.1, html-4.2.0
+created: 3/3 workers
+3 workers [77 items]
+
+scheduling tests via LoadScheduling
+
+tests/test_lab02.py::test_greeting_hidden_during_loading[2] 
+tests/test_lab01.py::test_add_element 
+tests/test_lab01.py::test_valid_login 
+[gw1] [  1%] PASSED tests/test_lab01.py::test_add_element 
+[gw2] [  2%] PASSED tests/test_lab02.py::test_greeting_hidden_during_loading[2] 
+tests/test_lab01.py::test_delete_element 
+tests/test_lab02.py::test_remove_restore_and_select_checkbox 
+[gw0] [  3%] PASSED tests/test_lab01.py::test_valid_login 
+tests/test_lab01.py::test_wrong_password 
+[gw1] [  5%] PASSED tests/test_lab01.py::test_delete_element 
+tests/test_lab01.py::test_added_element_count 
+[gw0] [  6%] PASSED tests/test_lab01.py::test_wrong_password 
+tests/test_lab01.py::test_empty_login 
+[gw1] [  7%] PASSED tests/test_lab01.py::test_added_element_count 
+tests/test_lab02.py::test_hello_world[1] 
+[gw0] [  9%] PASSED tests/test_lab01.py::test_empty_login 
+tests/test_lab01.py::test_logout 
+[gw2] [ 10%] PASSED tests/test_lab02.py::test_remove_restore_and_select_checkbox 
+tests/test_lab02.py::test_enable_and_type 
+[gw0] [ 11%] PASSED tests/test_lab01.py::test_logout 
+tests/test_lab01.py::test_checkbox_can_be_selected_and_cleared[first] 
+[gw0] [ 12%] PASSED tests/test_lab01.py::test_checkbox_can_be_selected_and_cleared[first] 
+tests/test_lab01.py::test_checkbox_can_be_selected_and_cleared[second] 
+[gw1] [ 14%] PASSED tests/test_lab02.py::test_hello_world[1] 
+tests/test_lab02.py::test_hello_world[2] 
+[gw2] [ 15%] PASSED tests/test_lab02.py::test_enable_and_type 
+tests/test_lab02.py::test_disable_input 
+[gw0] [ 16%] PASSED tests/test_lab01.py::test_checkbox_can_be_selected_and_cleared[second] 
+tests/test_lab03.py::test_empty_fields 
+[gw1] [ 18%] PASSED tests/test_lab02.py::test_hello_world[2] 
+tests/test_lab02.py::test_greeting_hidden_during_loading[1] 
+[gw2] [ 19%] PASSED tests/test_lab02.py::test_disable_input 
+tests/test_lab03.py::test_successful_login 
+[gw0] [ 20%] PASSED tests/test_lab03.py::test_empty_fields 
+tests/test_lab03.py::test_logout 
+[gw1] [ 22%] PASSED tests/test_lab02.py::test_greeting_hidden_during_loading[1] 
+tests/test_lab04.py::test_login_data[empty-pass] 
+[gw2] [ 23%] PASSED tests/test_lab03.py::test_successful_login 
+tests/test_lab03.py::test_wrong_password 
+[gw0] [ 24%] PASSED tests/test_lab03.py::test_logout 
+tests/test_lab03.py::test_add_three 
+[gw1] [ 25%] PASSED tests/test_lab04.py::test_login_data[empty-pass] 
+tests/test_lab04.py::test_checkbox_data[checked] 
+[gw2] [ 27%] PASSED tests/test_lab03.py::test_wrong_password 
+tests/test_lab05.py::test_child_title_and_heading 
+[gw0] [ 28%] PASSED tests/test_lab03.py::test_add_three 
+tests/test_lab03.py::test_remove_last 
+[gw1] [ 29%] PASSED tests/test_lab04.py::test_checkbox_data[checked] 
+tests/test_lab04.py::test_checkbox_data[unchecked] 
+[gw0] [ 31%] PASSED tests/test_lab03.py::test_remove_last 
+tests/test_lab04.py::test_login_data[valid] 
+[gw2] [ 32%] PASSED tests/test_lab05.py::test_child_title_and_heading 
+tests/test_lab05.py::test_child_closes_and_origin_is_restored 
+[gw1] [ 33%] PASSED tests/test_lab04.py::test_checkbox_data[unchecked] 
+tests/test_lab04.py::test_status_code[status-200] 
+[gw1] [ 35%] PASSED tests/test_lab04.py::test_status_code[status-200] 
+tests/test_lab04.py::test_status_code[status-404] 
+[gw2] [ 36%] PASSED tests/test_lab05.py::test_child_closes_and_origin_is_restored 
+tests/test_lab05.py::test_dialog[accept-alert] 
+[gw1] [ 37%] PASSED tests/test_lab04.py::test_status_code[status-404] 
+tests/test_lab04.py::test_status_code[status-500] 
+[gw2] [ 38%] PASSED tests/test_lab05.py::test_dialog[accept-alert] 
+tests/test_lab05.py::test_dialog[cancel-confirm] 
+[gw1] [ 40%] PASSED tests/test_lab04.py::test_status_code[status-500] 
+tests/test_lab05.py::test_opens_distinct_window 
+[gw0] [ 41%] PASSED tests/test_lab04.py::test_login_data[valid] 
+tests/test_lab04.py::test_login_data[wrong-password] 
+[gw2] [ 42%] PASSED tests/test_lab05.py::test_dialog[cancel-confirm] 
+tests/test_lab05.py::test_dialog[fill-prompt] 
+[gw1] [ 44%] PASSED tests/test_lab05.py::test_opens_distinct_window 
+tests/test_lab06.py::test_slider[0] 
+[gw2] [ 45%] PASSED tests/test_lab05.py::test_dialog[fill-prompt] 
+tests/test_lab05.py::test_nested_frames 
+[gw0] [ 46%] PASSED tests/test_lab04.py::test_login_data[wrong-password] 
+tests/test_lab04.py::test_login_data[unknown-user] 
+[gw1] [ 48%] PASSED tests/test_lab06.py::test_slider[0] 
+tests/test_lab06.py::test_slider[2.5] 
+[gw2] [ 49%] PASSED tests/test_lab05.py::test_nested_frames 
+tests/test_lab06.py::test_select_each_option[2-Option 2] 
+[gw0] [ 50%] PASSED tests/test_lab04.py::test_login_data[unknown-user] 
+[gw1] [ 51%] PASSED tests/test_lab06.py::test_slider[2.5] 
+tests/test_lab04.py::test_login_data[empty-user] 
+tests/test_lab06.py::test_slider[5] 
+[gw2] [ 53%] PASSED tests/test_lab06.py::test_select_each_option[2-Option 2] 
+tests/test_lab06.py::test_hover_reveals_caption[1] 
+[gw1] [ 54%] PASSED tests/test_lab06.py::test_slider[5] 
+tests/test_lab06.py::test_slider_stays_at_upper_boundary 
+[gw2] [ 55%] PASSED tests/test_lab06.py::test_hover_reveals_caption[1] 
+tests/test_lab06.py::test_hover_reveals_caption[2] 
+[gw0] [ 57%] PASSED tests/test_lab04.py::test_login_data[empty-user] 
+tests/test_lab06.py::test_keys[\ue00c-ESCAPE] 
+[gw1] [ 58%] PASSED tests/test_lab06.py::test_slider_stays_at_upper_boundary 
+tests/test_lab06.py::test_select_each_option[1-Option 1] 
+[gw0] [ 59%] PASSED tests/test_lab06.py::test_keys[\ue00c-ESCAPE] 
+tests/test_lab06.py::test_keys[\ue004-TAB] 
+[gw2] [ 61%] PASSED tests/test_lab06.py::test_hover_reveals_caption[2] 
+tests/test_lab06.py::test_hover_reveals_caption[3] 
+[gw1] [ 62%] PASSED tests/test_lab06.py::test_select_each_option[1-Option 1] 
+tests/test_lab06.py::test_keys[\ue012-LEFT] 
+[gw0] [ 63%] PASSED tests/test_lab06.py::test_keys[\ue004-TAB] 
+tests/test_lab06.py::test_keys[\ue007-ENTER] 
+[gw2] [ 64%] PASSED tests/test_lab06.py::test_hover_reveals_caption[3] 
+tests/test_lab06.py::test_number_input[25-25] 
+[gw1] [ 66%] PASSED tests/test_lab06.py::test_keys[\ue012-LEFT] 
+tests/test_lab06.py::test_keys[\ue014-RIGHT] 
+[gw0] [ 67%] FAILED tests/test_lab06.py::test_keys[\ue007-ENTER] 
+tests/test_lab06.py::test_drag_and_drop 
+[gw2] [ 68%] PASSED tests/test_lab06.py::test_number_input[25-25] 
+tests/test_lab06.py::test_number_input[abc-] 
+[gw2] [ 70%] PASSED tests/test_lab06.py::test_number_input[abc-] 
+tests/test_lab07.py::test_upload_generated_file[.csv] 
+[gw0] [ 71%] PASSED tests/test_lab06.py::test_drag_and_drop 
+tests/test_lab07.py::test_upload_generated_file[.txt] 
+[gw2] [ 72%] PASSED tests/test_lab07.py::test_upload_generated_file[.csv] 
+tests/test_lab07.py::test_notification_outcomes 
+[gw0] [ 74%] PASSED tests/test_lab07.py::test_upload_generated_file[.txt] 
+tests/test_lab07.py::test_close_overlay_and_refresh 
+[gw2] [ 75%] PASSED tests/test_lab07.py::test_notification_outcomes 
+tests/test_lab07.py::test_download_original_bytes 
+[gw1] [ 76%] PASSED tests/test_lab06.py::test_keys[\ue014-RIGHT] 
+tests/test_lab06.py::test_keys[a-A] 
+[gw0] [ 77%] PASSED tests/test_lab07.py::test_close_overlay_and_refresh 
+tests/test_lab08.py::test_read_large_table 
+[gw1] [ 79%] PASSED tests/test_lab06.py::test_keys[a-A] 
+tests/test_lab08.py::test_sort_by_last_name 
+[gw2] [ 80%] PASSED tests/test_lab07.py::test_download_original_bytes 
+tests/test_lab08.py::test_calculate_large_table_column 
+[gw0] [ 81%] PASSED tests/test_lab08.py::test_read_large_table 
+tests/test_lab08.py::test_dynamic_content_structure 
+[gw1] [ 83%] PASSED tests/test_lab08.py::test_sort_by_last_name 
+tests/test_lab08.py::test_broken_images_in_browser_and_http 
+[gw2] [ 84%] PASSED tests/test_lab08.py::test_calculate_large_table_column 
+tests/test_lab08.py::test_stale_reference_and_recovery 
+[gw0] [ 85%] PASSED tests/test_lab08.py::test_dynamic_content_structure 
+tests/test_lab09.py::test_login_messages[valid] 
+[gw1] [ 87%] PASSED tests/test_lab08.py::test_broken_images_in_browser_and_http 
+tests/test_lab09.py::test_login_messages[bad-password] 
+[gw2] [ 88%] PASSED tests/test_lab08.py::test_stale_reference_and_recovery 
+tests/test_lab09.py::test_login_messages[empty] 
+[gw0] [ 89%] PASSED tests/test_lab09.py::test_login_messages[valid] 
+tests/test_lab09.py::test_added_elements 
+[gw1] [ 90%] PASSED tests/test_lab09.py::test_login_messages[bad-password] 
+tests/test_lab09.py::test_remove_last 
+[gw2] [ 92%] PASSED tests/test_lab09.py::test_login_messages[empty] 
+tests/test_lab09.py::test_dynamic_greeting[1] 
+[gw1] [ 93%] PASSED tests/test_lab09.py::test_remove_last 
+tests/test_lab09.py::test_variant_large_heading 
+[gw0] [ 94%] PASSED tests/test_lab09.py::test_added_elements 
+tests/test_lab09.py::test_dynamic_greeting[2] 
+[gw1] [ 96%] PASSED tests/test_lab09.py::test_variant_large_heading 
+[gw2] [ 97%] PASSED tests/test_lab09.py::test_dynamic_greeting[1] 
+tests/test_lab10.py::test_deep_search_comparison 
+[gw0] [ 98%] PASSED tests/test_lab09.py::test_dynamic_greeting[2] 
+[gw2] [100%] PASSED tests/test_lab10.py::test_deep_search_comparison 
+
+=================================== FAILURES ===================================
+___________________________ test_keys[\ue007-ENTER] ____________________________
+[gw0] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python
+
+driver = <selenium.webdriver.chrome.webdriver.WebDriver (session="9139e89aac29cd07d5f32db003458bf0")>
+visit = <function visit.<locals>.<lambda> at 0x107900a40>, key = '\ue007'
+name = 'ENTER'
+
+    @pytest.mark.parametrize(("key", "name"), [
+        (Keys.ESCAPE, "ESCAPE"), (Keys.TAB, "TAB"), (Keys.ENTER, "ENTER"),
+        (Keys.ARROW_LEFT, "LEFT"), (Keys.ARROW_RIGHT, "RIGHT"), ("a", "A"),
+    ])
+    def test_keys(driver, visit, key, name):
+        visit("/key_presses")
+        driver.find_element(By.ID, "target").send_keys(key)
+>       assert driver.find_element(By.ID, "result").text == f"You entered: {name}"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_lab06.py:52: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.venv/lib/python3.12/site-packages/selenium/webdriver/remote/webelement.py:90: in text
+    return self._execute(Command.GET_ELEMENT_TEXT)["value"]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/selenium/webdriver/remote/webelement.py:395: in _execute
+    return self._parent.execute(command, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/selenium/webdriver/remote/webdriver.py:384: in execute
+    self.error_handler.check_response(response)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <selenium.webdriver.remote.errorhandler.ErrorHandler object at 0x1065d8170>
+response = {'status': 404, 'value': '{"value":{"error":"stale element reference","message":"stale element reference: stale elemen...000182823c08 _pthread_start + 132\\n23  libsystem_pthread.dylib             0x000000018281eb7c thread_start + 4\\n"}}'}
+
+    def check_response(self, response: Dict[str, Any]) -> None:
+        """Checks that a JSON response from the WebDriver does not have an
+        error.
+    
+        :Args:
+         - response - The JSON response from the WebDriver server as a dictionary
+           object.
+    
+        :Raises: If the response contains an error message.
+        """
+        status = response.get("status", None)
+        if not status or status == ErrorCode.SUCCESS:
+            return
+        value = None
+        message = response.get("message", "")
+        screen: str = response.get("screen", "")
+        stacktrace = None
+        if isinstance(status, int):
+            value_json = response.get("value", None)
+            if value_json and isinstance(value_json, str):
+                import json
+    
+                try:
+                    value = json.loads(value_json)
+                    if len(value) == 1:
+                        value = value["value"]
+                    status = value.get("error", None)
+                    if not status:
+                        status = value.get("status", ErrorCode.UNKNOWN_ERROR)
+                        message = value.get("value") or value.get("message")
+                        if not isinstance(message, str):
+                            value = message
+                            message = message.get("message")
+                    else:
+                        message = value.get("message", None)
+                except ValueError:
+                    pass
+    
+        exception_class: Type[WebDriverException]
+        e = ErrorCode()
+        error_codes = [item for item in dir(e) if not item.startswith("__")]
+        for error_code in error_codes:
+            error_info = getattr(ErrorCode, error_code)
+            if isinstance(error_info, list) and status in error_info:
+                exception_class = getattr(ExceptionMapping, error_code, WebDriverException)
+                break
+        else:
+            exception_class = WebDriverException
+    
+        if not value:
+            value = response["value"]
+        if isinstance(value, str):
+            raise exception_class(value)
+        if message == "" and "message" in value:
+            message = value["message"]
+    
+        screen = None  # type: ignore[assignment]
+        if "screen" in value:
+            screen = value["screen"]
+    
+        stacktrace = None
+        st_value = value.get("stackTrace") or value.get("stacktrace")
+        if st_value:
+            if isinstance(st_value, str):
+                stacktrace = st_value.split("\n")
+            else:
+                stacktrace = []
+                try:
+                    for frame in st_value:
+                        line = frame.get("lineNumber", "")
+                        file = frame.get("fileName", "<anonymous>")
+                        if line:
+                            file = f"{file}:{line}"
+                        meth = frame.get("methodName", "<anonymous>")
+                        if "className" in frame:
+                            meth = f"{frame['className']}.{meth}"
+                        msg = "    at %s (%s)"
+                        msg = msg % (meth, file)
+                        stacktrace.append(msg)
+                except TypeError:
+                    pass
+        if exception_class == UnexpectedAlertPresentException:
+            alert_text = None
+            if "data" in value:
+                alert_text = value["data"].get("text")
+            elif "alert" in value:
+                alert_text = value["alert"].get("text")
+            raise exception_class(message, screen, stacktrace, alert_text)  # type: ignore[call-arg]  # mypy is not smart enough here
+>       raise exception_class(message, screen, stacktrace)
+E       selenium.common.exceptions.StaleElementReferenceException: Message: stale element reference: stale element not found
+E         (Session info: chrome=158.0.8127.91); For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#stale-element-reference-exception
+E       Stacktrace:
+E       0   chromedriver                        0x00000001048b1744 chromedriver + 3086148
+E       1   chromedriver                        0x0000000104c0af50 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 145532
+E       2   chromedriver                        0x0000000104c181cc __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 199416
+E       3   chromedriver                        0x0000000104c178cc __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 197112
+E       4   chromedriver                        0x0000000104c0fdbc __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 165608
+E       5   chromedriver                        0x0000000104c0ef64 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 161936
+E       6   chromedriver                        0x0000000104c112f8 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 171044
+E       7   chromedriver                        0x0000000104c113b0 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 171228
+E       8   chromedriver                        0x0000000104c3e39c __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 355528
+E       9   chromedriver                        0x0000000104bf037c __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 36008
+E       10  chromedriver                        0x0000000104bf037c __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 36008
+E       11  chromedriver                        0x0000000104c73b34 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 574560
+E       12  chromedriver                        0x0000000104bf037c __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 36008
+E       13  chromedriver                        0x0000000104c39798 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 336068
+E       14  chromedriver                        0x00000001048808c8 chromedriver + 2885832
+E       15  chromedriver                        0x0000000104883b90 chromedriver + 2898832
+E       16  chromedriver                        0x000000010486a0c4 chromedriver + 2793668
+E       17  chromedriver                        0x0000000104884458 chromedriver + 2901080
+E       18  chromedriver                        0x000000010485dca8 chromedriver + 2743464
+E       19  chromedriver                        0x000000010489fe34 chromedriver + 3014196
+E       20  chromedriver                        0x000000010489ff94 chromedriver + 3014548
+E       21  chromedriver                        0x00000001048b13f4 chromedriver + 3085300
+E       22  libsystem_pthread.dylib             0x0000000182823c08 _pthread_start + 132
+E       23  libsystem_pthread.dylib             0x000000018281eb7c thread_start + 4
+
+.venv/lib/python3.12/site-packages/selenium/webdriver/remote/errorhandler.py:232: StaleElementReferenceException
+- generated xml file: /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/artifacts/run-02/pytest.xml -
+- Generated html report: file:///Users/unk_tabasco/Documents/qa_practice/labs-variant-10/artifacts/run-02/report.html -
+=========================== short test summary info ============================
+FAILED tests/test_lab06.py::test_keys[\ue007-ENTER] - selenium.common.excepti...
+=================== 1 failed, 76 passed in 101.39s (0:01:41) ===================

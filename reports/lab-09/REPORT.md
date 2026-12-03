@@ -26,6 +26,21 @@
 
 **Вывод.** При повторяющихся проверках состояния Selene сокращает код синхронизации.
 
+- [Копия PNG намеренного падения](selene-failure.png)
+
 ## Результаты прогона
 
 Код работы — [test_lab09.py](../../tests/test_lab09.py).
+
+<!-- generated-run-results -->
+
+Последний завершённый прогон — run-05, Google Chrome на macOS. Прошло 8 из 8, падений 0, ошибок подготовки 0, пропусков 0.
+
+- [HTML прогона](../../artifacts/run-05/report.html)
+- [Журнал pytest](../../artifacts/run-05/pytest.log)
+- [Отдельный PNG результатов](pytest.png)
+
+Намеренно неверный заголовок привёл к `TimeoutException`. Фактический заголовок — Login Page.
+
+- [HTML эксперимента](../../artifacts/lab09-failure/report.html)
+- [PNG из Selene](../../artifacts/lab09-failure/selene/1796322515261.png)
