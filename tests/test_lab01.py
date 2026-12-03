@@ -1,5 +1,6 @@
 import pytest
 from selenium.webdriver.common.by import By
+from selenium.webdriver.support import expected_conditions as EC
 
 
 @pytest.fixture(autouse=True)
@@ -8,7 +9,7 @@ def implicit_wait(driver):
 
 
 @pytest.fixture
-def login(driver, visit):
+def login(driver, visit, wait):
     visit("/login")
 
     def submit(username, password):
@@ -16,6 +17,7 @@ def login(driver, visit):
         driver.find_element(By.NAME, "password").send_keys(password)
         # The submit button belongs to the login form.
         driver.find_element(By.CSS_SELECTOR, "#login button").click()
+        wait.until(EC.visibility_of_element_located((By.ID, "flash")))
 
     return submit
 
@@ -39,10 +41,10 @@ def test_empty_login(driver, login):
     ).text
 
 
-def test_logout(driver, login):
+def test_logout(driver, login, wait):
     login("tomsmith", "SuperSecretPassword!")
     driver.find_element(By.PARTIAL_LINK_TEXT, "Logout").click()
-    assert driver.current_url.endswith("/login")
+    assert wait.until(EC.url_matches(r"/login$"))
 
 
 @pytest.mark.parametrize("index", [0, 1], ids=["first", "second"])
@@ -74,7 +76,9 @@ def test_delete_element(driver, visit):
 
 def test_added_element_count(driver, visit):
     visit("/add_remove_elements/")
-    add = driver.find_element(By.CSS_SELECTOR, "button[onclick='addElement()']")
+    add = driver.find_element(
+        By.CSS_SELECTOR, "button[onclick='addElement()']"
+    )
     for _ in range(3):
         add.click()
     assert len(driver.find_elements(By.CLASS_NAME, "added-manually")) == 3

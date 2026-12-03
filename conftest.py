@@ -4,6 +4,8 @@ from tempfile import TemporaryDirectory
 import pytest
 from selene import Browser, Config
 from selenium import webdriver
+from selenium.webdriver.chrome.service import Service as ChromeService
+from selenium.webdriver.firefox.service import Service as FirefoxService
 from selenium.webdriver.support.ui import WebDriverWait
 
 import settings as cfg
@@ -25,9 +27,26 @@ def upload_dir():
         yield Path(d).resolve()
 
 
+class LocalService:
+    def send_remote_shutdown_command(self):
+        # The owned service is terminated by Selenium after driver.quit().
+        # Skip the legacy unbounded HTTP shutdown request on localhost.
+        pass
+
+
+class ManagedChromeService(LocalService, ChromeService):
+    pass
+
+
+class ManagedFirefoxService(LocalService, FirefoxService):
+    pass
+
+
 def make_driver(download_dir=None):
     if cfg.BROWSER == "chrome":
         options = webdriver.ChromeOptions()
+        options.page_load_strategy = "eager"
+        options.add_argument("--disable-quic")
         options.add_argument(f"--window-size={cfg.WIDTH},{cfg.HEIGHT}")
         if cfg.HEADLESS:
             options.add_argument("--headless=new")
@@ -36,7 +55,9 @@ def make_driver(download_dir=None):
                 "download.default_directory": str(download_dir),
                 "download.prompt_for_download": False,
             })
-        driver = webdriver.Chrome(options=options)
+        driver = webdriver.Chrome(
+            options=options, service=ManagedChromeService()
+        )
     elif cfg.BROWSER == "firefox":
         options = webdriver.FirefoxOptions()
         if cfg.HEADLESS:
@@ -48,7 +69,9 @@ def make_driver(download_dir=None):
                 "browser.helperApps.neverAsk.saveToDisk",
                 "application/octet-stream,text/plain",
             )
-        driver = webdriver.Firefox(options=options)
+        driver = webdriver.Firefox(
+            options=options, service=ManagedFirefoxService()
+        )
     else:
         raise ValueError("BROWSER must be chrome or firefox")
     try:

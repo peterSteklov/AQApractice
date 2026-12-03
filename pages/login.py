@@ -1,4 +1,8 @@
 from selenium.webdriver.common.by import By
+from selenium.webdriver.support import expected_conditions as EC
+from selenium.webdriver.support.ui import WebDriverWait
+
+from settings import TIMEOUT
 
 
 class LoginPage:
@@ -22,6 +26,9 @@ class LoginPage:
 
     def submit(self):
         self.driver.find_element(*self.SUBMIT).click()
+        WebDriverWait(self.driver, TIMEOUT).until(
+            EC.visibility_of_element_located(self.FLASH)
+        )
         if self.driver.current_url.endswith("/secure"):
             return SecurePage(self.driver, self.visit)
         return self

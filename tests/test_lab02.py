@@ -5,7 +5,7 @@ from selenium.webdriver.support import expected_conditions as EC
 START = (By.CSS_SELECTOR, "#start button")
 FINISH = (By.CSS_SELECTOR, "#finish h4")
 TOGGLE_CHECK = (By.CSS_SELECTOR, "#checkbox-example button")
-CHECKBOX = (By.CSS_SELECTOR, "#checkbox input")
+CHECKBOX = (By.CSS_SELECTOR, "#checkbox-example input[type=checkbox]")
 TOGGLE_INPUT = (By.CSS_SELECTOR, "#input-example button")
 FIELD = (By.CSS_SELECTOR, "#input-example input")
 MESSAGE = (By.ID, "message")

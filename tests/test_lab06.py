@@ -22,8 +22,9 @@ def test_slider_stays_at_upper_boundary(driver, visit):
     assert driver.find_element(By.ID, "range").text == "5"
 
 
-@pytest.mark.parametrize(("value", "text"), [("1", "Option 1"),
-                                           ("2", "Option 2")])
+@pytest.mark.parametrize(
+    ("value", "text"), [("1", "Option 1"), ("2", "Option 2")]
+)
 def test_select_each_option(driver, visit, value, text):
     visit("/dropdown")
     menu = Select(driver.find_element(By.ID, "dropdown"))
