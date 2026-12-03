@@ -35,8 +35,8 @@ pytest → conftest.py → WebDriver
 
 <!-- generated-run-results -->
 
-Последний завершённый прогон — run-07, Google Chrome на macOS. Прошло 6 из 6, падений 0, ошибок подготовки 0, пропусков 0.
+Последний завершённый прогон — run-08, Google Chrome на macOS. Прошло 6 из 6, падений 0, ошибок подготовки 0, пропусков 0.
 
-- [HTML прогона](../../artifacts/run-07/report.html)
-- [Журнал pytest](../../artifacts/run-07/pytest.log)
+- [HTML прогона](../../artifacts/run-08/report.html)
+- [Журнал pytest](../../artifacts/run-08/pytest.log)
 - [Отдельный PNG результатов](pytest.png)

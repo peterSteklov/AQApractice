@@ -28,14 +28,10 @@
 
 <!-- generated-run-results -->
 
-Последний завершённый прогон — run-07, Google Chrome на macOS. Прошло 4 из 5, падений 1, ошибок подготовки 0, пропусков 0.
+Последний завершённый прогон — run-08, Google Chrome на macOS. Прошло 5 из 5, падений 0, ошибок подготовки 0, пропусков 0.
 
-- [HTML прогона](../../artifacts/run-07/report.html)
-- [Журнал pytest](../../artifacts/run-07/pytest.log)
+- [HTML прогона](../../artifacts/run-08/report.html)
+- [Журнал pytest](../../artifacts/run-08/pytest.log)
 - [Отдельный PNG результатов](pytest.png)
-
-| Проверка | Результат |
-| --- | --- |
-| `test_upload_generated_file[.txt]` | selenium.common.exceptions.TimeoutException: Message: timeout: Timed out receiving message from renderer: 37.223 |
 
 Фактически наблюдавшиеся исходы уведомлений ['retry', 'success']. Множество описано в коде как success и retry.
