@@ -34,8 +34,8 @@
 
 <!-- generated-run-results -->
 
-Последний завершённый прогон — run-06, Google Chrome на macOS. Прошло 9 из 9, падений 0, ошибок подготовки 0, пропусков 0.
+Последний завершённый прогон — run-07, Google Chrome на macOS. Прошло 9 из 9, падений 0, ошибок подготовки 0, пропусков 0.
 
-- [HTML прогона](../../artifacts/run-06/report.html)
-- [Журнал pytest](../../artifacts/run-06/pytest.log)
+- [HTML прогона](../../artifacts/run-07/report.html)
+- [Журнал pytest](../../artifacts/run-07/pytest.log)
 - [Отдельный PNG результатов](pytest.png)

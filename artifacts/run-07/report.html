@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8"/>
+    <title id="head-title">report.html</title>
+      <style type="text/css">body {
+  font-family: Helvetica, Arial, sans-serif;
+  font-size: 12px;
+  /* do not increase min-width as some may use split screens */
+  min-width: 800px;
+  color: #999;
+}
+
+h1 {
+  font-size: 24px;
+  color: black;
+}
+
+h2 {
+  font-size: 16px;
+  color: black;
+}
+
+p {
+  color: black;
+}
+
+a {
+  color: #999;
+}
+
+table {
+  border-collapse: collapse;
+}
+
+/******************************
+ * SUMMARY INFORMATION
+ ******************************/
+#environment td {
+  padding: 5px;
+  border: 1px solid #e6e6e6;
+  vertical-align: top;
+}
+#environment tr:nth-child(odd) {
+  background-color: #f6f6f6;
+}
+#environment ul {
+  margin: 0;
+  padding: 0 20px;
+}
+
+/******************************
+ * TEST RESULT COLORS
+ ******************************/
+span.passed,
+.passed .col-result {
+  color: green;
+}
+
+span.skipped,
+span.xfailed,
+span.rerun,
+.skipped .col-result,
+.xfailed .col-result,
+.rerun .col-result {
+  color: orange;
+}
+
+span.error,
+span.failed,
+span.xpassed,
+.error .col-result,
+.failed .col-result,
+.xpassed .col-result {
+  color: red;
+}
+
+.col-links__extra {
+  margin-right: 3px;
+}
+
+/******************************
+ * RESULTS TABLE
+ *
+ * 1. Table Layout
+ * 2. Extra
+ * 3. Sorting items
+ *
+ ******************************/
+/*------------------
+ * 1. Table Layout
+ *------------------*/
+#results-table {
+  border: 1px solid #e6e6e6;
+  color: #999;
+  font-size: 12px;
+  width: 100%;
+}
+#results-table th,
+#results-table td {
+  padding: 5px;
+  border: 1px solid #e6e6e6;
+  text-align: left;
+}
+#results-table th {
+  font-weight: bold;
+}
+
+/*------------------
+ * 2. Extra
+ *------------------*/
+.logwrapper {
+  max-height: 230px;
+  overflow-y: scroll;
+  background-color: #e6e6e6;
+}
+.logwrapper.expanded {
+  max-height: none;
+}
+.logwrapper.expanded .logexpander:after {
+  content: "collapse [-]";
+}
+.logwrapper .logexpander {
+  z-index: 1;
+  position: sticky;
+  top: 10px;
+  width: max-content;
+  border: 1px solid;
+  border-radius: 3px;
+  padding: 5px 7px;
+  margin: 10px 0 10px calc(100% - 80px);
+  cursor: pointer;
+  background-color: #e6e6e6;
+}
+.logwrapper .logexpander:after {
+  content: "expand [+]";
+}
+.logwrapper .logexpander:hover {
+  color: #000;
+  border-color: #000;
+}
+.logwrapper .log {
+  min-height: 40px;
+  position: relative;
+  top: -50px;
+  height: calc(100% + 50px);
+  border: 1px solid #e6e6e6;
+  color: black;
+  display: block;
+  font-family: "Courier New", Courier, monospace;
+  padding: 5px;
+  padding-right: 80px;
+  white-space: pre-wrap;
+}
+
+div.media {
+  border: 1px solid #e6e6e6;
+  float: right;
+  height: 240px;
+  margin: 0 5px;
+  overflow: hidden;
+  width: 320px;
+}
+
+.media-container {
+  display: grid;
+  grid-template-columns: 25px auto 25px;
+  align-items: center;
+  flex: 1 1;
+  overflow: hidden;
+  height: 200px;
+}
+
+.media-container--fullscreen {
+  grid-template-columns: 0px auto 0px;
+}
+
+.media-container__nav--right,
+.media-container__nav--left {
+  text-align: center;
+  cursor: pointer;
+}
+
+.media-container__viewport {
+  cursor: pointer;
+  text-align: center;
+  height: inherit;
+}
+.media-container__viewport img,
+.media-container__viewport video {
+  object-fit: cover;
+  width: 100%;
+  max-height: 100%;
+}
+
+.media__name,
+.media__counter {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-around;
+  flex: 0 0 25px;
+  align-items: center;
+}
+
+.collapsible td:not(.col-links) {
+  cursor: pointer;
+}
+.collapsible td:not(.col-links):hover::after {
+  color: #bbb;
+  font-style: italic;
+  cursor: pointer;
+}
+
+.col-result {
+  width: 130px;
+}
+.col-result:hover::after {
+  content: " (hide details)";
+}
+
+.col-result.collapsed:hover::after {
+  content: " (show details)";
+}
+
+#environment-header h2:hover::after {
+  content: " (hide details)";
+  color: #bbb;
+  font-style: italic;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+#environment-header.collapsed h2:hover::after {
+  content: " (show details)";
+  color: #bbb;
+  font-style: italic;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+/*------------------
+ * 3. Sorting items
+ *------------------*/
+.sortable {
+  cursor: pointer;
+}
+.sortable.desc:after {
+  content: " ";
+  position: relative;
+  left: 5px;
+  bottom: -12.5px;
+  border: 10px solid #4caf50;
+  border-bottom: 0;
+  border-left-color: transparent;
+  border-right-color: transparent;
+}
+.sortable.asc:after {
+  content: " ";
+  position: relative;
+  left: 5px;
+  bottom: 12.5px;
+  border: 10px solid #4caf50;
+  border-top: 0;
+  border-left-color: transparent;
+  border-right-color: transparent;
+}
+
+.hidden, .summary__reload__button.hidden {
+  display: none;
+}
+
+.summary__data {
+  flex: 0 0 550px;
+}
+.summary__reload {
+  flex: 1 1;
+  display: flex;
+  justify-content: center;
+}
+.summary__reload__button {
+  flex: 0 0 300px;
+  display: flex;
+  color: white;
+  font-weight: bold;
+  background-color: #4caf50;
+  text-align: center;
+  justify-content: center;
+  align-items: center;
+  border-radius: 3px;
+  cursor: pointer;
+}
+.summary__reload__button:hover {
+  background-color: #46a049;
+}
+.summary__spacer {
+  flex: 0 0 550px;
+}
+
+.controls {
+  display: flex;
+  justify-content: space-between;
+}
+
+.filters,
+.collapse {
+  display: flex;
+  align-items: center;
+}
+.filters button,
+.collapse button {
+  color: #999;
+  border: none;
+  background: none;
+  cursor: pointer;
+  text-decoration: underline;
+}
+.filters button:hover,
+.collapse button:hover {
+  color: #ccc;
+}
+
+.filter__label {
+  margin-right: 10px;
+}
+
+      </style>
+    
+  </head>
+  <body>
+    <h1 id="title">report.html</h1>
+    <p>Report generated on 03-Dec-2026 at 22:52:10 by <a href="https://pypi.python.org/pypi/pytest-html">pytest-html</a>
+        v4.2.0</p>
+    <div id="environment-header">
+      <h2>Environment</h2>
+    </div>
+    <table id="environment"></table>
+    <!-- TEMPLATES -->
+      <template id="template_environment_row">
+      <tr>
+        <td></td>
+        <td></td>
+      </tr>
+    </template>
+    <template id="template_results-table__body--empty">
+      <tbody class="results-table-row">
+        <tr id="not-found-message">
+          <td colspan="4">No results found. Check the filters.</td>
+        </tr>
+      </tbody>
+    </template>
+    <template id="template_results-table__tbody">
+      <tbody class="results-table-row">
+        <tr class="collapsible">
+        </tr>
+        <tr class="extras-row">
+          <td class="extra" colspan="4">
+            <div class="extraHTML"></div>
+            <div class="media">
+              <div class="media-container">
+                  <div class="media-container__nav--left">&lt;</div>
+                  <div class="media-container__viewport">
+                    <img src="" />
+                    <video controls>
+                      <source src="" type="video/mp4">
+                    </video>
+                  </div>
+                  <div class="media-container__nav--right">&gt;</div>
+                </div>
+                <div class="media__name"></div>
+                <div class="media__counter"></div>
+            </div>
+            <div class="logwrapper">
+              <div class="logexpander"></div>
+              <div class="log"></div>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </template>
+    <!-- END TEMPLATES -->
+    <div class="summary">
+      <div class="summary__data">
+        <h2>Summary</h2>
+        <div class="additional-summary prefix">
+        </div>
+        <p class="run-count">77 tests took 00:06:10.</p>
+        <p class="filter">(Un)check the boxes to filter the results.</p>
+        <div class="summary__reload">
+          <div class="summary__reload__button hidden" onclick="location.reload()">
+            <div>There are still tests running. <br />Reload this page to get the latest results!</div>
+          </div>
+        </div>
+        <div class="summary__spacer"></div>
+        <div class="controls">
+          <div class="filters">
+            <input checked="true" class="filter" name="filter_checkbox" type="checkbox" data-test-result="failed" >
+            <span class="failed">4 Failed,</span>
+            <input checked="true" class="filter" name="filter_checkbox" type="checkbox" data-test-result="passed" >
+            <span class="passed">73 Passed,</span>
+            <input checked="true" class="filter" name="filter_checkbox" type="checkbox" data-test-result="skipped" disabled>
+            <span class="skipped">0 Skipped,</span>
+            <input checked="true" class="filter" name="filter_checkbox" type="checkbox" data-test-result="xfailed" disabled>
+            <span class="xfailed">0 Expected failures,</span>
+            <input checked="true" class="filter" name="filter_checkbox" type="checkbox" data-test-result="xpassed" disabled>
+            <span class="xpassed">0 Unexpected passes,</span>
+            <input checked="true" class="filter" name="filter_checkbox" type="checkbox" data-test-result="error" disabled>
+            <span class="error">0 Errors,</span>
+            <input checked="true" class="filter" name="filter_checkbox" type="checkbox" data-test-result="rerun" disabled>
+            <span class="rerun">0 Reruns</span>
+            <input checked="true" class="filter" name="filter_checkbox" type="checkbox" data-test-result="retried" disabled>
+            <span class="retried">0 Retried,</span>
+          </div>
+          <div class="collapse">
+            <button id="show_all_details">Show all details</button>&nbsp;/&nbsp;<button id="hide_all_details">Hide all details</button>
+          </div>
+        </div>
+      </div>
+      <div class="additional-summary summary">
+      </div>
+      <div class="additional-summary postfix">
+      </div>
+    </div>
+    <table id="results-table">
+      <thead id="results-table-head">
+        <tr>
+          <th class="sortable" data-column-type="result">Result</th>
+          <th class="sortable" data-column-type="testId">Test</th>
+          <th class="sortable" data-column-type="duration">Duration</th>
+          <th>Links</th>
+        </tr>
+      </thead>
+    </table>
+  <footer>
+    <div id="data-container" data-jsonblob="{&#34;environment&#34;: {&#34;Python&#34;: &#34;3.12.16&#34;, &#34;Platform&#34;: &#34;macOS-15.6.1-arm64-arm-64bit&#34;, &#34;Packages&#34;: {&#34;pytest&#34;: &#34;9.2.0&#34;, &#34;pluggy&#34;: &#34;1.7.0&#34;}, &#34;Plugins&#34;: {&#34;xdist&#34;: &#34;3.8.0&#34;, &#34;metadata&#34;: &#34;3.1.1&#34;, &#34;html&#34;: &#34;4.2.0&#34;}}, &#34;tests&#34;: {&#34;tests/test_lab01.py::test_valid_login&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab01.py::test_valid_login&#34;, &#34;duration&#34;: &#34;00:00:04&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab01.py::test_valid_login&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:04&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw0] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab01.py::test_wrong_password&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab01.py::test_wrong_password&#34;, &#34;duration&#34;: &#34;00:00:03&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab01.py::test_wrong_password&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:03&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw0] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab02.py::test_hello_world[1]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab02.py::test_hello_world[1]&#34;, &#34;duration&#34;: &#34;00:00:08&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab02.py::test_hello_world[1]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:08&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw1] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab01.py::test_empty_login&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab01.py::test_empty_login&#34;, &#34;duration&#34;: &#34;00:00:03&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab01.py::test_empty_login&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:03&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw0] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab01.py::test_logout&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab01.py::test_logout&#34;, &#34;duration&#34;: &#34;00:00:04&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab01.py::test_logout&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:04&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw0] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab02.py::test_hello_world[2]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab02.py::test_hello_world[2]&#34;, &#34;duration&#34;: &#34;00:00:08&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab02.py::test_hello_world[2]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:08&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw1] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab01.py::test_checkbox_can_be_selected_and_cleared[first]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab01.py::test_checkbox_can_be_selected_and_cleared[first]&#34;, &#34;duration&#34;: &#34;00:00:02&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab01.py::test_checkbox_can_be_selected_and_cleared[first]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:02&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw0] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab02.py::test_greeting_hidden_during_loading[1]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab02.py::test_greeting_hidden_during_loading[1]&#34;, &#34;duration&#34;: &#34;00:00:03&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab02.py::test_greeting_hidden_during_loading[1]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:03&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw1] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab01.py::test_checkbox_can_be_selected_and_cleared[second]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab01.py::test_checkbox_can_be_selected_and_cleared[second]&#34;, &#34;duration&#34;: &#34;00:00:04&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab01.py::test_checkbox_can_be_selected_and_cleared[second]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:04&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw0] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab02.py::test_greeting_hidden_during_loading[2]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab02.py::test_greeting_hidden_during_loading[2]&#34;, &#34;duration&#34;: &#34;00:00:03&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab02.py::test_greeting_hidden_during_loading[2]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:03&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw1] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab01.py::test_add_element&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab01.py::test_add_element&#34;, &#34;duration&#34;: &#34;00:00:03&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab01.py::test_add_element&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:03&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw0] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab01.py::test_delete_element&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab01.py::test_delete_element&#34;, &#34;duration&#34;: &#34;00:00:03&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab01.py::test_delete_element&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:03&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw0] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab01.py::test_added_element_count&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab01.py::test_added_element_count&#34;, &#34;duration&#34;: &#34;00:00:02&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab01.py::test_added_element_count&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:02&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw0] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab02.py::test_remove_restore_and_select_checkbox&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab02.py::test_remove_restore_and_select_checkbox&#34;, &#34;duration&#34;: &#34;00:00:09&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab02.py::test_remove_restore_and_select_checkbox&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:09&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw1] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab03.py::test_empty_fields&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab03.py::test_empty_fields&#34;, &#34;duration&#34;: &#34;00:00:04&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab03.py::test_empty_fields&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:04&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw0] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab03.py::test_logout&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab03.py::test_logout&#34;, &#34;duration&#34;: &#34;00:00:03&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab03.py::test_logout&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:03&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw0] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab02.py::test_enable_and_type&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab02.py::test_enable_and_type&#34;, &#34;duration&#34;: &#34;00:00:05&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab02.py::test_enable_and_type&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:05&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw1] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab03.py::test_add_three&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab03.py::test_add_three&#34;, &#34;duration&#34;: &#34;00:00:02&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab03.py::test_add_three&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:02&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw0] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab03.py::test_remove_last&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab03.py::test_remove_last&#34;, &#34;duration&#34;: &#34;00:00:03&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab03.py::test_remove_last&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:03&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw0] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab04.py::test_login_data[valid]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab04.py::test_login_data[valid]&#34;, &#34;duration&#34;: &#34;00:00:03&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab04.py::test_login_data[valid]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:03&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw0] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n\n----------------------------- Captured stdout call -----------------------------\nYou logged into a secure area!\n\u00d7\n&#34;}], &#34;tests/test_lab02.py::test_disable_input&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab02.py::test_disable_input&#34;, &#34;duration&#34;: &#34;00:00:09&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab02.py::test_disable_input&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:09&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw1] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab04.py::test_login_data[wrong-password]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab04.py::test_login_data[wrong-password]&#34;, &#34;duration&#34;: &#34;00:00:03&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab04.py::test_login_data[wrong-password]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:03&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw0] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n\n----------------------------- Captured stdout call -----------------------------\nYour password is invalid!\n\u00d7\n&#34;}], &#34;tests/test_lab03.py::test_successful_login&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab03.py::test_successful_login&#34;, &#34;duration&#34;: &#34;00:00:04&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab03.py::test_successful_login&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:04&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw1] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab04.py::test_login_data[unknown-user]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab04.py::test_login_data[unknown-user]&#34;, &#34;duration&#34;: &#34;00:00:03&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab04.py::test_login_data[unknown-user]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:03&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw0] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n\n----------------------------- Captured stdout call -----------------------------\nYour username is invalid!\n\u00d7\n&#34;}], &#34;tests/test_lab04.py::test_login_data[empty-user]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab04.py::test_login_data[empty-user]&#34;, &#34;duration&#34;: &#34;00:00:03&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab04.py::test_login_data[empty-user]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:03&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw0] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n\n----------------------------- Captured stdout call -----------------------------\nYour username is invalid!\n\u00d7\n&#34;}], &#34;tests/test_lab03.py::test_wrong_password&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab03.py::test_wrong_password&#34;, &#34;duration&#34;: &#34;00:00:05&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab03.py::test_wrong_password&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:05&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw1] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab04.py::test_login_data[empty-pass]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab04.py::test_login_data[empty-pass]&#34;, &#34;duration&#34;: &#34;00:00:02&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab04.py::test_login_data[empty-pass]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:02&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw0] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n\n----------------------------- Captured stdout call -----------------------------\nYour password is invalid!\n\u00d7\n&#34;}], &#34;tests/test_lab04.py::test_status_code[status-500]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab04.py::test_status_code[status-500]&#34;, &#34;duration&#34;: &#34;00:00:03&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab04.py::test_status_code[status-500]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:03&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw1] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n\n----------------------------- Captured stdout call -----------------------------\nThis page returned a 500 status code.\n\nFor a definition and common list of HTTP status codes, go here\n&#34;}], &#34;tests/test_lab05.py::test_opens_distinct_window&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab05.py::test_opens_distinct_window&#34;, &#34;duration&#34;: &#34;00:00:04&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab05.py::test_opens_distinct_window&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:04&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw1] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab04.py::test_checkbox_data[checked]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab04.py::test_checkbox_data[checked]&#34;, &#34;duration&#34;: &#34;00:00:10&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab04.py::test_checkbox_data[checked]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:10&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw0] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n\n----------------------------- Captured stdout call -----------------------------\ncheckbox 1 True\n&#34;}], &#34;tests/test_lab05.py::test_child_title_and_heading&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab05.py::test_child_title_and_heading&#34;, &#34;duration&#34;: &#34;00:00:04&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab05.py::test_child_title_and_heading&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:04&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw1] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab04.py::test_checkbox_data[unchecked]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab04.py::test_checkbox_data[unchecked]&#34;, &#34;duration&#34;: &#34;00:00:02&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab04.py::test_checkbox_data[unchecked]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:02&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw0] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n\n----------------------------- Captured stdout call -----------------------------\ncheckbox 1 False\n&#34;}], &#34;tests/test_lab05.py::test_child_closes_and_origin_is_restored&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab05.py::test_child_closes_and_origin_is_restored&#34;, &#34;duration&#34;: &#34;00:00:05&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab05.py::test_child_closes_and_origin_is_restored&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:05&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw1] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab04.py::test_status_code[status-200]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab04.py::test_status_code[status-200]&#34;, &#34;duration&#34;: &#34;00:00:07&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab04.py::test_status_code[status-200]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:07&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw0] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n\n----------------------------- Captured stdout call -----------------------------\nThis page returned a 200 status code.\n\nFor a definition and common list of HTTP status codes, go here\n&#34;}], &#34;tests/test_lab05.py::test_dialog[accept-alert]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab05.py::test_dialog[accept-alert]&#34;, &#34;duration&#34;: &#34;00:00:04&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab05.py::test_dialog[accept-alert]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:04&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw1] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab04.py::test_status_code[status-404]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab04.py::test_status_code[status-404]&#34;, &#34;duration&#34;: &#34;00:00:02&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab04.py::test_status_code[status-404]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:02&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw0] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n\n----------------------------- Captured stdout call -----------------------------\nThis page returned a 404 status code.\n\nFor a definition and common list of HTTP status codes, go here\n&#34;}], &#34;tests/test_lab06.py::test_slider[5]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab06.py::test_slider[5]&#34;, &#34;duration&#34;: &#34;00:00:04&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab06.py::test_slider[5]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:04&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw0] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab05.py::test_dialog[cancel-confirm]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab05.py::test_dialog[cancel-confirm]&#34;, &#34;duration&#34;: &#34;00:00:07&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab05.py::test_dialog[cancel-confirm]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:07&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw1] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab05.py::test_dialog[fill-prompt]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab05.py::test_dialog[fill-prompt]&#34;, &#34;duration&#34;: &#34;00:00:05&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab05.py::test_dialog[fill-prompt]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:05&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw1] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab06.py::test_slider_stays_at_upper_boundary&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab06.py::test_slider_stays_at_upper_boundary&#34;, &#34;duration&#34;: &#34;00:00:07&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab06.py::test_slider_stays_at_upper_boundary&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:07&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw0] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab05.py::test_nested_frames&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab05.py::test_nested_frames&#34;, &#34;duration&#34;: &#34;00:00:02&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab05.py::test_nested_frames&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:02&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw1] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab06.py::test_select_each_option[1-Option 1]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab06.py::test_select_each_option[1-Option 1]&#34;, &#34;duration&#34;: &#34;00:00:04&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab06.py::test_select_each_option[1-Option 1]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:04&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw0] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab06.py::test_select_each_option[2-Option 2]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab06.py::test_select_each_option[2-Option 2]&#34;, &#34;duration&#34;: &#34;00:00:03&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab06.py::test_select_each_option[2-Option 2]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:03&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw0] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab06.py::test_slider[0]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab06.py::test_slider[0]&#34;, &#34;duration&#34;: &#34;00:00:07&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab06.py::test_slider[0]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:07&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw1] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab06.py::test_hover_reveals_caption[1]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab06.py::test_hover_reveals_caption[1]&#34;, &#34;duration&#34;: &#34;00:00:04&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab06.py::test_hover_reveals_caption[1]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:04&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw0] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab06.py::test_slider[2.5]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab06.py::test_slider[2.5]&#34;, &#34;duration&#34;: &#34;00:00:04&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab06.py::test_slider[2.5]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:04&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw1] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab06.py::test_keys[tab]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab06.py::test_keys[tab]&#34;, &#34;duration&#34;: &#34;00:00:03&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab06.py::test_keys[tab]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:03&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw1] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab06.py::test_hover_reveals_caption[2]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab06.py::test_hover_reveals_caption[2]&#34;, &#34;duration&#34;: &#34;00:00:05&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab06.py::test_hover_reveals_caption[2]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:05&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw0] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab06.py::test_keys[up]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab06.py::test_keys[up]&#34;, &#34;duration&#34;: &#34;00:00:03&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab06.py::test_keys[up]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:03&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw1] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab06.py::test_hover_reveals_caption[3]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab06.py::test_hover_reveals_caption[3]&#34;, &#34;duration&#34;: &#34;00:00:05&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab06.py::test_hover_reveals_caption[3]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:05&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw0] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab06.py::test_keys[left]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab06.py::test_keys[left]&#34;, &#34;duration&#34;: &#34;00:00:03&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab06.py::test_keys[left]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:03&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw1] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab06.py::test_keys[escape]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab06.py::test_keys[escape]&#34;, &#34;duration&#34;: &#34;00:00:12&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab06.py::test_keys[escape]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:12&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw0] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab06.py::test_keys[right]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab06.py::test_keys[right]&#34;, &#34;duration&#34;: &#34;00:00:13&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab06.py::test_keys[right]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:13&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw1] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab06.py::test_number_input[abc-]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab06.py::test_number_input[abc-]&#34;, &#34;duration&#34;: &#34;00:00:05&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab06.py::test_number_input[abc-]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:05&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw0] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab06.py::test_keys[letter-a]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab06.py::test_keys[letter-a]&#34;, &#34;duration&#34;: &#34;00:00:04&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab06.py::test_keys[letter-a]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:04&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw1] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab06.py::test_number_input[25-25]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab06.py::test_number_input[25-25]&#34;, &#34;duration&#34;: &#34;00:00:04&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab06.py::test_number_input[25-25]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:04&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw1] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab06.py::test_drag_and_drop&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab06.py::test_drag_and_drop&#34;, &#34;duration&#34;: &#34;00:00:10&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab06.py::test_drag_and_drop&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:10&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw0] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab07.py::test_notification_outcomes&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab07.py::test_notification_outcomes&#34;, &#34;duration&#34;: &#34;00:00:11&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab07.py::test_notification_outcomes&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:11&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw1] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n\n----------------------------- Captured stdout call -----------------------------\nAction unsuccesful, please try again\nAction unsuccesful, please try again\nAction successful\nDistinct outcomes: [&amp;#x27;retry&amp;#x27;, &amp;#x27;success&amp;#x27;]\n&#34;}], &#34;tests/test_lab07.py::test_close_overlay_and_refresh&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab07.py::test_close_overlay_and_refresh&#34;, &#34;duration&#34;: &#34;00:00:04&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab07.py::test_close_overlay_and_refresh&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:04&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw1] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab07.py::test_download_original_bytes&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab07.py::test_download_original_bytes&#34;, &#34;duration&#34;: &#34;00:00:04&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab07.py::test_download_original_bytes&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:04&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw1] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab08.py::test_read_large_table&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab08.py::test_read_large_table&#34;, &#34;duration&#34;: &#34;00:00:04&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab08.py::test_read_large_table&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:04&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw1] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab08.py::test_calculate_large_table_column&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab08.py::test_calculate_large_table_column&#34;, &#34;duration&#34;: &#34;00:00:04&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab08.py::test_calculate_large_table_column&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:04&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw1] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab08.py::test_sort_by_last_name&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab08.py::test_sort_by_last_name&#34;, &#34;duration&#34;: &#34;00:00:03&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab08.py::test_sort_by_last_name&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:03&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw1] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab08.py::test_dynamic_content_structure&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab08.py::test_dynamic_content_structure&#34;, &#34;duration&#34;: &#34;00:00:16&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab08.py::test_dynamic_content_structure&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:16&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw1] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab08.py::test_broken_images_in_browser_and_http&#34;: [{&#34;extras&#34;: [{&#34;name&#34;: &#34;Browser on failure&#34;, &#34;format_type&#34;: &#34;image&#34;, &#34;content&#34;: &#34;data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABaAAAANZCAIAAAB2jw50AAAQAElEQVR4nOzdBZwc5cH48Tm3XOQu7hAI7u5OgeLF5UVarLhbKdAWL8VdQnEr7u7uwQkS9+SSS3J+9z53my7XGAmEsE/y/X7un//s3Ozu7Ny9ZeZ3M8/kduvXLQEAAACIWXYCAAAAEDmBAwAAAIiewAEAAABET+AAAAAAoidwAAAAANETOAAAAIDoCRwAAABA9AQOAAAAIHoCBwAAABA9gQMAAACInsABAAAARE/gAAAAAKIncAAAAADREzgAAACA6AkcAAAAQPQEDgAAACB6AgcAAAAQPYEDAAAAiJ7AAQAAAERP4AAAAACiJ3AAAAAA0RM4AAAAgOgJHAAAAED0BA4AAAAgegIHAAAAEL0FFzgKCwvn8N2c7Oz8/Pz0w149ev7jr3+75993dOvaLQEAAACYo9xkgXjygcf69ukzbvy4adOmzfzd3Nzcrl26hok1Nlpn6SWXuvTCizt17JT61rprrf2fhx9M5oelluz/r/P/mZuT03rmsy8+/8/L/pUAAAAAMVsQgSM7O7tP795homN5x8r8yqamprZt26a+VVtbWzllSlmHDllZWeHhJhtuPH78+OqamvRz8/Pyk/lk0uRJxUVFqZKSUlNbM2HChAQAAACI3IK4RGXlFVZK9Yu/X3Dumhuve+JfTkl/68VXXlp/i422+cN2dXV14eF6a6/71rtv/99B+ye/glGjR2+yzRaDhwxOz9lk6y1uvu2WZN61KWnzhx13TjJbFCv5k4478piVV1yp9ZyyDmWnn3hKeVl5Mo/CL2GvHj2LioqSDLP6Kqsd/ecjEwAAAH6BBRE4Ntpgw/DvZ198fue9d81ygR8GD770qsvDxIrLr5D8yurr69PTs7xe5idlZ2c/dv/D/zjj7PR5KBkoipWcG+usudaySy/bek6H9u1XWWmVsrIOybw4/aRT7731rksuuPi2G265/oprQulIfmVnnfbXO2++dW6WXGH5FdZda50EAACAX2BBBI4l+y0R/j31zNPnsMzNt90yddrUzv8deiOTXfD387p07pw0D4yak2SqKFZygTlw3/1WWXHlF15+8aQzTr3p1gEh+vz5oEOTX1lubk5Wlo0PAACwgCyIMTjOuei8O++9+5tvB815sd323bNzp84zz++3eL/TTzhlpRVWzM7OfuPtN4864ZiGxsb0dwsLC/fdY++NN9xo6SWXCgv8MGTwS6++fNnVVyTzaPlllzv0j4estcYaHw/85E+HH3L4wYftsO32XTt3qZhUcfJfT3vz7bfCMv/469/WXmOtHt27p57ynzvuqa6pqaqq+sPeu6XmrLbyqrvtvMvqq67WqWOn8MQvvvrq0qsu/+KrL1Lf7dC+w0EH/HGbLbeeNHnSvgftf9kF/1pl5ZVHjRp13sUXvvzaKwX5BfvssdeuO/0hPHefP+1fW1f78z71T67kTzrqsCPHjhuzzFJL9+ndZ8zYsTfectNX33ydtNza5shDD+/SpUtlZeVtd9/x9rvv/PH/Dgg/ndPO+ktYh6v+ddmb77x96523r7Ha6gft/8dTz/xLXl7eoX88uG/vPuHz3nnf3WH58CL/Ou+iW++6fcdtdygpKTnx9JPXXG2NXXfepXPHjiNGjrz06stHjxkTltl6y6223+b3ubl54UPNbiU3WHeDk445ISsr+5333rl+wI2HH3xot67d/vK3M8O3Ntt40912/sNxp540derU1MJL9FuyqanxhgE31TfUf/f9d8+/9EJtbW3SctHKkYceseLyKzQ01D317DMPPvpwmHn8kcfU1NZeed3VYXrfPffpt9jiZ537tzAdfrIbrrdBWO1PBg684tqrwkvNcuV/0o7b7bDFJpsXFxe98967/77ztvRpRIccePDaa64ZflIPPfbIM88/G9YtbL2wMbOzsr/5btCFl1xUV1efAAAAMBsL4gyO4SNGvPbm6z+52Hc/fP/Wu2/PMDMc6z5yzwPrrLV2cXFxOKrfdKNNjj3ymPR3c3NzH7//4eOOPGbF5VYY9N2g/Pz8pfsvFQ4L77j51nDIncy1px587L7b7t5s403alLRZdaVVnnzgsSMO+XM4ng+H6CE3XHfZ1anFRowcUV5W1vrdg9FjRqcehoP222/69/a/3y6UiPETxocnbrje+vfddldY+aSlO7zx/CsH7LNfl86dwzHzbTfcsvaaa4WoESLC3884a9uttvng9XdOOPq48DB80lOOP/Fnf+o5r+TcWLzvYn/YYefePXt/MvCTnt17nn36X8vLytu3a3fRuRf06N4jBIXwgiceffzqq6xWOaWy/xJLlrYpDYf6nTp23niDjcLTN994s7alpY2NDf8678I+vXu//PqrYTosv9IKzUNpdO/e/fQTT12y3xJhPcPR+4nHHB+O5F9+/bWQJy678F/hs4QXCd0kL6/gm0HfbLfNtiFhzHIlt97id+H3qrJy0pabbXHUYUeEuLB0/6VTI8huu9XWhYVF6boRvP7WG+F1brzqugNDkVls8VTdCI4/6tgN1l33tTdf+37w4L133yt8K8xcrO9iYQukFujbu3cINGHiT/v/cbeddx07buynn3+27trrHHfUMbNc+Z/cthutv+E+u+81eMgPIQaFT7r7H6ZXp5ycnE023PCzLz4PP+6DD/jTemuvu/P2O4VS88FHH7z6xmsrr7DiYX/61U85AQAAiNoCuk3szxYOI5985qkRo0but9e+4bg6aekI6Ru7PnT3f7p3697U1LTH/nuHg8OuXbq8+MRzYX6IFOEg+YZbbprLd7np1ltOPPq40tLSMF1UVNSmTcmlV13+u823WGapZcKckDlCtnjk8UevvuHaqdOmnXLcialn7bD7HyZWTExNb7Lhxuee9fcw8cmnn+y+395hIsSO1VZeNRy4XnXx5auuv+bTzz2z8oorpQ6hw8zePXvddf89e+6ye3gYUshHAz9+6tmnt/nd1qlXC73gZ3/qOazk3AsvftCRh9TV1Yd1/stJp22x6eZt27bNzck98vhjwkF+yCi33jBg3z33PvOcs8Nh/4brb7DcMstOrpzctrRtKDL9l1zy+x9+2HrLrfPy8v90xKFVVVWhAoS4EJb/eODH4cWra6r/+OeDQ2W46JwLKiZNOvH0k8PM+x/8z01XX7/bTrustsoqDQ0Nfzr84DBz4w02PuKQw1oGqJ3RW++8dfEVl4aJay69Yu011t7/0ANDLNhpux1uGHBTzx49X33jf4La4089kZVk7bDt9ttsuVX4qqquuvSqy97/8MOwrR585KHvB/8QMs1Ky68Utv8V1141yw2y+cabfP7l52ef948w3b1bt1GjR1/w9/NmXvnb77kzmaNQK8IG/PzLL0I+CxttzdVWH/DfYW4vu+aqN99+M2yre2+9M6zqoO++DTMHDx367PPP3Xb37bW1dQkAAACzl+mB46777v7b+eeEie5du2295VZhorysLBzShyPMJfstkeoFPwwZHI7zk5b7pEydNrWkuCRMb77JpnMfOO578P5ddtxpxeVXTD3cYMtNwr+33H7rh2+8m7r/SygRIXCEicaGhlm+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AACInsABAAAARE/gAAAAAKIncAAAAADREzgAAACA6AkcAAAAQPQEDgAAACB6AgcAAAAQPYEDAAAAiJ7AAQAAAERP4AAAAACiJ3AAAAAA0RM4AAAAgOgJHAAAAED0BA4AAAAgegIHAAAAED2BAwAAAIiewAEAAABET+AAAAAAoidwAAAAANETOAAAAIDoCRwAAABA9AQOAAAAIHoCBwAAABA9gQMAAACInsABAAAARE/gAAAAAKIncAAAAADREzgAAACA6AkcAAAAQPQEDgAAACB6AgcAAAAQPYEDAAAAiJ7AAQAAAERP4AAAAACiJ3AAAAAA0RM4AAAAgOgJHAAAAED0BA4AAAAgegIHAAAAED2BAwAAAIiewAEAAABET+AAAAAAoidwAAAAANETOAAAAIDoCRwAAABA9AQOAAAAIHoCBwAAABA9gQMAAACInsABAAAARE/gAAAAAKIncAAAAADREzgAAACA6AkcAAAAQPQEDgAAACB6AgcAAAAQPYEDAAAAiJ7AAQAAAERP4AAAAACiJ3AAAAAA0RM4AAAAgOgJHAAAAED0BA4AAAAgegIHAAAAED2BAwAAAIiewAEAAABET+AAAAAAoidwAAAAANETOAAAAIDoCRwAAABA9AQOAAAAIHoCBwAAABA9gQMAAACInsABAAAARE/gAAAAAKIncAAAAADREzgAAACA6AkcAAAAQPQEDgAAACB6AgcAAAAQPYEDAAAAiJ7AAQAAAERP4AAAAACiJ3AAAAAA0RM4AAAAgOgJHAAAAED0BA4AAAAgegIHAAAAED2BAwAAAIiewAEAAABET+AAAAAAoidwAAAAANETOAAAAIDoCRwAAABA9AQOAAAAIHoCBwAAABA9gQMAAACInsABAAAARE/gAAAAAKIncAAAAADREzgAAACA6AkcAAAAQPQEDgAAACB6AgcAAAAQPYEDAAAAiJ7AAQAAAERP4AAAAACiJ3AAAAAA0RM4AAAAgOgJHAAAAED0BA4AAAAgegIHAAAAED2BAwAAAIiewAEAAABET+AAAAAAoidwAAAAANETOAAAAIDoCRwAAABA9AQOAAAAIHoCBwAAABA9gQMAAACInsABAAAARE/gAAAAAKIncAAAAADREzgAAACA6AkcAAAAQPQEDgAAACB6AgcAAAAQPYEDAAAAiJ7AAQAAAERP4AAAAACiJ3AAAAAA0RM4AAAAgOgJHAAAAED0BA4AAAAgegIHAAAAED2BAwAAAIiewAEAAABET+AAAAAAoidwAAAAANETOAAAAIDoCRwAAABA9AQOAAAAIHoCBwAAABA9gQMAAACInsABAAAARE/gAAAAAKIncAAAAADREzgAAACA6AkcAAAAQPQEDgAAACB6AgcAAAAQPYEDAAAAiJ7AAQAAAERP4AAAAACiJ3AAAAAA0RM4AAAAgOgJHAAAAED0BA4AAAAgegIHAAAAED2BAwAAAIiewAEAAABET+AAAAAAoidwAAAAANETOAAAAIDoCRwAAABA9AQOAAAAIHoCBwAAABA9gQMAAACInsABAAAARE/gAAAAAKIncAAAAADREzgAAACA6AkcAAAAQPQEDgAAACB6AgcAAAAQPYEDAAAAiJ7AAQAAAERP4AAAAACiJ3AAAAAA0RM4AAAAgOgJHAAAAED0BA4AAAAgegIHAAAAED2BAwAAAIiewAEAAABET+AAAAAAoidwAAAAANETOAAAAIDoCRwAAABA9AQOAAAAIHoCBwAAABA9gQMAAACInsABAAAARE/gAAAAAKIncAAAAADREzgAAACA6AkcAAAAQPQEDgAAACB6AgcAAAAQPYEDAAAAiJ7AAQAAAERP4AAAAACiJ3AAAAAA0RM4AAAAgOgJHAAAAED0BA4AAAAgegIHAAAAED2BAwAAAIiewAEAAABET+AAAAAAoidwAAAAANETOAAAAIDoCRwAAABA9AQOAAAAIHoCBwAAABA9gQMAAACInsABAAAARE/gAAAAAKIncAAAAADREzgAAACA6AkcAAAAQPQEDgAAACB6AgcAAAAQPYEDAAAAiJ7AAQAAAERP4AAAAACiJ3AAAAAA0RM4AAAAgOgJHAAAAED0BA4AAAAgegIHAAAAED2BAwAAAIiewAEAAABET+AAAAAAoidwAAAAANETOAAAAIDoCRwAAABA9AQOAAAAIHoCBwAAABA9gQMAAACInsABAAAARE/gAAAAAKIncAAAAADREzgAAACA6AkcAAAAQPQEDgAAACB6AgcAAAAQPYEDAAAAiJ7AAQAAAERP4AAAAACiJ3AAAAAA0RM4AAAAgOgJHAAAAED0BA4AAAAgegIHAAAAED2BAwAAAIiewAEAAABET+AAAAAAoidwAAAAANETOAAAAIDoCRwAAABA9AQOAAAAIHoCBwAAABA9gQMAAACInsABAAAARE/gAAAAAKIncAAAAADREzgAAACA6AkcAAAAQPQEDgAAACB6AgcAAAAQPYEDAAAAiJ7AAQAAAERP4AAAAACiJ3AAAAAA0RM4AAAAgOgJHAAAAED0BA4AAAAgegIHAAAAED2BAwAAAIiewAEAAABET+AAAAAAoidwAAAAANETOAAAAIDoCRwAAABA9AQOAAAAIHoCBwAAABA9gQMAAACInsABAAAARE/gAAAAAKIncAAAAADREzgAAACA6AkcAAAAQPQEDgAAACB6AgcAAAAQPYEDAAAAiJ7AAQAAAERP4AAAAACiJ3AAAAAA0RM4AAAAgOgJHAAAAED0BA4AAAAgegIHAAAAED2BAwAAAIiewAEAAABET+AAAAAAoidwAAAAANETOAAAAIDoCRwAAABA9AQOAAAAIHoCBwAAABA9gQMAAACInsABAAAARE/gAAAAAKIncAAAAADREzgAAACA6AkcAAAAQPQEDgAAACB6AgcAAAAQPYEDAAAAiJ7AAQAAAERP4AAAAACiJ3AAAAAA0RM4AAAAgOgJHAAAAED0BA4AAAAgegIHAAAAED2BAwAAAIiewAEAAABET+AAAAAAoidwAAAAANETOAAAAIDoCRwAAABA9AQOAAAAIHoCBwAAABA9gQMAAACInsABAAAARE/gAAAAAKIncAAAAADREzgAAACA6AkcAAAAQPQEDgAAACB6AgcAAAAQPYEDAAAAiJ7AAQAAAERP4AAAAACiJ3AAAAAA0RM4AAAAgOgJHAAAAED0BA4AAAAgegIHAAAAED2BAwAAAIiewAEAAABET+AAAAAAoidwAAAAANETOAAAAIDoCRwAAABA9AQOAAAAIHoCBwAAABA9gQMAAACInsABAAAARE/gAAAAAKIncAAAAADREzgAAACA6AkcAAAAQPQEDgAAACB6AgcAAAAQPYEDAAAAiJ7AAQAAAERP4AAAAACiJ3AAAAAA0RM4AAAAgOgJHAAAAED0BA4AAAAgegIHAAAAED2BAwAAAIiewAEAAABET+AAAAAAoidwAAAAANETOAAAAIDoCRwAAABA9AQOAAAAIHoCBwAAABA9gQMAAACInsABAAAARE/gAAAAAKIncAAAAADREzgAAACA6AkcAAAAQPQEDgAAACB6AgcAAAAQPYEDAAAAiJ7AAQAAAERP4AAAAACiJ3AAAAAA0RM4AAAAgOgJHAAAAED0BA4AAAAgegIHAAAAED2BAwAAAIiewAEAAABET+AAAAAAoidwAAAAANETOAAAAIDoCRwAAABA9AQOAAAAIHoCBwAAABA9gQMAAACInsABAAAARE/gAAAAAKIncAAAAADREzgAAACA6AkcAAAAQPT+HwAA//8qhy8/AAAABklEQVQDACopUsBdmKQ9AAAAAElFTkSuQmCC&#34;, &#34;mime_type&#34;: &#34;image/png&#34;, &#34;extension&#34;: &#34;png&#34;}], &#34;result&#34;: &#34;Failed&#34;, &#34;testId&#34;: &#34;tests/test_lab08.py::test_broken_images_in_browser_and_http&#34;, &#34;duration&#34;: &#34;00:00:37&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Failed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab08.py::test_broken_images_in_browser_and_http&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:37&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw1] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n\nself = &amp;lt;urllib3.connectionpool.HTTPSConnectionPool object at 0x107114650&amp;gt;\nmethod = &amp;#x27;GET&amp;#x27;, url = &amp;#x27;/asdf.jpg&amp;#x27;, body = None\nheaders = {&amp;#x27;User-Agent&amp;#x27;: &amp;#x27;python-requests/2.34.2&amp;#x27;, &amp;#x27;Accept-Encoding&amp;#x27;: &amp;#x27;gzip, deflate&amp;#x27;, &amp;#x27;Accept&amp;#x27;: &amp;#x27;*/*&amp;#x27;, &amp;#x27;Connection&amp;#x27;: &amp;#x27;keep-alive&amp;#x27;}\nretries = Retry(total=0, connect=None, read=False, redirect=None, status=None)\nredirect = False, assert_same_host = False\ntimeout = Timeout(connect=10, read=10, total=None), pool_timeout = None\nrelease_conn = False, chunked = False, body_pos = None, preload_content = False\ndecode_content = False, response_kw = {}\n\n    def urlopen(  # type: ignore[override]\n        self,\n        method: str,\n        url: str,\n        body: _TYPE_BODY | None = None,\n        headers: typing.Mapping[str, str] | None = None,\n        retries: Retry | bool | int | None = None,\n        redirect: bool = True,\n        assert_same_host: bool = True,\n        timeout: _TYPE_TIMEOUT = _DEFAULT_TIMEOUT,\n        pool_timeout: int | None = None,\n        release_conn: bool | None = None,\n        chunked: bool = False,\n        body_pos: _TYPE_BODY_POSITION | None = None,\n        preload_content: bool = True,\n        decode_content: bool = True,\n        **response_kw: typing.Any,\n    ) -&amp;gt; BaseHTTPResponse:\n        &amp;quot;&amp;quot;&amp;quot;\n        Get a connection from the pool and perform an HTTP request. This is the\n        lowest level call for making a request, so you&amp;#x27;ll need to specify all\n        the raw details.\n    \n        .. note::\n    \n           More commonly, it&amp;#x27;s appropriate to use a convenience method\n           such as :meth:`request`.\n    \n        .. note::\n    \n           `release_conn` will only behave as expected if\n           `preload_content=False` because we want to make\n           `preload_content=False` the default behaviour someday soon without\n           breaking backwards compatibility.\n    \n        :param method:\n            HTTP request method (such as GET, POST, PUT, etc.)\n    \n        :param url:\n            The URL to perform the request on.\n    \n        :param body:\n            Data to send in the request body, either :class:`str`, :class:`bytes`,\n            an iterable of :class:`str`/:class:`bytes`, or a file-like object.\n    \n        :param headers:\n            Dictionary of custom headers to send, such as User-Agent,\n            If-None-Match, etc. If None, pool headers are used. If provided,\n            these headers completely replace any pool-specific headers.\n    \n        :param retries:\n            Configure the number of retries to allow before raising a\n            :class:`~urllib3.exceptions.MaxRetryError` exception.\n    \n            If ``None`` (default) will retry 3 times, see ``Retry.DEFAULT``. Pass a\n            :class:`~urllib3.util.retry.Retry` object for fine-grained control\n            over different types of retries.\n            Pass an integer number to retry connection errors that many times,\n            but no other types of errors. Pass zero to never retry.\n    \n            If ``False``, then retries are disabled and any exception is raised\n            immediately. Also, instead of raising a MaxRetryError on redirects,\n            the redirect response will be returned.\n    \n        :type retries: :class:`~urllib3.util.retry.Retry`, False, or an int.\n    \n        :param redirect:\n            If True, automatically handle redirects (status codes 301, 302,\n            303, 307, 308). Each redirect counts as a retry. Disabling retries\n            will disable redirect, too.\n    \n        :param assert_same_host:\n            If ``True``, will make sure that the host of the pool requests is\n            consistent else will raise HostChangedError. When ``False``, you can\n            use the pool on an HTTP proxy and request foreign hosts.\n    \n        :param timeout:\n            If specified, overrides the default timeout for this one\n            request. It may be a float (in seconds) or an instance of\n            :class:`urllib3.util.Timeout`.\n    \n        :param pool_timeout:\n            If set and the pool is set to block=True, then this method will\n            block for ``pool_timeout`` seconds and raise EmptyPoolError if no\n            connection is available within the time period.\n    \n        :param bool preload_content:\n            If True, the response&amp;#x27;s body will be preloaded into memory.\n    \n        :param bool decode_content:\n            If True, will attempt to decode the body based on the\n            &amp;#x27;content-encoding&amp;#x27; header.\n    \n        :param release_conn:\n            If False, then the urlopen call will not release the connection\n            back into the pool once a response is received (but will release if\n            you read the entire contents of the response such as when\n            `preload_content=True`). This is useful if you&amp;#x27;re not preloading\n            the response&amp;#x27;s content immediately. You will need to call\n            ``r.release_conn()`` on the response ``r`` to return the connection\n            back into the pool. If None, it takes the value of ``preload_content``\n            which defaults to ``True``.\n    \n        :param bool chunked:\n            If True, urllib3 will send the body using chunked transfer\n            encoding. Otherwise, urllib3 will send the body using the standard\n            content-length form. Defaults to False.\n    \n        :param int body_pos:\n            Position to seek to in file-like body in the event of a retry or\n            redirect. Typically this won&amp;#x27;t need to be set because urllib3 will\n            auto-populate the value when needed.\n        &amp;quot;&amp;quot;&amp;quot;\n        # Ensure that the URL we&amp;#x27;re connecting to is properly encoded\n        if url.startswith(&amp;quot;/&amp;quot;):\n            # URLs starting with / are inherently schemeless.\n            url = to_str(_encode_target(url))\n            destination_scheme = None\n        else:\n            parsed_url = parse_url(url)\n            destination_scheme = parsed_url.scheme\n            url = to_str(parsed_url._replace(fragment=None).url)\n    \n        if headers is None:\n            headers = self.headers\n    \n        if not isinstance(retries, Retry):\n            retries = Retry.from_int(retries, redirect=redirect, default=self.retries)\n    \n        if release_conn is None:\n            release_conn = preload_content\n    \n        # Check host\n        if assert_same_host and not self.is_same_host(url):\n            raise HostChangedError(self, url, retries)\n    \n        conn = None\n    \n        # Track whether `conn` needs to be released before\n        # returning/raising/recursing. Update this variable if necessary, and\n        # leave `release_conn` constant throughout the function. That way, if\n        # the function recurses, the original value of `release_conn` will be\n        # passed down into the recursive call, and its value will be respected.\n        #\n        # See issue #651 [1] for details.\n        #\n        # [1] &amp;lt;https://github.com/urllib3/urllib3/issues/651&amp;gt;\n        release_this_conn = release_conn\n    \n        http_tunnel_required = connection_requires_http_tunnel(\n            self.proxy, self.proxy_config, destination_scheme\n        )\n    \n        # Merge the proxy headers. Only done when not using HTTP CONNECT. We\n        # have to copy the headers dict so we can safely change it without those\n        # changes being reflected in anyone else&amp;#x27;s copy.\n        if not http_tunnel_required:\n            headers = headers.copy()  # type: ignore[attr-defined]\n            headers.update(self.proxy_headers)  # type: ignore[union-attr]\n    \n        # Must keep the exception bound to a separate variable or else Python 3\n        # complains about UnboundLocalError.\n        err = None\n    \n        # Keep track of whether we cleanly exited the except block. This\n        # ensures we do proper cleanup in finally.\n        clean_exit = False\n    \n        # Rewind body position, if needed. Record current position\n        # for future rewinds in the event of a redirect/retry.\n        body_pos = set_file_position(body, body_pos)\n    \n        timeout_obj = self._get_timeout(timeout)\n        try:\n            # Request a connection from the queue.\n            conn = self._get_conn(timeout=pool_timeout)\n            conn.timeout = timeout_obj.connect_timeout  # type: ignore[assignment]\n    \n            # Is this a closed/new connection that requires CONNECT tunnelling?\n            if self.proxy is not None and http_tunnel_required and conn.is_closed:\n                try:\n&amp;gt;                   self._prepare_proxy(conn)\n\n.venv/lib/python3.12/site-packages/urllib3/connectionpool.py:779: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n.venv/lib/python3.12/site-packages/urllib3/connectionpool.py:1074: in _prepare_proxy\n    conn.connect()\n.venv/lib/python3.12/site-packages/urllib3/connection.py:878: in connect\n    wrapped_socket, is_verified = _ssl_wrap_socket_and_match_hostname(\n.venv/lib/python3.12/site-packages/urllib3/connection.py:1080: in _ssl_wrap_socket_and_match_hostname\n    ssl_sock = ssl_wrap_socket(\n.venv/lib/python3.12/site-packages/urllib3/util/ssl_.py:437: in ssl_wrap_socket\n    ssl_sock = _ssl_wrap_socket_impl(sock, context, tls_in_tls, server_hostname)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n.venv/lib/python3.12/site-packages/urllib3/util/ssl_.py:481: in _ssl_wrap_socket_impl\n    return ssl_context.wrap_socket(sock, server_hostname=server_hostname)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n../../../.cache/codex-runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/ssl.py:461: in wrap_socket\n    return self.sslsocket_class._create(\n../../../.cache/codex-runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/ssl.py:1070: in _create\n    self.do_handshake()\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = &amp;lt;ssl.SSLSocket [closed] fd=-1, family=2, type=1, proto=0&amp;gt;, block = False\n\n    @_sslcopydoc\n    def do_handshake(self, block=False):\n        self._check_connected()\n        timeout = self.gettimeout()\n        try:\n            if timeout == 0.0 and block:\n                self.settimeout(None)\n&amp;gt;           self._sslobj.do_handshake()\nE           TimeoutError: _ssl.c:994: The handshake operation timed out\n\n../../../.cache/codex-runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/ssl.py:1348: TimeoutError\n\nThe above exception was the direct cause of the following exception:\n\nself = &amp;lt;requests.adapters.HTTPAdapter object at 0x10552e7b0&amp;gt;\nrequest = &amp;lt;PreparedRequest [GET]&amp;gt;, stream = False, timeout = 10, verify = True\ncert = None\nproxies = OrderedDict({&amp;#x27;http&amp;#x27;: &amp;#x27;http://127.0.0.1:10809&amp;#x27;, &amp;#x27;https&amp;#x27;: &amp;#x27;http://127.0.0.1:10809&amp;#x27;})\n\n    def send(\n        self,\n        request: PreparedRequest,\n        stream: bool = False,\n        timeout: _t.TimeoutType = None,\n        verify: _t.VerifyType = True,\n        cert: _t.CertType = None,\n        proxies: dict[str, str] | None = None,\n    ) -&amp;gt; Response:\n        &amp;quot;&amp;quot;&amp;quot;Sends PreparedRequest object. Returns Response object.\n    \n        :param request: The :class:`PreparedRequest &amp;lt;PreparedRequest&amp;gt;` being sent.\n        :param stream: (optional) Whether to stream the request content.\n        :param timeout: (optional) How long to wait for the server to send\n            data before giving up, as a float, or a :ref:`(connect timeout,\n            read timeout) &amp;lt;timeouts&amp;gt;` tuple.\n        :type timeout: float or tuple or urllib3 Timeout object\n        :param verify: (optional) Either a boolean, in which case it controls whether\n            we verify the server&amp;#x27;s TLS certificate, or a string, in which case it\n            must be a path to a CA bundle to use\n        :param cert: (optional) Any user-provided SSL certificate to be trusted.\n        :param proxies: (optional) The proxies dictionary to apply to the request.\n        :rtype: requests.Response\n        &amp;quot;&amp;quot;&amp;quot;\n    \n        assert _is_prepared(request)\n    \n        try:\n            conn = self.get_connection_with_tls_context(\n                request, verify, proxies=proxies, cert=cert\n            )\n        except LocationValueError as e:\n            raise InvalidURL(e, request=request)\n    \n        self.cert_verify(conn, request.url, verify, cert)\n        url = self.request_url(request, proxies)\n        self.add_headers(\n            request,\n            stream=stream,\n            timeout=timeout,\n            verify=verify,\n            cert=cert,\n            proxies=proxies,\n        )\n    \n        chunked = not (request.body is None or &amp;quot;Content-Length&amp;quot; in request.headers)\n    \n        if isinstance(timeout, tuple):\n            try:\n                connect, read = timeout\n                resolved_timeout = TimeoutSauce(connect=connect, read=read)\n            except ValueError:\n                raise ValueError(\n                    f&amp;quot;Invalid timeout {timeout}. Pass a (connect, read) timeout tuple, &amp;quot;\n                    f&amp;quot;or a single float to set both timeouts to the same value.&amp;quot;\n                )\n        elif isinstance(timeout, TimeoutSauce):\n            resolved_timeout = timeout\n        else:\n            resolved_timeout = TimeoutSauce(connect=timeout, read=timeout)\n    \n        try:\n&amp;gt;           resp = conn.urlopen(\n                method=request.method,\n                url=url,\n                body=request.body,  # type: ignore[arg-type]  # urllib3 stubs don&amp;#x27;t accept Iterable[bytes | str]\n                headers=request.headers,  # type: ignore[arg-type]  # urllib3#3072\n                redirect=False,\n                assert_same_host=False,\n                preload_content=False,\n                decode_content=False,\n                retries=self.max_retries,\n                timeout=resolved_timeout,\n                chunked=chunked,\n            )\n\n.venv/lib/python3.12/site-packages/requests/adapters.py:696: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n.venv/lib/python3.12/site-packages/urllib3/connectionpool.py:847: in urlopen\n    retries = retries.increment(\n.venv/lib/python3.12/site-packages/urllib3/util/retry.py:510: in increment\n    raise reraise(type(error), error, _stacktrace)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n.venv/lib/python3.12/site-packages/urllib3/util/util.py:39: in reraise\n    raise value\n.venv/lib/python3.12/site-packages/urllib3/connectionpool.py:781: in urlopen\n    self._raise_timeout(\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = &amp;lt;urllib3.connectionpool.HTTPSConnectionPool object at 0x107114650&amp;gt;\nerr = TimeoutError(&amp;#x27;_ssl.c:994: The handshake operation timed out&amp;#x27;)\nurl = &amp;#x27;http://127.0.0.1:10809&amp;#x27;, timeout_value = 10\n\n    def _raise_timeout(\n        self,\n        err: BaseSSLError | OSError | SocketTimeout,\n        url: str,\n        timeout_value: _TYPE_TIMEOUT | None,\n    ) -&amp;gt; None:\n        &amp;quot;&amp;quot;&amp;quot;Is the error actually a timeout? Will raise a ReadTimeout or pass&amp;quot;&amp;quot;&amp;quot;\n    \n        if isinstance(err, SocketTimeout):\n&amp;gt;           raise ReadTimeoutError(\n                self, url, f&amp;quot;Read timed out. (read timeout={timeout_value})&amp;quot;\n            ) from err\nE           urllib3.exceptions.ReadTimeoutError: HTTPSConnectionPool(host=&amp;#x27;the-internet.herokuapp.com&amp;#x27;, port=443): Read timed out. (read timeout=10)\n\n.venv/lib/python3.12/site-packages/urllib3/connectionpool.py:373: ReadTimeoutError\n\nDuring handling of the above exception, another exception occurred:\n\ndriver = &amp;lt;selenium.webdriver.chrome.webdriver.WebDriver (session=&amp;quot;9f01894c1c2a4277a91e7e550e89d145&amp;quot;)&amp;gt;\nvisit = &amp;lt;function visit.&amp;lt;locals&amp;gt;.&amp;lt;lambda&amp;gt; at 0x1071051c0&amp;gt;\nwait = &amp;lt;selenium.webdriver.support.wait.WebDriverWait (session=&amp;quot;9f01894c1c2a4277a91e7e550e89d145&amp;quot;)&amp;gt;\n\n    def test_broken_images_in_browser_and_http(driver, visit, wait):\n        visit(&amp;quot;/broken_images&amp;quot;)\n        locator = (By.CSS_SELECTOR, &amp;quot;.example img&amp;quot;)\n        images = driver.find_elements(*locator)\n        assert len(images) == 3\n        wait.until(lambda _: all(img.get_property(&amp;quot;complete&amp;quot;) for img in images))\n        loaded = [img.get_property(&amp;quot;naturalWidth&amp;quot;) &amp;gt; 0 for img in images]\n        with requests.Session() as session:\n            by_http = [\n&amp;gt;               session.get(img.get_property(&amp;quot;src&amp;quot;), timeout=10).ok\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                for img in images\n            ]\n\ntests/test_lab08.py:66: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n.venv/lib/python3.12/site-packages/requests/sessions.py:671: in get\n    return self.request(&amp;quot;GET&amp;quot;, url, params=params, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n.venv/lib/python3.12/site-packages/requests/sessions.py:651: in request\n    resp = self.send(prep, **send_kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n.venv/lib/python3.12/site-packages/requests/sessions.py:784: in send\n    r = adapter.send(request, **kwargs)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = &amp;lt;requests.adapters.HTTPAdapter object at 0x10552e7b0&amp;gt;\nrequest = &amp;lt;PreparedRequest [GET]&amp;gt;, stream = False, timeout = 10, verify = True\ncert = None\nproxies = OrderedDict({&amp;#x27;http&amp;#x27;: &amp;#x27;http://127.0.0.1:10809&amp;#x27;, &amp;#x27;https&amp;#x27;: &amp;#x27;http://127.0.0.1:10809&amp;#x27;})\n\n    def send(\n        self,\n        request: PreparedRequest,\n        stream: bool = False,\n        timeout: _t.TimeoutType = None,\n        verify: _t.VerifyType = True,\n        cert: _t.CertType = None,\n        proxies: dict[str, str] | None = None,\n    ) -&amp;gt; Response:\n        &amp;quot;&amp;quot;&amp;quot;Sends PreparedRequest object. Returns Response object.\n    \n        :param request: The :class:`PreparedRequest &amp;lt;PreparedRequest&amp;gt;` being sent.\n        :param stream: (optional) Whether to stream the request content.\n        :param timeout: (optional) How long to wait for the server to send\n            data before giving up, as a float, or a :ref:`(connect timeout,\n            read timeout) &amp;lt;timeouts&amp;gt;` tuple.\n        :type timeout: float or tuple or urllib3 Timeout object\n        :param verify: (optional) Either a boolean, in which case it controls whether\n            we verify the server&amp;#x27;s TLS certificate, or a string, in which case it\n            must be a path to a CA bundle to use\n        :param cert: (optional) Any user-provided SSL certificate to be trusted.\n        :param proxies: (optional) The proxies dictionary to apply to the request.\n        :rtype: requests.Response\n        &amp;quot;&amp;quot;&amp;quot;\n    \n        assert _is_prepared(request)\n    \n        try:\n            conn = self.get_connection_with_tls_context(\n                request, verify, proxies=proxies, cert=cert\n            )\n        except LocationValueError as e:\n            raise InvalidURL(e, request=request)\n    \n        self.cert_verify(conn, request.url, verify, cert)\n        url = self.request_url(request, proxies)\n        self.add_headers(\n            request,\n            stream=stream,\n            timeout=timeout,\n            verify=verify,\n            cert=cert,\n            proxies=proxies,\n        )\n    \n        chunked = not (request.body is None or &amp;quot;Content-Length&amp;quot; in request.headers)\n    \n        if isinstance(timeout, tuple):\n            try:\n                connect, read = timeout\n                resolved_timeout = TimeoutSauce(connect=connect, read=read)\n            except ValueError:\n                raise ValueError(\n                    f&amp;quot;Invalid timeout {timeout}. Pass a (connect, read) timeout tuple, &amp;quot;\n                    f&amp;quot;or a single float to set both timeouts to the same value.&amp;quot;\n                )\n        elif isinstance(timeout, TimeoutSauce):\n            resolved_timeout = timeout\n        else:\n            resolved_timeout = TimeoutSauce(connect=timeout, read=timeout)\n    \n        try:\n            resp = conn.urlopen(\n                method=request.method,\n                url=url,\n                body=request.body,  # type: ignore[arg-type]  # urllib3 stubs don&amp;#x27;t accept Iterable[bytes | str]\n                headers=request.headers,  # type: ignore[arg-type]  # urllib3#3072\n                redirect=False,\n                assert_same_host=False,\n                preload_content=False,\n                decode_content=False,\n                retries=self.max_retries,\n                timeout=resolved_timeout,\n                chunked=chunked,\n            )\n    \n        except (ProtocolError, OSError) as err:\n            raise ConnectionError(err, request=request)\n    \n        except MaxRetryError as e:\n            if isinstance(e.reason, ConnectTimeoutError):\n                # TODO: Remove this in 3.0.0: see #2811\n                if not isinstance(e.reason, NewConnectionError):\n                    raise ConnectTimeout(e, request=request)\n    \n            if isinstance(e.reason, ResponseError):\n                raise RetryError(e, request=request)\n    \n            if isinstance(e.reason, _ProxyError):\n                raise ProxyError(e, request=request)\n    \n            if isinstance(e.reason, _SSLError):\n                # This branch is for urllib3 v1.22 and later.\n                raise SSLError(e, request=request)\n    \n            raise ConnectionError(e, request=request)\n    \n        except ClosedPoolError as e:\n            raise ConnectionError(e, request=request)\n    \n        except _ProxyError as e:\n            raise ProxyError(e)\n    \n        except (_SSLError, _HTTPError) as e:\n            if isinstance(e, _SSLError):\n                # This branch is for urllib3 versions earlier than v1.22\n                raise SSLError(e, request=request)\n            elif isinstance(e, ReadTimeoutError):\n&amp;gt;               raise ReadTimeout(e, request=request)\nE               requests.exceptions.ReadTimeout: HTTPSConnectionPool(host=&amp;#x27;the-internet.herokuapp.com&amp;#x27;, port=443): Read timed out. (read timeout=10)\n\n.venv/lib/python3.12/site-packages/requests/adapters.py:742: ReadTimeout\n&#34;}], &#34;tests/test_lab08.py::test_stale_reference_and_recovery&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab08.py::test_stale_reference_and_recovery&#34;, &#34;duration&#34;: &#34;00:00:16&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab08.py::test_stale_reference_and_recovery&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:16&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw1] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab07.py::test_upload_generated_file[.txt]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Failed&#34;, &#34;testId&#34;: &#34;tests/test_lab07.py::test_upload_generated_file[.txt]&#34;, &#34;duration&#34;: &#34;00:00:41&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Failed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab07.py::test_upload_generated_file[.txt]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:41&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw0] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n\ndriver = &amp;lt;selenium.webdriver.chrome.webdriver.WebDriver (session=&amp;quot;33535826c9776a6267069884e7021dd0&amp;quot;)&amp;gt;\nvisit = &amp;lt;function visit.&amp;lt;locals&amp;gt;.&amp;lt;lambda&amp;gt; at 0x107a60cc0&amp;gt;\nwait = &amp;lt;selenium.webdriver.support.wait.WebDriverWait (session=&amp;quot;33535826c9776a6267069884e7021dd0&amp;quot;)&amp;gt;\nupload_dir = PosixPath(&amp;#x27;/private/var/folders/vr/fshslb3n2gg4xcgqy78mvj440000gn/T/qa-upload-ya3_cskq&amp;#x27;)\nsuffix = &amp;#x27;.txt&amp;#x27;\n\n    @pytest.mark.parametrize(&amp;quot;suffix&amp;quot;, [&amp;quot;.txt&amp;quot;, &amp;quot;.csv&amp;quot;])\n    def test_upload_generated_file(driver, visit, wait, upload_dir, suffix):\n        path = upload_dir / f&amp;quot;qa-variant10-{uuid4().hex}{suffix}&amp;quot;\n        path.write_text(&amp;quot;variant,10\\n&amp;quot;, encoding=&amp;quot;utf-8&amp;quot;)\n&amp;gt;       visit(&amp;quot;/upload&amp;quot;)\n\ntests/test_lab07.py:21: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nconftest.py:95: in &amp;lt;lambda&amp;gt;\n    return lambda path: driver.get(cfg.BASE_URL + path)\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n.venv/lib/python3.12/site-packages/selenium/webdriver/remote/webdriver.py:393: in get\n    self.execute(Command.GET, {&amp;quot;url&amp;quot;: url})\n.venv/lib/python3.12/site-packages/selenium/webdriver/remote/webdriver.py:384: in execute\n    self.error_handler.check_response(response)\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = &amp;lt;selenium.webdriver.remote.errorhandler.ErrorHandler object at 0x107a40aa0&amp;gt;\nresponse = {&amp;#x27;status&amp;#x27;: 500, &amp;#x27;value&amp;#x27;: &amp;#x27;{&amp;quot;value&amp;quot;:{&amp;quot;error&amp;quot;:&amp;quot;timeout&amp;quot;,&amp;quot;message&amp;quot;:&amp;quot;timeout: Timed out receiving message from renderer: 3...000182823c08 _pthread_start + 132\\\\n23  libsystem_pthread.dylib             0x000000018281eb7c thread_start + 4\\\\n&amp;quot;}}&amp;#x27;}\n\n    def check_response(self, response: Dict[str, Any]) -&amp;gt; None:\n        &amp;quot;&amp;quot;&amp;quot;Checks that a JSON response from the WebDriver does not have an\n        error.\n    \n        :Args:\n         - response - The JSON response from the WebDriver server as a dictionary\n           object.\n    \n        :Raises: If the response contains an error message.\n        &amp;quot;&amp;quot;&amp;quot;\n        status = response.get(&amp;quot;status&amp;quot;, None)\n        if not status or status == ErrorCode.SUCCESS:\n            return\n        value = None\n        message = response.get(&amp;quot;message&amp;quot;, &amp;quot;&amp;quot;)\n        screen: str = response.get(&amp;quot;screen&amp;quot;, &amp;quot;&amp;quot;)\n        stacktrace = None\n        if isinstance(status, int):\n            value_json = response.get(&amp;quot;value&amp;quot;, None)\n            if value_json and isinstance(value_json, str):\n                import json\n    \n                try:\n                    value = json.loads(value_json)\n                    if len(value) == 1:\n                        value = value[&amp;quot;value&amp;quot;]\n                    status = value.get(&amp;quot;error&amp;quot;, None)\n                    if not status:\n                        status = value.get(&amp;quot;status&amp;quot;, ErrorCode.UNKNOWN_ERROR)\n                        message = value.get(&amp;quot;value&amp;quot;) or value.get(&amp;quot;message&amp;quot;)\n                        if not isinstance(message, str):\n                            value = message\n                            message = message.get(&amp;quot;message&amp;quot;)\n                    else:\n                        message = value.get(&amp;quot;message&amp;quot;, None)\n                except ValueError:\n                    pass\n    \n        exception_class: Type[WebDriverException]\n        e = ErrorCode()\n        error_codes = [item for item in dir(e) if not item.startswith(&amp;quot;__&amp;quot;)]\n        for error_code in error_codes:\n            error_info = getattr(ErrorCode, error_code)\n            if isinstance(error_info, list) and status in error_info:\n                exception_class = getattr(ExceptionMapping, error_code, WebDriverException)\n                break\n        else:\n            exception_class = WebDriverException\n    \n        if not value:\n            value = response[&amp;quot;value&amp;quot;]\n        if isinstance(value, str):\n            raise exception_class(value)\n        if message == &amp;quot;&amp;quot; and &amp;quot;message&amp;quot; in value:\n            message = value[&amp;quot;message&amp;quot;]\n    \n        screen = None  # type: ignore[assignment]\n        if &amp;quot;screen&amp;quot; in value:\n            screen = value[&amp;quot;screen&amp;quot;]\n    \n        stacktrace = None\n        st_value = value.get(&amp;quot;stackTrace&amp;quot;) or value.get(&amp;quot;stacktrace&amp;quot;)\n        if st_value:\n            if isinstance(st_value, str):\n                stacktrace = st_value.split(&amp;quot;\\n&amp;quot;)\n            else:\n                stacktrace = []\n                try:\n                    for frame in st_value:\n                        line = frame.get(&amp;quot;lineNumber&amp;quot;, &amp;quot;&amp;quot;)\n                        file = frame.get(&amp;quot;fileName&amp;quot;, &amp;quot;&amp;lt;anonymous&amp;gt;&amp;quot;)\n                        if line:\n                            file = f&amp;quot;{file}:{line}&amp;quot;\n                        meth = frame.get(&amp;quot;methodName&amp;quot;, &amp;quot;&amp;lt;anonymous&amp;gt;&amp;quot;)\n                        if &amp;quot;className&amp;quot; in frame:\n                            meth = f&amp;quot;{frame[&amp;#x27;className&amp;#x27;]}.{meth}&amp;quot;\n                        msg = &amp;quot;    at %s (%s)&amp;quot;\n                        msg = msg % (meth, file)\n                        stacktrace.append(msg)\n                except TypeError:\n                    pass\n        if exception_class == UnexpectedAlertPresentException:\n            alert_text = None\n            if &amp;quot;data&amp;quot; in value:\n                alert_text = value[&amp;quot;data&amp;quot;].get(&amp;quot;text&amp;quot;)\n            elif &amp;quot;alert&amp;quot; in value:\n                alert_text = value[&amp;quot;alert&amp;quot;].get(&amp;quot;text&amp;quot;)\n            raise exception_class(message, screen, stacktrace, alert_text)  # type: ignore[call-arg]  # mypy is not smart enough here\n&amp;gt;       raise exception_class(message, screen, stacktrace)\nE       selenium.common.exceptions.TimeoutException: Message: timeout: Timed out receiving message from renderer: 37.223\nE         (Session info: chrome=158.0.8127.91)\nE       Stacktrace:\nE       0   chromedriver                        0x0000000100435744 chromedriver + 3086148\nE       1   chromedriver                        0x000000010078ef50 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 145532\nE       2   chromedriver                        0x0000000100783ca8 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 99796\nE       3   chromedriver                        0x0000000100783a90 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 99260\nE       4   chromedriver                        0x00000001007823d4 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 93440\nE       5   chromedriver                        0x000000010078288c __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 94648\nE       6   chromedriver                        0x000000010078b958 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 131716\nE       7   chromedriver                        0x0000000100798510 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 183868\nE       8   chromedriver                        0x000000010077437c __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 36008\nE       9   chromedriver                        0x0000000100782e30 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 96092\nE       10  chromedriver                        0x00000001007983d4 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 183552\nE       11  chromedriver                        0x00000001007f7f14 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 575552\nE       12  chromedriver                        0x000000010077437c __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 36008\nE       13  chromedriver                        0x00000001007bd798 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 336068\nE       14  chromedriver                        0x00000001004048c8 chromedriver + 2885832\nE       15  chromedriver                        0x0000000100407b90 chromedriver + 2898832\nE       16  chromedriver                        0x00000001003ee0c4 chromedriver + 2793668\nE       17  chromedriver                        0x0000000100408458 chromedriver + 2901080\nE       18  chromedriver                        0x00000001003e1ca8 chromedriver + 2743464\nE       19  chromedriver                        0x0000000100423e34 chromedriver + 3014196\nE       20  chromedriver                        0x0000000100423f94 chromedriver + 3014548\nE       21  chromedriver                        0x00000001004353f4 chromedriver + 3085300\nE       22  libsystem_pthread.dylib             0x0000000182823c08 _pthread_start + 132\nE       23  libsystem_pthread.dylib             0x000000018281eb7c thread_start + 4\n\n.venv/lib/python3.12/site-packages/selenium/webdriver/remote/errorhandler.py:232: TimeoutException\n\n---------------------------------- Screenshot ----------------------------------\nMessage: timeout: Timed out receiving message from renderer: 10.000\n  (Session info: chrome=158.0.8127.91)\nStacktrace:\n0   chromedriver                        0x0000000100435744 chromedriver + 3086148\n1   chromedriver                        0x000000010078ef50 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 145532\n2   chromedriver                        0x0000000100783ca8 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 99796\n3   chromedriver                        0x0000000100783a90 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 99260\n4   chromedriver                        0x00000001007823d4 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 93440\n5   chromedriver                        0x000000010078288c __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 94648\n6   chromedriver                        0x0000000100798bc4 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 185584\n7   chromedriver                        0x0000000100800b18 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 611396\n8   chromedriver                        0x000000010077437c __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 36008\n9   chromedriver                        0x00000001007f7b34 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 574560\n10  chromedriver                        0x000000010077437c __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 36008\n11  chromedriver                        0x00000001007bd798 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 336068\n12  chromedriver                        0x00000001004048c8 chromedriver + 2885832\n13  chromedriver                        0x0000000100407b90 chromedriver + 2898832\n14  chromedriver                        0x00000001003ee0c4 chromedriver + 2793668\n15  chromedriver                        0x0000000100408458 chromedriver + 2901080\n16  chromedriver                        0x00000001003e1ca8 chromedriver + 2743464\n17  chromedriver                        0x0000000100423e34 chromedriver + 3014196\n18  chromedriver                        0x0000000100423f94 chromedriver + 3014548\n19  chromedriver                        0x00000001004353f4 chromedriver + 3085300\n20  libsystem_pthread.dylib             0x0000000182823c08 _pthread_start + 132\n21  libsystem_pthread.dylib             0x000000018281eb7c thread_start + 4\n&#34;}], &#34;tests/test_lab09.py::test_login_messages[valid]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab09.py::test_login_messages[valid]&#34;, &#34;duration&#34;: &#34;00:00:12&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab09.py::test_login_messages[valid]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:12&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw1] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab07.py::test_upload_generated_file[.csv]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab07.py::test_upload_generated_file[.csv]&#34;, &#34;duration&#34;: &#34;00:00:06&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab07.py::test_upload_generated_file[.csv]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:06&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw0] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab09.py::test_login_messages[empty]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab09.py::test_login_messages[empty]&#34;, &#34;duration&#34;: &#34;00:00:05&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab09.py::test_login_messages[empty]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:05&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw0] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab09.py::test_remove_last&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab09.py::test_remove_last&#34;, &#34;duration&#34;: &#34;00:00:02&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab09.py::test_remove_last&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:02&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw0] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab09.py::test_login_messages[bad-password]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Failed&#34;, &#34;testId&#34;: &#34;tests/test_lab09.py::test_login_messages[bad-password]&#34;, &#34;duration&#34;: &#34;00:00:41&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Failed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab09.py::test_login_messages[bad-password]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:41&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw1] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n\nselene_browser = &amp;lt;selene.core._browser.Browser object at 0x1071150d0&amp;gt;\nuser = &amp;#x27;tomsmith&amp;#x27;, password = &amp;#x27;bad&amp;#x27;, message = &amp;#x27;Your password is invalid!&amp;#x27;\n\n    @pytest.mark.parametrize((&amp;quot;user&amp;quot;, &amp;quot;password&amp;quot;, &amp;quot;message&amp;quot;), [\n        (&amp;quot;tomsmith&amp;quot;, &amp;quot;SuperSecretPassword!&amp;quot;, &amp;quot;You logged into a secure area!&amp;quot;),\n        (&amp;quot;tomsmith&amp;quot;, &amp;quot;bad&amp;quot;, &amp;quot;Your password is invalid!&amp;quot;),\n        (&amp;quot;&amp;quot;, &amp;quot;&amp;quot;, &amp;quot;Your username is invalid!&amp;quot;),\n    ], ids=[&amp;quot;valid&amp;quot;, &amp;quot;bad-password&amp;quot;, &amp;quot;empty&amp;quot;])\n    def test_login_messages(selene_browser, user, password, message):\n&amp;gt;       login = SeleneLogin(selene_browser).submit(user, password)\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests/test_lab09.py:17: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \npages/selene_pages.py:9: in submit\n    self.browser.open(&amp;quot;/login&amp;quot;)\n.venv/lib/python3.12/site-packages/selene/core/_browser.py:93: in open\n    self.config._executor.get_url(relative_or_absolute_url)\n.venv/lib/python3.12/site-packages/selene/core/configuration.py:263: in get_url\n    self.config._driver_get_url_strategy(self.config)(url)\n.venv/lib/python3.12/site-packages/selene/core/configuration.py:215: in get\n    driver.get(url)\n.venv/lib/python3.12/site-packages/selenium/webdriver/remote/webdriver.py:393: in get\n    self.execute(Command.GET, {&amp;quot;url&amp;quot;: url})\n.venv/lib/python3.12/site-packages/selenium/webdriver/remote/webdriver.py:384: in execute\n    self.error_handler.check_response(response)\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = &amp;lt;selenium.webdriver.remote.errorhandler.ErrorHandler object at 0x1071165a0&amp;gt;\nresponse = {&amp;#x27;status&amp;#x27;: 500, &amp;#x27;value&amp;#x27;: &amp;#x27;{&amp;quot;value&amp;quot;:{&amp;quot;error&amp;quot;:&amp;quot;timeout&amp;quot;,&amp;quot;message&amp;quot;:&amp;quot;timeout: Timed out receiving message from renderer: 2...000182823c08 _pthread_start + 132\\\\n23  libsystem_pthread.dylib             0x000000018281eb7c thread_start + 4\\\\n&amp;quot;}}&amp;#x27;}\n\n    def check_response(self, response: Dict[str, Any]) -&amp;gt; None:\n        &amp;quot;&amp;quot;&amp;quot;Checks that a JSON response from the WebDriver does not have an\n        error.\n    \n        :Args:\n         - response - The JSON response from the WebDriver server as a dictionary\n           object.\n    \n        :Raises: If the response contains an error message.\n        &amp;quot;&amp;quot;&amp;quot;\n        status = response.get(&amp;quot;status&amp;quot;, None)\n        if not status or status == ErrorCode.SUCCESS:\n            return\n        value = None\n        message = response.get(&amp;quot;message&amp;quot;, &amp;quot;&amp;quot;)\n        screen: str = response.get(&amp;quot;screen&amp;quot;, &amp;quot;&amp;quot;)\n        stacktrace = None\n        if isinstance(status, int):\n            value_json = response.get(&amp;quot;value&amp;quot;, None)\n            if value_json and isinstance(value_json, str):\n                import json\n    \n                try:\n                    value = json.loads(value_json)\n                    if len(value) == 1:\n                        value = value[&amp;quot;value&amp;quot;]\n                    status = value.get(&amp;quot;error&amp;quot;, None)\n                    if not status:\n                        status = value.get(&amp;quot;status&amp;quot;, ErrorCode.UNKNOWN_ERROR)\n                        message = value.get(&amp;quot;value&amp;quot;) or value.get(&amp;quot;message&amp;quot;)\n                        if not isinstance(message, str):\n                            value = message\n                            message = message.get(&amp;quot;message&amp;quot;)\n                    else:\n                        message = value.get(&amp;quot;message&amp;quot;, None)\n                except ValueError:\n                    pass\n    \n        exception_class: Type[WebDriverException]\n        e = ErrorCode()\n        error_codes = [item for item in dir(e) if not item.startswith(&amp;quot;__&amp;quot;)]\n        for error_code in error_codes:\n            error_info = getattr(ErrorCode, error_code)\n            if isinstance(error_info, list) and status in error_info:\n                exception_class = getattr(ExceptionMapping, error_code, WebDriverException)\n                break\n        else:\n            exception_class = WebDriverException\n    \n        if not value:\n            value = response[&amp;quot;value&amp;quot;]\n        if isinstance(value, str):\n            raise exception_class(value)\n        if message == &amp;quot;&amp;quot; and &amp;quot;message&amp;quot; in value:\n            message = value[&amp;quot;message&amp;quot;]\n    \n        screen = None  # type: ignore[assignment]\n        if &amp;quot;screen&amp;quot; in value:\n            screen = value[&amp;quot;screen&amp;quot;]\n    \n        stacktrace = None\n        st_value = value.get(&amp;quot;stackTrace&amp;quot;) or value.get(&amp;quot;stacktrace&amp;quot;)\n        if st_value:\n            if isinstance(st_value, str):\n                stacktrace = st_value.split(&amp;quot;\\n&amp;quot;)\n            else:\n                stacktrace = []\n                try:\n                    for frame in st_value:\n                        line = frame.get(&amp;quot;lineNumber&amp;quot;, &amp;quot;&amp;quot;)\n                        file = frame.get(&amp;quot;fileName&amp;quot;, &amp;quot;&amp;lt;anonymous&amp;gt;&amp;quot;)\n                        if line:\n                            file = f&amp;quot;{file}:{line}&amp;quot;\n                        meth = frame.get(&amp;quot;methodName&amp;quot;, &amp;quot;&amp;lt;anonymous&amp;gt;&amp;quot;)\n                        if &amp;quot;className&amp;quot; in frame:\n                            meth = f&amp;quot;{frame[&amp;#x27;className&amp;#x27;]}.{meth}&amp;quot;\n                        msg = &amp;quot;    at %s (%s)&amp;quot;\n                        msg = msg % (meth, file)\n                        stacktrace.append(msg)\n                except TypeError:\n                    pass\n        if exception_class == UnexpectedAlertPresentException:\n            alert_text = None\n            if &amp;quot;data&amp;quot; in value:\n                alert_text = value[&amp;quot;data&amp;quot;].get(&amp;quot;text&amp;quot;)\n            elif &amp;quot;alert&amp;quot; in value:\n                alert_text = value[&amp;quot;alert&amp;quot;].get(&amp;quot;text&amp;quot;)\n            raise exception_class(message, screen, stacktrace, alert_text)  # type: ignore[call-arg]  # mypy is not smart enough here\n&amp;gt;       raise exception_class(message, screen, stacktrace)\nE       selenium.common.exceptions.TimeoutException: Message: timeout: Timed out receiving message from renderer: 29.051\nE         (Session info: chrome=158.0.8127.91)\nE       Stacktrace:\nE       0   chromedriver                        0x000000010316d744 chromedriver + 3086148\nE       1   chromedriver                        0x00000001034c6f50 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 145532\nE       2   chromedriver                        0x00000001034bbca8 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 99796\nE       3   chromedriver                        0x00000001034bba90 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 99260\nE       4   chromedriver                        0x00000001034ba3d4 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 93440\nE       5   chromedriver                        0x00000001034ba88c __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 94648\nE       6   chromedriver                        0x00000001034c3958 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 131716\nE       7   chromedriver                        0x00000001034d0510 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 183868\nE       8   chromedriver                        0x00000001034ac37c __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 36008\nE       9   chromedriver                        0x00000001034bae30 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 96092\nE       10  chromedriver                        0x00000001034d03d4 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 183552\nE       11  chromedriver                        0x000000010352ff14 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 575552\nE       12  chromedriver                        0x00000001034ac37c __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 36008\nE       13  chromedriver                        0x00000001034f5798 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 336068\nE       14  chromedriver                        0x000000010313c8c8 chromedriver + 2885832\nE       15  chromedriver                        0x000000010313fb90 chromedriver + 2898832\nE       16  chromedriver                        0x00000001031260c4 chromedriver + 2793668\nE       17  chromedriver                        0x0000000103140458 chromedriver + 2901080\nE       18  chromedriver                        0x0000000103119ca8 chromedriver + 2743464\nE       19  chromedriver                        0x000000010315be34 chromedriver + 3014196\nE       20  chromedriver                        0x000000010315bf94 chromedriver + 3014548\nE       21  chromedriver                        0x000000010316d3f4 chromedriver + 3085300\nE       22  libsystem_pthread.dylib             0x0000000182823c08 _pthread_start + 132\nE       23  libsystem_pthread.dylib             0x000000018281eb7c thread_start + 4\n\n.venv/lib/python3.12/site-packages/selenium/webdriver/remote/errorhandler.py:232: TimeoutException\n\n---------------------------------- Screenshot ----------------------------------\nMessage: timeout: Timed out receiving message from renderer: 10.000\n  (Session info: chrome=158.0.8127.91)\nStacktrace:\n0   chromedriver                        0x000000010316d744 chromedriver + 3086148\n1   chromedriver                        0x00000001034c6f50 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 145532\n2   chromedriver                        0x00000001034bbca8 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 99796\n3   chromedriver                        0x00000001034bba90 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 99260\n4   chromedriver                        0x00000001034ba3d4 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 93440\n5   chromedriver                        0x00000001034ba88c __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 94648\n6   chromedriver                        0x00000001034d0bc4 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 185584\n7   chromedriver                        0x0000000103538b18 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 611396\n8   chromedriver                        0x00000001034ac37c __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 36008\n9   chromedriver                        0x000000010352fb34 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 574560\n10  chromedriver                        0x00000001034ac37c __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 36008\n11  chromedriver                        0x00000001034f5798 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 336068\n12  chromedriver                        0x000000010313c8c8 chromedriver + 2885832\n13  chromedriver                        0x000000010313fb90 chromedriver + 2898832\n14  chromedriver                        0x00000001031260c4 chromedriver + 2793668\n15  chromedriver                        0x0000000103140458 chromedriver + 2901080\n16  chromedriver                        0x0000000103119ca8 chromedriver + 2743464\n17  chromedriver                        0x000000010315be34 chromedriver + 3014196\n18  chromedriver                        0x000000010315bf94 chromedriver + 3014548\n19  chromedriver                        0x000000010316d3f4 chromedriver + 3085300\n20  libsystem_pthread.dylib             0x0000000182823c08 _pthread_start + 132\n21  libsystem_pthread.dylib             0x000000018281eb7c thread_start + 4\n&#34;}], &#34;tests/test_lab09.py::test_added_elements&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab09.py::test_added_elements&#34;, &#34;duration&#34;: &#34;00:00:03&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab09.py::test_added_elements&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:03&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw1] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab09.py::test_dynamic_greeting[1]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Failed&#34;, &#34;testId&#34;: &#34;tests/test_lab09.py::test_dynamic_greeting[1]&#34;, &#34;duration&#34;: &#34;00:00:41&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Failed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab09.py::test_dynamic_greeting[1]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:41&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw0] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n\nselene_browser = &amp;lt;selene.core._browser.Browser object at 0x107a6ad80&amp;gt;\nexample = 1\n\n    @pytest.mark.parametrize(&amp;quot;example&amp;quot;, [1, 2])\n    def test_dynamic_greeting(selene_browser, example):\n&amp;gt;       expect_dynamic_greeting(selene_browser, example)\n\ntests/test_lab09.py:32: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \npages/selene_pages.py:42: in expect_dynamic_greeting\n    browser.open(f&amp;quot;/dynamic_loading/{example}&amp;quot;)\n.venv/lib/python3.12/site-packages/selene/core/_browser.py:93: in open\n    self.config._executor.get_url(relative_or_absolute_url)\n.venv/lib/python3.12/site-packages/selene/core/configuration.py:263: in get_url\n    self.config._driver_get_url_strategy(self.config)(url)\n.venv/lib/python3.12/site-packages/selene/core/configuration.py:215: in get\n    driver.get(url)\n.venv/lib/python3.12/site-packages/selenium/webdriver/remote/webdriver.py:393: in get\n    self.execute(Command.GET, {&amp;quot;url&amp;quot;: url})\n.venv/lib/python3.12/site-packages/selenium/webdriver/remote/webdriver.py:384: in execute\n    self.error_handler.check_response(response)\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = &amp;lt;selenium.webdriver.remote.errorhandler.ErrorHandler object at 0x107436000&amp;gt;\nresponse = {&amp;#x27;status&amp;#x27;: 500, &amp;#x27;value&amp;#x27;: &amp;#x27;{&amp;quot;value&amp;quot;:{&amp;quot;error&amp;quot;:&amp;quot;timeout&amp;quot;,&amp;quot;message&amp;quot;:&amp;quot;timeout: Timed out receiving message from renderer: 3...000182823c08 _pthread_start + 132\\\\n23  libsystem_pthread.dylib             0x000000018281eb7c thread_start + 4\\\\n&amp;quot;}}&amp;#x27;}\n\n    def check_response(self, response: Dict[str, Any]) -&amp;gt; None:\n        &amp;quot;&amp;quot;&amp;quot;Checks that a JSON response from the WebDriver does not have an\n        error.\n    \n        :Args:\n         - response - The JSON response from the WebDriver server as a dictionary\n           object.\n    \n        :Raises: If the response contains an error message.\n        &amp;quot;&amp;quot;&amp;quot;\n        status = response.get(&amp;quot;status&amp;quot;, None)\n        if not status or status == ErrorCode.SUCCESS:\n            return\n        value = None\n        message = response.get(&amp;quot;message&amp;quot;, &amp;quot;&amp;quot;)\n        screen: str = response.get(&amp;quot;screen&amp;quot;, &amp;quot;&amp;quot;)\n        stacktrace = None\n        if isinstance(status, int):\n            value_json = response.get(&amp;quot;value&amp;quot;, None)\n            if value_json and isinstance(value_json, str):\n                import json\n    \n                try:\n                    value = json.loads(value_json)\n                    if len(value) == 1:\n                        value = value[&amp;quot;value&amp;quot;]\n                    status = value.get(&amp;quot;error&amp;quot;, None)\n                    if not status:\n                        status = value.get(&amp;quot;status&amp;quot;, ErrorCode.UNKNOWN_ERROR)\n                        message = value.get(&amp;quot;value&amp;quot;) or value.get(&amp;quot;message&amp;quot;)\n                        if not isinstance(message, str):\n                            value = message\n                            message = message.get(&amp;quot;message&amp;quot;)\n                    else:\n                        message = value.get(&amp;quot;message&amp;quot;, None)\n                except ValueError:\n                    pass\n    \n        exception_class: Type[WebDriverException]\n        e = ErrorCode()\n        error_codes = [item for item in dir(e) if not item.startswith(&amp;quot;__&amp;quot;)]\n        for error_code in error_codes:\n            error_info = getattr(ErrorCode, error_code)\n            if isinstance(error_info, list) and status in error_info:\n                exception_class = getattr(ExceptionMapping, error_code, WebDriverException)\n                break\n        else:\n            exception_class = WebDriverException\n    \n        if not value:\n            value = response[&amp;quot;value&amp;quot;]\n        if isinstance(value, str):\n            raise exception_class(value)\n        if message == &amp;quot;&amp;quot; and &amp;quot;message&amp;quot; in value:\n            message = value[&amp;quot;message&amp;quot;]\n    \n        screen = None  # type: ignore[assignment]\n        if &amp;quot;screen&amp;quot; in value:\n            screen = value[&amp;quot;screen&amp;quot;]\n    \n        stacktrace = None\n        st_value = value.get(&amp;quot;stackTrace&amp;quot;) or value.get(&amp;quot;stacktrace&amp;quot;)\n        if st_value:\n            if isinstance(st_value, str):\n                stacktrace = st_value.split(&amp;quot;\\n&amp;quot;)\n            else:\n                stacktrace = []\n                try:\n                    for frame in st_value:\n                        line = frame.get(&amp;quot;lineNumber&amp;quot;, &amp;quot;&amp;quot;)\n                        file = frame.get(&amp;quot;fileName&amp;quot;, &amp;quot;&amp;lt;anonymous&amp;gt;&amp;quot;)\n                        if line:\n                            file = f&amp;quot;{file}:{line}&amp;quot;\n                        meth = frame.get(&amp;quot;methodName&amp;quot;, &amp;quot;&amp;lt;anonymous&amp;gt;&amp;quot;)\n                        if &amp;quot;className&amp;quot; in frame:\n                            meth = f&amp;quot;{frame[&amp;#x27;className&amp;#x27;]}.{meth}&amp;quot;\n                        msg = &amp;quot;    at %s (%s)&amp;quot;\n                        msg = msg % (meth, file)\n                        stacktrace.append(msg)\n                except TypeError:\n                    pass\n        if exception_class == UnexpectedAlertPresentException:\n            alert_text = None\n            if &amp;quot;data&amp;quot; in value:\n                alert_text = value[&amp;quot;data&amp;quot;].get(&amp;quot;text&amp;quot;)\n            elif &amp;quot;alert&amp;quot; in value:\n                alert_text = value[&amp;quot;alert&amp;quot;].get(&amp;quot;text&amp;quot;)\n            raise exception_class(message, screen, stacktrace, alert_text)  # type: ignore[call-arg]  # mypy is not smart enough here\n&amp;gt;       raise exception_class(message, screen, stacktrace)\nE       selenium.common.exceptions.TimeoutException: Message: timeout: Timed out receiving message from renderer: 35.468\nE         (Session info: chrome=158.0.8127.91)\nE       Stacktrace:\nE       0   chromedriver                        0x0000000104ced744 chromedriver + 3086148\nE       1   chromedriver                        0x0000000105046f50 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 145532\nE       2   chromedriver                        0x000000010503bca8 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 99796\nE       3   chromedriver                        0x000000010503ba90 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 99260\nE       4   chromedriver                        0x000000010503a3d4 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 93440\nE       5   chromedriver                        0x000000010503a88c __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 94648\nE       6   chromedriver                        0x0000000105043958 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 131716\nE       7   chromedriver                        0x0000000105050510 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 183868\nE       8   chromedriver                        0x000000010502c37c __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 36008\nE       9   chromedriver                        0x000000010503ae30 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 96092\nE       10  chromedriver                        0x00000001050503d4 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 183552\nE       11  chromedriver                        0x00000001050aff14 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 575552\nE       12  chromedriver                        0x000000010502c37c __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 36008\nE       13  chromedriver                        0x0000000105075798 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 336068\nE       14  chromedriver                        0x0000000104cbc8c8 chromedriver + 2885832\nE       15  chromedriver                        0x0000000104cbfb90 chromedriver + 2898832\nE       16  chromedriver                        0x0000000104ca60c4 chromedriver + 2793668\nE       17  chromedriver                        0x0000000104cc0458 chromedriver + 2901080\nE       18  chromedriver                        0x0000000104c99ca8 chromedriver + 2743464\nE       19  chromedriver                        0x0000000104cdbe34 chromedriver + 3014196\nE       20  chromedriver                        0x0000000104cdbf94 chromedriver + 3014548\nE       21  chromedriver                        0x0000000104ced3f4 chromedriver + 3085300\nE       22  libsystem_pthread.dylib             0x0000000182823c08 _pthread_start + 132\nE       23  libsystem_pthread.dylib             0x000000018281eb7c thread_start + 4\n\n.venv/lib/python3.12/site-packages/selenium/webdriver/remote/errorhandler.py:232: TimeoutException\n\n---------------------------------- Screenshot ----------------------------------\nMessage: timeout: Timed out receiving message from renderer: 10.000\n  (Session info: chrome=158.0.8127.91)\nStacktrace:\n0   chromedriver                        0x0000000104ced744 chromedriver + 3086148\n1   chromedriver                        0x0000000105046f50 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 145532\n2   chromedriver                        0x000000010503bca8 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 99796\n3   chromedriver                        0x000000010503ba90 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 99260\n4   chromedriver                        0x000000010503a3d4 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 93440\n5   chromedriver                        0x000000010503a88c __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 94648\n6   chromedriver                        0x0000000105050bc4 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 185584\n7   chromedriver                        0x00000001050b8b18 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 611396\n8   chromedriver                        0x000000010502c37c __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 36008\n9   chromedriver                        0x00000001050afb34 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 574560\n10  chromedriver                        0x000000010502c37c __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 36008\n11  chromedriver                        0x0000000105075798 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 336068\n12  chromedriver                        0x0000000104cbc8c8 chromedriver + 2885832\n13  chromedriver                        0x0000000104cbfb90 chromedriver + 2898832\n14  chromedriver                        0x0000000104ca60c4 chromedriver + 2793668\n15  chromedriver                        0x0000000104cc0458 chromedriver + 2901080\n16  chromedriver                        0x0000000104c99ca8 chromedriver + 2743464\n17  chromedriver                        0x0000000104cdbe34 chromedriver + 3014196\n18  chromedriver                        0x0000000104cdbf94 chromedriver + 3014548\n19  chromedriver                        0x0000000104ced3f4 chromedriver + 3085300\n20  libsystem_pthread.dylib             0x0000000182823c08 _pthread_start + 132\n21  libsystem_pthread.dylib             0x000000018281eb7c thread_start + 4\n&#34;}], &#34;tests/test_lab09.py::test_dynamic_greeting[2]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab09.py::test_dynamic_greeting[2]&#34;, &#34;duration&#34;: &#34;00:00:07&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab09.py::test_dynamic_greeting[2]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:07&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw0] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab09.py::test_variant_large_heading&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab09.py::test_variant_large_heading&#34;, &#34;duration&#34;: &#34;00:00:13&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab09.py::test_variant_large_heading&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:13&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw1] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n&#34;}], &#34;tests/test_lab10.py::test_deep_search_comparison&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/test_lab10.py::test_deep_search_comparison&#34;, &#34;duration&#34;: &#34;00:00:13&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/test_lab10.py::test_deep_search_comparison&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:13&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;[gw1] darwin -- Python 3.12.16 /Users/unk_tabasco/Documents/qa_practice/labs-variant-10/.venv/bin/python\n\n----------------------------- Captured stdout call -----------------------------\nXPath by text: median 4.37 ms; min 4.15 ms; max 5.08 ms\nCSS by ID attribute: median 3.00 ms; min 2.73 ms; max 3.69 ms\nID: median 2.84 ms; min 2.69 ms; max 3.42 ms\n&#34;}]}, &#34;renderCollapsed&#34;: [&#34;passed&#34;], &#34;initialSort&#34;: &#34;result&#34;, &#34;title&#34;: &#34;report.html&#34;}"></div>
+    <script>
+      (function(){function r(e,n,t){function o(i,f){if(!n[i]){if(!e[i]){var c="function"==typeof require&&require;if(!f&&c)return c(i,!0);if(u)return u(i,!0);var a=new Error("Cannot find module '"+i+"'");throw a.code="MODULE_NOT_FOUND",a}var p=n[i]={exports:{}};e[i][0].call(p.exports,function(r){var n=e[i][1][r];return o(n||r)},p,p.exports,r,e,n,t)}return n[i].exports}for(var u="function"==typeof require&&require,i=0;i<t.length;i++)o(t[i]);return o}return r})()({1:[function(require,module,exports){
+const { getCollapsedCategory, setCollapsedIds } = require('./storage.js')
+
+class DataManager {
+    setManager(data) {
+        const collapsedCategories = [...getCollapsedCategory(data.renderCollapsed)]
+        const collapsedIds = []
+        const tests = Object.values(data.tests).flat().map((test, index) => {
+            const collapsed = collapsedCategories.includes(test.result.toLowerCase())
+            const id = `test_${index}`
+            if (collapsed) {
+                collapsedIds.push(id)
+            }
+            return {
+                ...test,
+                id,
+                collapsed,
+            }
+        })
+        const dataBlob = { ...data, tests }
+        this.data = { ...dataBlob }
+        this.renderData = { ...dataBlob }
+        setCollapsedIds(collapsedIds)
+    }
+
+    get allData() {
+        return { ...this.data }
+    }
+
+    resetRender() {
+        this.renderData = { ...this.data }
+    }
+
+    setRender(data) {
+        this.renderData.tests = [...data]
+    }
+
+    toggleCollapsedItem(id) {
+        this.renderData.tests = this.renderData.tests.map((test) =>
+            test.id === id ? { ...test, collapsed: !test.collapsed } : test,
+        )
+    }
+
+    set allCollapsed(collapsed) {
+        this.renderData = { ...this.renderData, tests: [...this.renderData.tests.map((test) => (
+            { ...test, collapsed }
+        ))] }
+    }
+
+    get testSubset() {
+        return [...this.renderData.tests]
+    }
+
+    get environment() {
+        return this.renderData.environment
+    }
+
+    get initialSort() {
+        return this.data.initialSort
+    }
+}
+
+module.exports = {
+    manager: new DataManager(),
+}
+
+},{"./storage.js":8}],2:[function(require,module,exports){
+const mediaViewer = require('./mediaviewer.js')
+const templateEnvRow = document.getElementById('template_environment_row')
+const templateResult = document.getElementById('template_results-table__tbody')
+
+function htmlToElements(html) {
+    const temp = document.createElement('template')
+    temp.innerHTML = html
+    return temp.content.childNodes
+}
+
+const find = (selector, elem) => {
+    if (!elem) {
+        elem = document
+    }
+    return elem.querySelector(selector)
+}
+
+const findAll = (selector, elem) => {
+    if (!elem) {
+        elem = document
+    }
+    return [...elem.querySelectorAll(selector)]
+}
+
+const dom = {
+    getStaticRow: (key, value) => {
+        const envRow = templateEnvRow.content.cloneNode(true)
+        const isObj = typeof value === 'object' && value !== null
+        const values = isObj ? Object.keys(value).map((k) => `${k}: ${value[k]}`) : null
+
+        const valuesElement = htmlToElements(
+            values ? `<ul>${values.map((val) => `<li>${val}</li>`).join('')}<ul>` : `<div>${value}</div>`)[0]
+        const td = findAll('td', envRow)
+        td[0].textContent = key
+        td[1].appendChild(valuesElement)
+
+        return envRow
+    },
+    getResultTBody: ({ testId, id, log, extras, resultsTableRow, tableHtml, result, collapsed }) => {
+        const resultBody = templateResult.content.cloneNode(true)
+        resultBody.querySelector('tbody').classList.add(result.toLowerCase())
+        resultBody.querySelector('tbody').id = testId
+        resultBody.querySelector('.collapsible').dataset.id = id
+
+        resultsTableRow.forEach((html) => {
+            const t = document.createElement('template')
+            t.innerHTML = html
+            resultBody.querySelector('.collapsible').appendChild(t.content)
+        })
+
+        if (log) {
+            // Wrap lines starting with "E" with span.error to color those lines red
+            const wrappedLog = log.replace(/^E.*$/gm, (match) => `<span class="error">${match}</span>`)
+            resultBody.querySelector('.log').innerHTML = wrappedLog
+        } else {
+            resultBody.querySelector('.log').remove()
+        }
+
+        if (collapsed) {
+            resultBody.querySelector('.collapsible > .col-result')?.classList.add('collapsed')
+            resultBody.querySelector('.extras-row').classList.add('hidden')
+        } else {
+            resultBody.querySelector('.collapsible > .col-result')?.classList.remove('collapsed')
+        }
+
+        const media = []
+        extras?.forEach(({ name, format_type, content }) => {
+            if (['image', 'video'].includes(format_type)) {
+                media.push({ path: content, name, format_type })
+            }
+
+            if (format_type === 'html') {
+                resultBody.querySelector('.extraHTML').insertAdjacentHTML('beforeend', `<div>${content}</div>`)
+            }
+        })
+        mediaViewer.setup(resultBody, media)
+
+        // Add custom html from the pytest_html_results_table_html hook
+        tableHtml?.forEach((item) => {
+            resultBody.querySelector('td[class="extra"]').insertAdjacentHTML('beforeend', item)
+        })
+
+        return resultBody
+    },
+}
+
+module.exports = {
+    dom,
+    htmlToElements,
+    find,
+    findAll,
+}
+
+},{"./mediaviewer.js":6}],3:[function(require,module,exports){
+const { manager } = require('./datamanager.js')
+const { doSort } = require('./sort.js')
+const storageModule = require('./storage.js')
+
+const getFilteredSubSet = (filter) =>
+    manager.allData.tests.filter(({ result }) => filter.includes(result.toLowerCase()))
+
+const doInitFilter = () => {
+    const currentFilter = storageModule.getVisible()
+    const filteredSubset = getFilteredSubSet(currentFilter)
+    manager.setRender(filteredSubset)
+}
+
+const doFilter = (type, show) => {
+    if (show) {
+        storageModule.showCategory(type)
+    } else {
+        storageModule.hideCategory(type)
+    }
+
+    const currentFilter = storageModule.getVisible()
+    const filteredSubset = getFilteredSubSet(currentFilter)
+    manager.setRender(filteredSubset)
+
+    const sortColumn = storageModule.getSort()
+    doSort(sortColumn, true)
+}
+
+module.exports = {
+    doFilter,
+    doInitFilter,
+}
+
+},{"./datamanager.js":1,"./sort.js":7,"./storage.js":8}],4:[function(require,module,exports){
+const { redraw, bindEvents, renderStatic } = require('./main.js')
+const { doInitFilter } = require('./filter.js')
+const { doInitSort } = require('./sort.js')
+const { manager } = require('./datamanager.js')
+const data = JSON.parse(document.getElementById('data-container').dataset.jsonblob)
+
+function init() {
+    manager.setManager(data)
+    doInitFilter()
+    doInitSort()
+    renderStatic()
+    redraw()
+    bindEvents()
+}
+
+init()
+
+},{"./datamanager.js":1,"./filter.js":3,"./main.js":5,"./sort.js":7}],5:[function(require,module,exports){
+const { dom, find, findAll } = require('./dom.js')
+const { manager } = require('./datamanager.js')
+const { doSort } = require('./sort.js')
+const { doFilter } = require('./filter.js')
+const {
+    getVisible,
+    getCollapsedIds,
+    setCollapsedIds,
+    getSort,
+    getSortDirection,
+    possibleFilters,
+} = require('./storage.js')
+
+const removeChildren = (node) => {
+    while (node.firstChild) {
+        node.removeChild(node.firstChild)
+    }
+}
+
+const renderStatic = () => {
+    const renderEnvironmentTable = () => {
+        const environment = manager.environment
+        const rows = Object.keys(environment).map((key) => dom.getStaticRow(key, environment[key]))
+        const table = document.getElementById('environment')
+        removeChildren(table)
+        rows.forEach((row) => table.appendChild(row))
+    }
+    renderEnvironmentTable()
+}
+
+const addItemToggleListener = (elem) => {
+    elem.addEventListener('click', ({ target }) => {
+        const id = target.parentElement.dataset.id
+        manager.toggleCollapsedItem(id)
+
+        const collapsedIds = getCollapsedIds()
+        if (collapsedIds.includes(id)) {
+            const updated = collapsedIds.filter((item) => item !== id)
+            setCollapsedIds(updated)
+        } else {
+            collapsedIds.push(id)
+            setCollapsedIds(collapsedIds)
+        }
+        redraw()
+    })
+}
+
+const renderContent = (tests) => {
+    const sortAttr = getSort(manager.initialSort)
+    const sortAsc = JSON.parse(getSortDirection())
+    const rows = tests.map(dom.getResultTBody)
+    const table = document.getElementById('results-table')
+    const tableHeader = document.getElementById('results-table-head')
+
+    const newTable = document.createElement('table')
+    newTable.id = 'results-table'
+
+    // remove all sorting classes and set the relevant
+    findAll('.sortable', tableHeader).forEach((elem) => elem.classList.remove('asc', 'desc'))
+    tableHeader.querySelector(`.sortable[data-column-type="${sortAttr}"]`)?.classList.add(sortAsc ? 'desc' : 'asc')
+    newTable.appendChild(tableHeader)
+
+    if (!rows.length) {
+        const emptyTable = document.getElementById('template_results-table__body--empty').content.cloneNode(true)
+        newTable.appendChild(emptyTable)
+    } else {
+        rows.forEach((row) => {
+            if (!!row) {
+                findAll('.collapsible td:not(.col-links', row).forEach(addItemToggleListener)
+                find('.logexpander', row).addEventListener('click',
+                    (evt) => evt.target.parentNode.classList.toggle('expanded'),
+                )
+                newTable.appendChild(row)
+            }
+        })
+    }
+
+    table.replaceWith(newTable)
+}
+
+const renderDerived = () => {
+    const currentFilter = getVisible()
+    possibleFilters.forEach((result) => {
+        const input = document.querySelector(`input[data-test-result="${result}"]`)
+        input.checked = currentFilter.includes(result)
+    })
+}
+
+const bindEvents = () => {
+    const filterColumn = (evt) => {
+        const { target: element } = evt
+        const { testResult } = element.dataset
+
+        doFilter(testResult, element.checked)
+        const collapsedIds = getCollapsedIds()
+        const updated = manager.renderData.tests.map((test) => {
+            return {
+                ...test,
+                collapsed: collapsedIds.includes(test.id),
+            }
+        })
+        manager.setRender(updated)
+        redraw()
+    }
+
+    const header = document.getElementById('environment-header')
+    header.addEventListener('click', () => {
+        const table = document.getElementById('environment')
+        table.classList.toggle('hidden')
+        header.classList.toggle('collapsed')
+    })
+
+    findAll('input[name="filter_checkbox"]').forEach((elem) => {
+        elem.addEventListener('click', filterColumn)
+    })
+
+    findAll('.sortable').forEach((elem) => {
+        elem.addEventListener('click', (evt) => {
+            const { target: element } = evt
+            const { columnType } = element.dataset
+            doSort(columnType)
+            redraw()
+        })
+    })
+
+    document.getElementById('show_all_details').addEventListener('click', () => {
+        manager.allCollapsed = false
+        setCollapsedIds([])
+        redraw()
+    })
+    document.getElementById('hide_all_details').addEventListener('click', () => {
+        manager.allCollapsed = true
+        const allIds = manager.renderData.tests.map((test) => test.id)
+        setCollapsedIds(allIds)
+        redraw()
+    })
+}
+
+const redraw = () => {
+    const { testSubset } = manager
+
+    renderContent(testSubset)
+    renderDerived()
+}
+
+module.exports = {
+    redraw,
+    bindEvents,
+    renderStatic,
+}
+
+},{"./datamanager.js":1,"./dom.js":2,"./filter.js":3,"./sort.js":7,"./storage.js":8}],6:[function(require,module,exports){
+class MediaViewer {
+    constructor(assets) {
+        this.assets = assets
+        this.index = 0
+    }
+
+    nextActive() {
+        this.index = this.index === this.assets.length - 1 ? 0 : this.index + 1
+        return [this.activeFile, this.index]
+    }
+
+    prevActive() {
+        this.index = this.index === 0 ? this.assets.length - 1 : this.index -1
+        return [this.activeFile, this.index]
+    }
+
+    get currentIndex() {
+        return this.index
+    }
+
+    get activeFile() {
+        return this.assets[this.index]
+    }
+}
+
+
+const setup = (resultBody, assets) => {
+    if (!assets.length) {
+        resultBody.querySelector('.media').classList.add('hidden')
+        return
+    }
+
+    const mediaViewer = new MediaViewer(assets)
+    const container = resultBody.querySelector('.media-container')
+    const leftArrow = resultBody.querySelector('.media-container__nav--left')
+    const rightArrow = resultBody.querySelector('.media-container__nav--right')
+    const mediaName = resultBody.querySelector('.media__name')
+    const counter = resultBody.querySelector('.media__counter')
+    const imageEl = resultBody.querySelector('img')
+    const sourceEl = resultBody.querySelector('source')
+    const videoEl = resultBody.querySelector('video')
+
+    const setImg = (media, index) => {
+        if (media?.format_type === 'image') {
+            imageEl.src = media.path
+
+            imageEl.classList.remove('hidden')
+            videoEl.classList.add('hidden')
+        } else if (media?.format_type === 'video') {
+            sourceEl.src = media.path
+
+            videoEl.classList.remove('hidden')
+            imageEl.classList.add('hidden')
+        }
+
+        mediaName.innerText = media?.name
+        counter.innerText = `${index + 1} / ${assets.length}`
+    }
+    setImg(mediaViewer.activeFile, mediaViewer.currentIndex)
+
+    const moveLeft = () => {
+        const [media, index] = mediaViewer.prevActive()
+        setImg(media, index)
+    }
+    const doRight = () => {
+        const [media, index] = mediaViewer.nextActive()
+        setImg(media, index)
+    }
+    const openImg = () => {
+        window.open(mediaViewer.activeFile.path, '_blank')
+    }
+    if (assets.length === 1) {
+        container.classList.add('media-container--fullscreen')
+    } else {
+        leftArrow.addEventListener('click', moveLeft)
+        rightArrow.addEventListener('click', doRight)
+    }
+    imageEl.addEventListener('click', openImg)
+}
+
+module.exports = {
+    setup,
+}
+
+},{}],7:[function(require,module,exports){
+const { manager } = require('./datamanager.js')
+const storageModule = require('./storage.js')
+
+const genericSort = (list, key, ascending, customOrder) => {
+    let sorted
+    if (customOrder) {
+        sorted = list.sort((a, b) => {
+            const aValue = a.result.toLowerCase()
+            const bValue = b.result.toLowerCase()
+
+            const aIndex = customOrder.findIndex((item) => item.toLowerCase() === aValue)
+            const bIndex = customOrder.findIndex((item) => item.toLowerCase() === bValue)
+
+            // Compare the indices to determine the sort order
+            return aIndex - bIndex
+        })
+    } else {
+        sorted = list.sort((a, b) => a[key] === b[key] ? 0 : a[key] > b[key] ? 1 : -1)
+    }
+
+    if (ascending) {
+        sorted.reverse()
+    }
+    return sorted
+}
+
+const durationSort = (list, ascending) => {
+    const parseDuration = (duration) => {
+        if (duration.includes(':')) {
+            // If it's in the format "HH:mm:ss"
+            const [hours, minutes, seconds] = duration.split(':').map(Number)
+            return (hours * 3600 + minutes * 60 + seconds) * 1000
+        } else {
+            // If it's in the format "nnn ms"
+            return parseInt(duration)
+        }
+    }
+    const sorted = list.sort((a, b) => parseDuration(a['duration']) - parseDuration(b['duration']))
+    if (ascending) {
+        sorted.reverse()
+    }
+    return sorted
+}
+
+const doInitSort = () => {
+    const type = storageModule.getSort(manager.initialSort)
+    const ascending = storageModule.getSortDirection()
+    const list = manager.testSubset
+    const initialOrder = ['Error', 'Failed', 'Rerun', 'XFailed', 'XPassed', 'Skipped', 'Passed']
+
+    storageModule.setSort(type)
+    storageModule.setSortDirection(ascending)
+
+    if (type?.toLowerCase() === 'original') {
+        manager.setRender(list)
+    } else {
+        let sortedList
+        switch (type) {
+        case 'duration':
+            sortedList = durationSort(list, ascending)
+            break
+        case 'result':
+            sortedList = genericSort(list, type, ascending, initialOrder)
+            break
+        default:
+            sortedList = genericSort(list, type, ascending)
+            break
+        }
+        manager.setRender(sortedList)
+    }
+}
+
+const doSort = (type, skipDirection) => {
+    const newSortType = storageModule.getSort(manager.initialSort) !== type
+    const currentAsc = storageModule.getSortDirection()
+    let ascending
+    if (skipDirection) {
+        ascending = currentAsc
+    } else {
+        ascending = newSortType ? false : !currentAsc
+    }
+    storageModule.setSort(type)
+    storageModule.setSortDirection(ascending)
+
+    const list = manager.testSubset
+    const sortedList = type === 'duration' ? durationSort(list, ascending) : genericSort(list, type, ascending)
+    manager.setRender(sortedList)
+}
+
+module.exports = {
+    doInitSort,
+    doSort,
+}
+
+},{"./datamanager.js":1,"./storage.js":8}],8:[function(require,module,exports){
+const possibleFilters = [
+    'passed',
+    'skipped',
+    'failed',
+    'error',
+    'xfailed',
+    'xpassed',
+    'rerun',
+]
+
+const getVisible = () => {
+    const url = new URL(window.location.href)
+    const settings = new URLSearchParams(url.search).get('visible')
+    const lower = (item) => {
+        const lowerItem = item.toLowerCase()
+        if (possibleFilters.includes(lowerItem)) {
+            return lowerItem
+        }
+        return null
+    }
+    return settings === null ?
+        possibleFilters :
+        [...new Set(settings?.split(',').map(lower).filter((item) => item))]
+}
+
+const hideCategory = (categoryToHide) => {
+    const url = new URL(window.location.href)
+    const visibleParams = new URLSearchParams(url.search).get('visible')
+    const currentVisible = visibleParams ? visibleParams.split(',') : [...possibleFilters]
+    const settings = [...new Set(currentVisible)].filter((f) => f !== categoryToHide).join(',')
+
+    url.searchParams.set('visible', settings)
+    window.history.pushState({}, null, unescape(url.href))
+}
+
+const showCategory = (categoryToShow) => {
+    if (typeof window === 'undefined') {
+        return
+    }
+    const url = new URL(window.location.href)
+    const currentVisible = new URLSearchParams(url.search).get('visible')?.split(',').filter(Boolean) ||
+        [...possibleFilters]
+    const settings = [...new Set([categoryToShow, ...currentVisible])]
+    const noFilter = possibleFilters.length === settings.length || !settings.length
+
+    noFilter ? url.searchParams.delete('visible') : url.searchParams.set('visible', settings.join(','))
+    window.history.pushState({}, null, unescape(url.href))
+}
+
+const getSort = (initialSort) => {
+    const url = new URL(window.location.href)
+    let sort = new URLSearchParams(url.search).get('sort')
+    if (!sort) {
+        sort = initialSort || 'result'
+    }
+    return sort
+}
+
+const setSort = (type) => {
+    const url = new URL(window.location.href)
+    url.searchParams.set('sort', type)
+    window.history.pushState({}, null, unescape(url.href))
+}
+
+const getCollapsedCategory = (renderCollapsed) => {
+    let categories
+    if (typeof window !== 'undefined') {
+        const url = new URL(window.location.href)
+        const collapsedItems = new URLSearchParams(url.search).get('collapsed')
+        switch (true) {
+        case !renderCollapsed && collapsedItems === null:
+            categories = ['passed']
+            break
+        case collapsedItems?.length === 0 || /^["']{2}$/.test(collapsedItems):
+            categories = []
+            break
+        case /^all$/.test(collapsedItems) || collapsedItems === null && /^all$/.test(renderCollapsed):
+            categories = [...possibleFilters]
+            break
+        default:
+            categories = collapsedItems?.split(',').map((item) => item.toLowerCase()) || renderCollapsed
+            break
+        }
+    } else {
+        categories = []
+    }
+    return categories
+}
+
+const getSortDirection = () => JSON.parse(sessionStorage.getItem('sortAsc')) || false
+const setSortDirection = (ascending) => sessionStorage.setItem('sortAsc', ascending)
+
+const getCollapsedIds = () => JSON.parse(sessionStorage.getItem('collapsedIds')) || []
+const setCollapsedIds = (list) => sessionStorage.setItem('collapsedIds', JSON.stringify(list))
+
+module.exports = {
+    getVisible,
+    hideCategory,
+    showCategory,
+    getCollapsedIds,
+    setCollapsedIds,
+    getSort,
+    setSort,
+    getSortDirection,
+    setSortDirection,
+    getCollapsedCategory,
+    possibleFilters,
+}
+
+},{}]},{},[4]);
+    </script>
+  </footer>
+  </body>
+</html>
