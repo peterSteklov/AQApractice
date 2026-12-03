@@ -36,7 +36,7 @@ def main():
     parser.add_argument("--workers", type=int, default=0)
     parser.add_argument("--experiments", action="store_true")
     parser.add_argument("--runs", type=int, default=3)
-    parser.add_argument("--start", type=int, default=1)
+    parser.add_argument("--start", type=int)
     args = parser.parse_args()
     if args.experiments:
         statuses = [
@@ -45,8 +45,15 @@ def main():
                 BASE / "lab09-failure"),
         ]
         return 0 if statuses == [1, 1] else 1
+    previous = [
+        int(path.name[4:]) for path in BASE.glob("run-*")
+        if path.is_dir() and path.name[4:].isdigit()
+    ]
+    start = args.start
+    if start is None:
+        start = max(previous, default=0) + 1
     result = 0
-    for index in range(args.start, args.start + args.runs):
+    for index in range(start, start + args.runs):
         status = run(["tests"], BASE / f"run-{index:02}", args.workers)
         if status:
             result = status
